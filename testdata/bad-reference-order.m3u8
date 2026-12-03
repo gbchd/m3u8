@@ -1,0 +1,3 @@
+#EXTM3U
+{$a}.ts
+#EXT-X-DEFINE:NAME="a",VALUE="a"

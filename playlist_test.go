@@ -1,0 +1,374 @@
+package m3u8
+
+import (
+	"errors"
+	"math"
+	"os"
+	"path/filepath"
+	"reflect"
+	"strings"
+	"testing"
+	"time"
+)
+
+func readFixture(t testing.TB, name string) []byte {
+	t.Helper()
+	data, err := os.ReadFile(filepath.Join("testdata", name+".m3u8"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return data
+}
+
+func roundTrip(t testing.TB, data []byte) (Playlist, string) {
+	t.Helper()
+	first, err := Parse(data)
+	if err != nil {
+		t.Fatalf("Parse: %v", err)
+	}
+	text, err := first.MarshalText()
+	if err != nil {
+		t.Fatalf("MarshalText: %v", err)
+	}
+	second, err := Parse(text)
+	if err != nil {
+		t.Fatalf("Parse of written text: %v\n%s", err, text)
+	}
+	if !reflect.DeepEqual(first, second) {
+		t.Fatalf("round trip changed the playlist\nfirst:  %+v\nsecond: %+v\ntext:\n%s", first, second, text)
+	}
+	return first, string(text)
+}
+
+func TestParseRoundTrip(t *testing.T) {
+	tests := map[string]Playlist{
+		"shared-multivariant": &MultivariantPlaylist{
+			Version:             11,
+			IndependentSegments: true,
+			Start:               &Start{TimeOffset: -12500000002, Precise: true},
+			Defines: []Define{
+				{Name: "host", Value: "https://example.com"},
+				{Name: "empty"},
+				{Name: "nested", Value: "{$host}/a"},
+				{QueryParam: "token"},
+			},
+			UnknownTags: []string{`#EXT-X-EXAMPLE:A="undeclared {$name}", spaces`, "#EXT-FLAG"},
+		},
+		"shared-media-crlf": &MediaPlaylist{
+			Version:        8,
+			Start:          &Start{},
+			Defines:        []Define{{Import: "host"}},
+			TargetDuration: 4 * time.Second,
+			MediaSequence:  new(uint64(math.MaxUint64)),
+			UnknownTags:    []string{"#EXT-HEADER"},
+			Segments: []Segment{
+				{URI: "{$host}/1.ts", Duration: 9 * time.Second, Title: "A title, with comma", UnknownTags: []string{"#EXT-FIRST:1", "#EXT-FIRST:2"}},
+				{URI: "2.ts", Duration: 4 * time.Second, UnknownTags: []string{"#EXT-SECOND"}},
+			},
+			Pending: &Segment{UnknownTags: []string{"#EXT-PENDING"}},
+		},
+		"ignored-tags": &MultivariantPlaylist{},
+		"empty":        &MultivariantPlaylist{},
+		"plain-m3u":    &MultivariantPlaylist{},
+		"ignored-key":  &MediaPlaylist{TargetDuration: 4 * time.Second, UnknownTags: []string{"#EXT-FOO"}},
+		"sequence-before-uri": &MediaPlaylist{
+			TargetDuration:        4 * time.Second,
+			MediaSequence:         new(uint64(5)),
+			DiscontinuitySequence: new(uint64(6)),
+			Segments:              []Segment{{URI: "a", Duration: 4 * time.Second}},
+		},
+		// Only EXT-X-DISCONTINUITY-SEQUENCE must come before EXT-X-DISCONTINUITY.
+		"sequence-after-discontinuity": &MediaPlaylist{
+			TargetDuration: 4 * time.Second,
+			MediaSequence:  new(uint64(1)),
+			Segments:       []Segment{{URI: "a", Duration: 4 * time.Second, Discontinuities: 1}},
+		},
+		"low-latency-zero": &MediaPlaylist{
+			TargetDuration: 4 * time.Second,
+			PartTarget:     new(time.Duration(0)),
+			ServerControl: &ServerControl{
+				CanSkipUntil: new(time.Duration(0)), HoldBack: new(time.Duration(0)), PartHoldBack: new(time.Duration(0)),
+			},
+		},
+		"key-iv-lowercase": &MediaPlaylist{
+			Defines:        []Define{{Name: "ab", Value: "ef"}},
+			TargetDuration: 4 * time.Second,
+			Segments: []Segment{{
+				URI: "a.ts", Duration: 4 * time.Second,
+				Keys: []Key{{Method: KeyMethodAES128, URI: "a", IV: "0xABCD{$ab}EF"}},
+			}},
+		},
+		"media-vod": &MediaPlaylist{
+			Version:               8,
+			Defines:               []Define{{Name: "k", Value: "0xAB"}},
+			TargetDuration:        10 * time.Second,
+			DiscontinuitySequence: new(uint64(4)),
+			EndList:               true,
+			Type:                  PlaylistTypeVOD,
+			IFramesOnly:           true,
+			UnknownTags:           []string{"#EXT-HEADER"},
+			Segments: []Segment{
+				{
+					URI: "main.mp4", Duration: 9009 * time.Millisecond, Title: "Title",
+					ProgramDateTime: time.Date(2010, 2, 19, 14, 54, 23, 31e6, time.FixedZone("", 8*60*60)),
+					ByteRange:       &ByteRange{Length: 1000, Offset: new(uint64(720))},
+					KeysBeforeMap:   []Key{{Method: KeyMethodAES128, URI: "key?{$k}", IV: "{$k}"}},
+					Map:             &Map{URI: "init.mp4", ByteRange: &ByteRange{Length: 720, Offset: new(uint64(0))}},
+					Keys: []Key{{
+						Method: KeyMethodSampleAES, URI: "key2", IV: "0X000102030405060708090A0B0C0D0E0F",
+						KeyFormat: "com.example", KeyFormatVersions: "1/2",
+					}},
+					Bitrate:     new(uint64(1200)),
+					UnknownTags: []string{"#EXT-FIRST"},
+				},
+				{URI: "main.mp4", Duration: 3003 * time.Millisecond, ByteRange: &ByteRange{Length: 500}},
+				{
+					URI: "gap.mp4", Duration: 4 * time.Second, Discontinuities: 2, Gap: true,
+					ProgramDateTime: time.Date(2010, 2, 19, 14, 54, 35, 123456700, time.UTC),
+					Keys:            []Key{{Method: KeyMethodNone}},
+					UnknownTags:     []string{"#EXT-THIRD"},
+				},
+			},
+		},
+		"media-low-latency": &MediaPlaylist{
+			TargetDuration: 4 * time.Second,
+			MediaSequence:  new(uint64(266)),
+			PartTarget:     new(333340 * time.Microsecond),
+			ServerControl: &ServerControl{
+				CanSkipUntil: new(24 * time.Second), CanSkipDateRanges: true,
+				HoldBack: new(12 * time.Second), PartHoldBack: new(time.Second), CanBlockReload: true,
+			},
+			Segments: []Segment{{
+				URI: "266.mp4", Duration: 4000080 * time.Microsecond,
+				KeysBeforeMap: []Key{{Method: KeyMethodAES256GCM, URI: "a"}},
+				Map:           &Map{URI: "init.mp4"},
+				Parts: []Part{
+					{URI: "266.0.mp4", Duration: 333340 * time.Microsecond, Independent: true},
+					{URI: "266.mp4", Duration: 333340 * time.Microsecond, ByteRange: &ByteRange{Length: 20000, Offset: new(uint64(0))}},
+					{URI: "266.mp4", Duration: 333340 * time.Microsecond, ByteRange: &ByteRange{Length: 20001}, Gap: true},
+				},
+			}},
+			Pending: &Segment{
+				Discontinuities: 1,
+				ProgramDateTime: time.Date(2019, 2, 14, 2, 13, 36, 106e6, time.UTC),
+				KeysBeforeMap:   []Key{{Method: KeyMethodSampleAESCTR, URI: "b"}},
+				Map:             &Map{URI: "init2.mp4"},
+				Bitrate:         new(uint64(9)),
+				Parts:           []Part{{URI: "267.0.mp4", Duration: 500 * time.Millisecond}},
+				UnknownTags:     []string{"#EXT-PENDING"},
+			},
+		},
+		"ignored-part-inf": &MediaPlaylist{TargetDuration: 4 * time.Second},
+		"key-none-unknown": &MediaPlaylist{TargetDuration: 4 * time.Second, Segments: []Segment{{URI: "a", Duration: time.Second, Keys: []Key{{Method: KeyMethodNone}}}}},
+		"byterange-spelling": &MediaPlaylist{
+			Defines:        []Define{{Name: "h"}},
+			TargetDuration: 4 * time.Second,
+			Segments: []Segment{
+				{URI: "a.mp4", Duration: time.Second, ByteRange: &ByteRange{Length: 10, Offset: new(uint64(0))}},
+				{URI: "./a.mp4", Duration: time.Second, ByteRange: &ByteRange{Length: 10}},
+				{URI: "{$h}a.mp4", Duration: time.Second, ByteRange: &ByteRange{Length: 10}},
+			},
+		},
+		"date-forms": &MediaPlaylist{
+			TargetDuration: 4 * time.Second,
+			Segments: []Segment{
+				{URI: "0", Duration: 4 * time.Second, ProgramDateTime: time.Date(2010, 2, 19, 0, 0, 0, 0, time.UTC)},
+				{URI: "1", Duration: 4 * time.Second, ProgramDateTime: time.Date(2017, 1, 1, 0, 0, 0, 0, time.UTC)},
+			},
+		},
+		"bitrate-zero": &MediaPlaylist{
+			TargetDuration: 4 * time.Second,
+			Segments: []Segment{
+				{URI: "0", Duration: 4 * time.Second, Bitrate: new(uint64(5))},
+				{URI: "1", Duration: 4 * time.Second, Bitrate: new(uint64(0))},
+			},
+			Pending: &Segment{Bitrate: new(uint64(0))},
+		},
+		"variables-in-values": &MediaPlaylist{
+			Defines:        []Define{{Name: "r", Value: "5@0"}, {Name: "d", Value: "2020-01-01"}, {Name: "n", Value: "1"}, {Name: "e"}},
+			TargetDuration: 4 * time.Second,
+			Segments: []Segment{{
+				URI: "0", Duration: 4 * time.Second,
+				Map:   &Map{URI: "m", ByteRange: &ByteRange{Text: "{$r}"}},
+				Keys:  []Key{{Method: KeyMethodAES128, URI: "k", IV: "0x{$e}00000000000000000000000000000000", KeyFormatVersions: "1/{$n}"}},
+				Parts: []Part{{URI: "p", Duration: time.Second, ByteRange: &ByteRange{Text: "1{$r}"}}},
+			}},
+		},
+		"media-no-segments": &MediaPlaylist{TargetDuration: 6 * time.Second, Type: PlaylistTypeEvent},
+		"map-twice": &MediaPlaylist{
+			TargetDuration: 4 * time.Second,
+			Segments: []Segment{{
+				URI: "a", Duration: 4 * time.Second, Map: &Map{URI: "b"},
+				KeysBeforeMap: []Key{{Method: KeyMethodAES128, URI: "1"}, {Method: KeyMethodAES128, URI: "2"}},
+			}},
+		},
+		"ignored-attributes": &MediaPlaylist{
+			Defines:        []Define{{QueryParam: "a"}},
+			TargetDuration: 4 * time.Second,
+		},
+	}
+	for name, want := range tests {
+		t.Run(name, func(t *testing.T) {
+			got, _ := roundTrip(t, readFixture(t, name))
+			if !reflect.DeepEqual(got, want) {
+				t.Errorf("got  %+v\nwant %+v", got, want)
+			}
+		})
+	}
+}
+
+func TestParseErrors(t *testing.T) {
+	tests := map[string]int{
+		"bad-empty":                    1,
+		"bad-first-line":               1,
+		"bad-bom":                      1,
+		"bad-extm3u-space":             1,
+		"bad-utf8":                     2,
+		"bad-control":                  2,
+		"bad-bare-cr":                  2,
+		"bad-cr-at-end":                2,
+		"bad-extm3u-twice":             2,
+		"bad-version-twice":            4,
+		"bad-version-sign":             2,
+		"bad-version-missing":          2,
+		"bad-version-overflow":         2,
+		"bad-tag-whitespace":           2,
+		"bad-independent-value":        2,
+		"bad-independent-twice":        3,
+		"bad-start-twice":              3,
+		"bad-start-missing":            2,
+		"bad-start-quoted":             2,
+		"bad-start-number":             2,
+		"bad-define-none":              2,
+		"bad-define-two":               2,
+		"bad-define-value":             2,
+		"bad-define-empty":             2,
+		"bad-define-unquoted":          2,
+		"bad-define-charset":           2,
+		"bad-define-twice":             3,
+		"bad-define-import":            2,
+		"bad-define-self":              2,
+		"bad-reference-uri":            3,
+		"bad-reference-order":          2,
+		"bad-reference-ignored":        3,
+		"bad-uri-space":                3,
+		"bad-extinf-comma":             2,
+		"bad-extinf-negative":          2,
+		"bad-mixed":                    4,
+		"bad-target-zero":              2,
+		"bad-target-float":             2,
+		"bad-target-overflow":          2,
+		"bad-target-twice":             3,
+		"bad-media-sequence":           2,
+		"bad-discontinuity-sequence":   2,
+		"bad-playlist-type":            2,
+		"bad-endlist-value":            2,
+		"bad-endlist-twice":            3,
+		"bad-part-inf-missing":         2,
+		"bad-part-inf-negative":        2,
+		"bad-server-control-empty":     2,
+		"bad-server-control-skip":      2,
+		"bad-server-control-skip-zero": 2,
+		"bad-byterange-syntax":         2,
+		"bad-byterange-reference":      3,
+		"bad-byterange-first":          4,
+		"bad-byterange-other-uri":      7,
+		"bad-byterange-whole":          6,
+		"bad-discontinuity-value":      2,
+		"bad-key-method-missing":       2,
+		"bad-key-method-quoted":        2,
+		"bad-key-uri-missing":          2,
+		"bad-key-uri-reference":        2,
+		"bad-key-iv-letter":            2,
+		"bad-key-method":               2,
+		"bad-tab-skip-name":            2,
+		"bad-date-year":                2,
+		"bad-byterange-port":           7,
+		"bad-key-iv-long":              2,
+		"bad-key-iv-reference":         2,
+		"bad-key-iv-text":              3,
+		"bad-key-versions":             2,
+		"bad-map-uri-missing":          2,
+		"bad-map-uri-empty":            2,
+		"bad-map-offset":               2,
+		"bad-map-reference":            2,
+		"bad-date-hour":                2,
+		"bad-date-month":               2,
+		"bad-date-zero":                2,
+		"bad-date-reference":           3,
+		"bad-bitrate":                  2,
+		"bad-part-uri-missing":         2,
+		"bad-part-duration-missing":    2,
+		"bad-part-byterange":           2,
+		"bad-map-byterange-text":       3,
+		"bad-map-byterange-comma":      3,
+		"bad-part-byterange-reference": 2,
+
+		"bad-key-iv-gcm": 2,
+
+		"bad-tab-title":                 2,
+		"bad-tab-comment":               3,
+		"bad-tab-uri":                   2,
+		"bad-tab-unknown":               3,
+		"bad-key-none-uri":              2,
+		"bad-key-none-iv":               2,
+		"bad-key-none-format":           2,
+		"bad-key-none-versions":         2,
+		"bad-byterange-other-directory": 7,
+		"bad-date-ordinal":              2,
+
+		"bad-extinf-missing":  5,
+		"bad-extinf-twice":    5,
+		"bad-byterange-twice": 4,
+		"bad-date-twice":      4,
+		"bad-extinf-end":      3,
+		"bad-target-missing":  1,
+
+		"bad-media-sequence-after-segment":               5,
+		"bad-discontinuity-sequence-after-segment":       5,
+		"bad-discontinuity-sequence-after-discontinuity": 4,
+
+		"bad-part-before-discontinuity": 4,
+		"bad-part-before-key":           4,
+		"bad-part-before-map":           4,
+		"bad-part-before-date":          4,
+	}
+	for name, line := range tests {
+		t.Run(name, func(t *testing.T) {
+			p, err := Parse(readFixture(t, name))
+			var parseErr *ParseError
+			if !errors.As(err, &parseErr) || p != nil {
+				t.Fatalf("got (%v, %v), want a *ParseError", p, err)
+			}
+			if parseErr.Line != line {
+				t.Errorf("got %v, want line %d", err, line)
+			}
+		})
+	}
+}
+
+func TestParseErrorText(t *testing.T) {
+	for text, want := range map[string]string{
+		"#EXT-X-VERSION:9223372036854775808": `version "9223372036854775808" is out of range`,
+	} {
+		want = "m3u8: line 2: " + want
+		if _, err := Parse([]byte("#EXTM3U\n" + text + "\n")); err == nil || err.Error() != want {
+			t.Errorf("%s: got error %v, want %s", text, err, want)
+		}
+	}
+}
+
+func FuzzParse(f *testing.F) {
+	files, err := filepath.Glob("testdata/*.m3u8")
+	if err != nil {
+		f.Fatal(err)
+	}
+	for _, name := range files {
+		f.Add(readFixture(f, strings.TrimSuffix(filepath.Base(name), ".m3u8")))
+	}
+	f.Fuzz(func(t *testing.T, data []byte) {
+		if _, err := Parse(data); err == nil {
+			roundTrip(t, data)
+		}
+	})
+}

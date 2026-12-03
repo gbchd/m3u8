@@ -1,0 +1,7 @@
+#EXTM3U
+#EXTINF:1,
+#EXT-X-BYTERANGE:10@0
+https://example.com:8001/a.mp4
+#EXTINF:1,
+#EXT-X-BYTERANGE:10
+https://example.com:8002/a.mp4

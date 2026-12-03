@@ -2,5 +2,9 @@
 // back to playlist text.
 //
 // HLS playlists are defined by draft-pantos-hls-rfc8216bis, the second edition
-// of RFC 8216.
+// of RFC 8216. Comments that name a section mean that document.
+//
+// Unless a comment says otherwise, a zero value means that the tag or
+// attribute is absent. A required number or duration is always written, even
+// if it is zero. Strings keep variable references such as {$name} as written.
 package m3u8
