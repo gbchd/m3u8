@@ -135,6 +135,15 @@ func (a *attributeReader) require(names ...string) {
 	}
 }
 
+// forbid fails if one of the attributes is present.
+func (a *attributeReader) forbid(names ...string) {
+	for _, name := range names {
+		if a.has(name) {
+			a.fail(name, errors.New("attribute is not allowed here"))
+		}
+	}
+}
+
 // lookup returns the value as written. ok is false if it is missing or does
 // not have the right quoting.
 func (a *attributeReader) lookup(name string, quoted bool) (value string, ok bool) {
@@ -223,6 +232,14 @@ func (a *attributeReader) optionalInteger(name string) *uint64 {
 		return nil
 	}
 	return new(a.integer(name))
+}
+
+func (a *attributeReader) float(name string) float64 {
+	return a.unquoted(name, parseFloat)
+}
+
+func (a *attributeReader) resolution(name string) Resolution {
+	return a.unquoted(name, parseResolution)
 }
 
 func (a *attributeReader) duration(name string) time.Duration {

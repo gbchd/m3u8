@@ -75,3 +75,18 @@ func replaceVariables(s, replacement string) string {
 	b.WriteString(s)
 	return b.String()
 }
+
+// matches reports whether s is valid. The value of a variable is not known, so
+// it becomes \x00, which text never contains, and valid says where a variable can
+// be.
+func matches(valid func(string) bool, s string) bool {
+	return valid(replaceVariables(s, "\x00"))
+}
+
+// checkPattern checks that s is empty or valid.
+func checkPattern(name string, valid func(string) bool, s string) error {
+	if s != "" && !matches(valid, s) {
+		return fmt.Errorf("invalid %s %q", name, s)
+	}
+	return nil
+}

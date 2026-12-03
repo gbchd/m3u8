@@ -6,6 +6,9 @@ import (
 	"strings"
 )
 
+// Resolution is a decimal-resolution, in pixels.
+type Resolution struct{ Width, Height uint64 }
+
 // ByteRange is a part of a resource.
 type ByteRange struct {
 	Length uint64
@@ -23,6 +26,26 @@ func parseInteger(s string) (uint64, error) {
 		return 0, fmt.Errorf("invalid decimal-integer %q", s)
 	}
 	return n, nil
+}
+
+// parseFloat reads a decimal-floating-point.
+func parseFloat(s string) (float64, error) {
+	f, err := strconv.ParseFloat(s, 64)
+	if err != nil || !isSignedDecimal(s) || s[0] == '-' {
+		return 0, fmt.Errorf("invalid decimal-floating-point %q", s)
+	}
+	return f, nil
+}
+
+// parseResolution reads a decimal-resolution.
+func parseResolution(s string) (Resolution, error) {
+	width, height, found := strings.Cut(s, "x")
+	w, err := parseInteger(width)
+	h, err2 := parseInteger(height)
+	if !found || err != nil || err2 != nil {
+		return Resolution{}, fmt.Errorf("invalid decimal-resolution %q", s)
+	}
+	return Resolution{w, h}, nil
 }
 
 // checkHex checks a hexadecimal-sequence (Section 4.2). The value of a variable

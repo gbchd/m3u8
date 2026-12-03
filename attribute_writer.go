@@ -2,6 +2,7 @@ package m3u8
 
 import (
 	"fmt"
+	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -113,6 +114,39 @@ func (a *attributeWriter) requiredQuoted(name, value string) {
 	a.quoted(name, value)
 }
 
+// entries adds a quoted, comma-separated list. Each check runs on the whole list
+// before the next one, because only the first error is kept.
+func (a *attributeWriter) entries[T ~string](name string, list []T) {
+	if len(list) == 0 {
+		return
+	}
+	for _, s := range list {
+		if s == "" || strings.IndexByte(string(s), ',') >= 0 {
+			a.w.fail(fmt.Errorf("%s has an invalid entry %q", name, string(s)))
+		}
+	}
+	for _, s := range list {
+		a.checkQuotes(name, string(s))
+	}
+	a.name(name)
+	a.w.quote()
+	for i, s := range list {
+		a.fail(name, a.w.vars.check(string(s))) // no variable contains a comma
+		if i > 0 {
+			a.w.buf = append(a.w.buf, ',')
+		}
+		a.w.text(string(s))
+	}
+	a.w.quote()
+}
+
+// enum adds an enumerated-string.
+func (a *attributeWriter) enum[T ~string](name string, value T, values ...T) {
+	if value != "" {
+		a.requiredEnum(name, value, values...)
+	}
+}
+
 // requiredEnum adds an enumerated-string that must be one of values.
 func (a *attributeWriter) requiredEnum[T ~string](name string, value T, values ...T) {
 	if !slices.Contains(values, value) {
@@ -141,36 +175,30 @@ func (a *attributeWriter) optionalInteger(name string, n *uint64) {
 	}
 }
 
-// entries adds a quoted, comma-separated list. Each check runs on the whole list
-// before the next one, because only the first error is kept.
-func (a *attributeWriter) entries[T ~string](name string, list []T) {
-	if len(list) == 0 {
-		return
-	}
-	for _, s := range list {
-		if s == "" || strings.IndexByte(string(s), ',') >= 0 {
-			a.w.fail(fmt.Errorf("%s has an invalid entry %q", name, string(s)))
-		}
-	}
-	for _, s := range list {
-		a.checkQuotes(name, string(s))
-	}
-	a.name(name)
-	a.w.quote()
-	for i, s := range list {
-		a.fail(name, a.w.vars.check(string(s))) // no variable contains a comma
-		if i > 0 {
-			a.w.buf = append(a.w.buf, ',')
-		}
-		a.w.text(string(s))
-	}
-	a.w.quote()
-}
-
 // requiredInteger also adds zero.
 func (a *attributeWriter) requiredInteger(name string, n uint64) {
 	a.name(name)
 	a.w.buf = strconv.AppendUint(a.w.buf, n, 10)
+}
+
+func (a *attributeWriter) float(name string, f float64) {
+	if f == 0 {
+		return
+	}
+	if f < 0 || math.IsNaN(f) || math.IsInf(f, 0) {
+		_, err := parseFloat(strconv.FormatFloat(f, 'f', -1, 64))
+		a.w.fail(fmt.Errorf("%s: %w", name, err))
+	}
+	a.name(name)
+	a.w.buf = strconv.AppendFloat(a.w.buf, f, 'f', -1, 64)
+}
+
+func (a *attributeWriter) resolution(name string, r Resolution) {
+	if r != (Resolution{}) {
+		a.requiredInteger(name, r.Width)
+		a.w.buf = append(a.w.buf, 'x')
+		a.w.buf = strconv.AppendUint(a.w.buf, r.Height, 10)
+	}
 }
 
 // optionalDuration adds nothing if d is nil.

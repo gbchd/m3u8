@@ -169,14 +169,14 @@ func (w *writer) segmentTags(s *Segment) {
 	}
 	if s.Map != nil {
 		for _, k := range s.KeysBeforeMap {
-			w.key(k)
+			w.key("EXT-X-KEY", k)
 		}
 		w.initMap(s.Map)
 	} else if len(s.KeysBeforeMap) > 0 {
 		w.fail(errors.New("KeysBeforeMap needs Map"))
 	}
 	for _, k := range s.Keys {
-		w.key(k)
+		w.key("EXT-X-KEY", k)
 	}
 	if !s.ProgramDateTime.IsZero() {
 		w.startTag("EXT-X-PROGRAM-DATE-TIME")

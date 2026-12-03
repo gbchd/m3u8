@@ -81,18 +81,46 @@ func lowLatency(tb testing.TB) []byte {
 	return marshal(tb, m)
 }
 
+// bigMultivariant has many variants and renditions.
+func bigMultivariant(tb testing.TB) []byte {
+	m := parseFixture[*MultivariantPlaylist](tb, "multivariant")
+	renditions, variants, iFrames := m.Renditions, m.Variants, m.IFrameVariants
+	m.Renditions, m.Variants, m.IFrameVariants = nil, nil, nil
+	for i := range 50 {
+		for _, r := range renditions {
+			r.GroupID = fmt.Sprintf("%s-%d", r.GroupID, i)
+			m.Renditions = append(m.Renditions, r)
+		}
+		for _, v := range variants {
+			v.URI = fmt.Sprintf("%d/%s", i, v.URI)
+			v.Bandwidth += uint64(i)
+			if v.Audio != "" {
+				v.Audio = fmt.Sprintf("%s-%d", v.Audio, i)
+			}
+			m.Variants = append(m.Variants, v)
+		}
+		for _, v := range iFrames {
+			v.URI = fmt.Sprintf("%d/%s", i, v.URI)
+			v.Bandwidth += uint64(i)
+			m.IFrameVariants = append(m.IFrameVariants, v)
+		}
+	}
+	return marshal(tb, m)
+}
+
 type benchPlaylist struct {
 	name string
 	text []byte
 }
 
 func benchPlaylists(tb testing.TB) []benchPlaylist {
-	small := []string{"media-vod", "media-low-latency", "media-metadata", "dates", "plain-m3u"}
-	list := make([]benchPlaylist, 0, 3+len(small))
+	small := []string{"media-vod", "media-low-latency", "media-metadata", "multivariant", "dates", "plain-m3u"}
+	list := make([]benchPlaylist, 0, 4+len(small))
 	list = append(list,
 		benchPlaylist{"long-vod", longVOD(tb)},
 		benchPlaylist{"plain-vod", plainVOD(tb)},
 		benchPlaylist{"low-latency", lowLatency(tb)},
+		benchPlaylist{"big-multivariant", bigMultivariant(tb)},
 	)
 	for _, name := range small {
 		list = append(list, benchPlaylist{"small/" + name, readFixture(tb, name)})

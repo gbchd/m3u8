@@ -1,6 +1,7 @@
 package m3u8
 
 import (
+	"math"
 	"path/filepath"
 	"slices"
 	"strconv"
@@ -116,6 +117,36 @@ a.mp4
 	}
 }
 
+func TestMarshalMultivariant(t *testing.T) {
+	want := `#EXTM3U
+#EXT-X-VERSION:13
+#EXT-X-DEFINE:NAME="v",VALUE="x"
+#EXT-HEADER
+#EXT-BETWEEN
+#EXT-X-CONTENT-STEERING:SERVER-URI="/steering?video={$v}",PATHWAY-ID="CDN-A"
+#EXT-X-SESSION-DATA:DATA-ID="com.example.title",VALUE="A title, with comma",LANGUAGE="en"
+#EXT-X-SESSION-DATA:DATA-ID="com.example.lyrics",URI="lyrics.json"
+#EXT-X-SESSION-DATA:DATA-ID="com.example.raw",URI="raw",FORMAT=RAW
+#EXT-X-SESSION-KEY:METHOD=SAMPLE-AES,URI="key",IV=0xAB,KEYFORMAT="identity",KEYFORMATVERSIONS="1"
+#EXT-X-MEDIA:TYPE=AUDIO,URI="eng.m3u8",GROUP-ID="A",LANGUAGE="en",ASSOC-LANGUAGE="fr",NAME="English, 5.1",STABLE-RENDITION-ID="Audio-37262+/=._",DEFAULT=YES,AUTOSELECT=YES,INSTREAM-ID="a.1",BIT-DEPTH=24,SAMPLE-RATE=48000,CHARACTERISTICS="public.accessibility.describes-video,public.machine-generated",CHANNELS="6/JOC,3OA/BED-4,DOF-6"
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="A",NAME="Default",DEFAULT=YES,CHANNELS="2"
+#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID="V",NAME="Main"
+#EXT-X-MEDIA:TYPE=SUBTITLES,URI="{$v}/fr.m3u8",GROUP-ID="S",NAME="French",FORCED=YES
+#EXT-X-MEDIA:TYPE=CLOSED-CAPTIONS,GROUP-ID="C",NAME="CC",INSTREAM-ID="SERVICE63"
+#EXT-X-MEDIA:TYPE=CLOSED-CAPTIONS,GROUP-ID="C",NAME="CC2",INSTREAM-ID="CC{$v}"
+#EXT-X-STREAM-INF:BANDWIDTH=1280000,AVERAGE-BANDWIDTH=1000000,SCORE=1.25,CODECS="hvc1.2.4.L153.b0,mp4a.40.2",SUPPLEMENTAL-CODECS="dvh1.08.07/db4h,{$v}",RESOLUTION=1920x1080,HDCP-LEVEL=TYPE-1,ALLOWED-CPC="com.example.drm1:SMART-TV/PC,urn:uuid:1:HW",VIDEO-RANGE=PQ,REQ-VIDEO-LAYOUT="CH-STEREO/PROJ-HEQU,CH-MONO,{$v}",STABLE-VARIANT-ID="Video-128",VIDEO="V",PATHWAY-ID="CDN-A",FRAME-RATE=59.94,AUDIO="A",SUBTITLES="S",CLOSED-CAPTIONS="C"
+{$v}/1.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=0,VIDEO-RANGE=NEW,CLOSED-CAPTIONS=NONE
+2.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=2,CLOSED-CAPTIONS="NONE"
+3.m3u8
+#EXT-X-I-FRAME-STREAM-INF:BANDWIDTH=86000,HDCP-LEVEL=NONE,VIDEO="V",URI="low/{$v}.m3u8"
+`
+	if _, got := roundTrip(t, readFixture(t, "multivariant")); got != want {
+		t.Errorf("got\n%s\nwant\n%s", got, want)
+	}
+}
+
 // TestMarshalEmptyServerControl checks that no tag with an empty list is written.
 func TestMarshalEmptyServerControl(t *testing.T) {
 	got := string(marshal(t, &MediaPlaylist{TargetDuration: time.Second, ServerControl: &ServerControl{}}))
@@ -133,8 +164,22 @@ func TestMarshalErrors(t *testing.T) {
 	skip := func(ids ...string) Playlist { return &MediaPlaylist{Skip: &Skip{RecentlyRemovedDateRanges: ids}} }
 	hint := func(h PreloadHint) Playlist { return &MediaPlaylist{PreloadHints: []PreloadHint{h}} }
 	report := func(r RenditionReport) Playlist { return &MediaPlaylist{RenditionReports: []RenditionReport{r}} }
+	rendition := func(r Rendition) Playlist {
+		r.GroupID, r.Name = "g", "n"
+		return &MultivariantPlaylist{Renditions: []Rendition{r}}
+	}
+	variant := func(v Variant) Playlist {
+		v.URI = "a"
+		return &MultivariantPlaylist{Variants: []Variant{v}}
+	}
+	stream := func(s StreamInfo) Playlist { return variant(Variant{StreamInfo: s}) }
+	iframe := func(s StreamInfo) Playlist {
+		return &MultivariantPlaylist{IFrameVariants: []IFrameVariant{{s}}}
+	}
+	sessionData := func(d SessionData) Playlist { return &MultivariantPlaylist{SessionData: []SessionData{d}} }
 	start := time.Date(2020, 1, 1, 0, 0, 0, 0, time.UTC)
 	v := []Define{{Name: "v", Value: "x"}}
+	sessionKey := func(k Key) Playlist { return &MultivariantPlaylist{SessionKeys: []Key{k}} }
 	rangeSegment := func(b *ByteRange) Playlist {
 		return &MediaPlaylist{Defines: v, Segments: []Segment{{URI: "a", ByteRange: b}}}
 	}
@@ -143,6 +188,54 @@ func TestMarshalErrors(t *testing.T) {
 	}
 	dateText := func(d DateRange) Playlist { return &MediaPlaylist{Defines: v, DateRanges: []DateRange{d}} }
 	tests := map[string]Playlist{
+		"rendition type":                rendition(Rendition{}),
+		"rendition without group":       &MultivariantPlaylist{Renditions: []Rendition{{Type: MediaTypeAudio, Name: "n"}}},
+		"rendition without name":        &MultivariantPlaylist{Renditions: []Rendition{{Type: MediaTypeAudio, GroupID: "g"}}},
+		"rendition quote":               rendition(Rendition{Type: MediaTypeAudio, Language: "\""}),
+		"rendition newline":             rendition(Rendition{Type: MediaTypeAudio, URI: "\n"}),
+		"rendition reference":           rendition(Rendition{Type: MediaTypeAudio, URI: "{$a}"}),
+		"rendition stable ID":           rendition(Rendition{Type: MediaTypeAudio, StableRenditionID: " "}),
+		"rendition characteristic":      rendition(Rendition{Type: MediaTypeAudio, Characteristics: []string{"a,b"}}),
+		"rendition no characteristic":   rendition(Rendition{Type: MediaTypeAudio, Characteristics: []string{""}}),
+		"rendition channels":            rendition(Rendition{Type: MediaTypeAudio, Channels: "a"}),
+		"forced audio":                  rendition(Rendition{Type: MediaTypeAudio, Forced: true}),
+		"video with channels":           rendition(Rendition{Type: MediaTypeVideo, Channels: "2"}),
+		"video with bit depth":          rendition(Rendition{Type: MediaTypeVideo, BitDepth: 1}),
+		"subtitles with sample rate":    rendition(Rendition{Type: MediaTypeSubtitles, URI: "a", SampleRate: 1}),
+		"subtitles without URI":         rendition(Rendition{Type: MediaTypeSubtitles}),
+		"captions with URI":             rendition(Rendition{Type: MediaTypeClosedCaptions, InstreamID: "CC1", URI: "a"}),
+		"captions without ID":           rendition(Rendition{Type: MediaTypeClosedCaptions}),
+		"variant without URI":           &MultivariantPlaylist{Variants: []Variant{{}}},
+		"variant URI reference":         &MultivariantPlaylist{Variants: []Variant{{StreamInfo: StreamInfo{URI: "{$a}"}}}},
+		"variant both captions":         variant(Variant{ClosedCaptions: "a", NoClosedCaptions: true}),
+		"variant frame rate":            variant(Variant{FrameRate: -1}),
+		"variant frame rate NaN":        variant(Variant{FrameRate: math.NaN()}),
+		"variant score":                 stream(StreamInfo{Score: math.Inf(1)}),
+		"variant codec":                 stream(StreamInfo{Codecs: []string{"a,b"}}),
+		"variant codec quote":           stream(StreamInfo{Codecs: []string{"\""}}),
+		"variant codec reference":       stream(StreamInfo{Codecs: []string{"{$w}"}}),
+		"variant supplemental codec":    stream(StreamInfo{SupplementalCodecs: []string{"a"}}),
+		"variant HDCP level":            stream(StreamInfo{HDCPLevel: "NEW"}),
+		"variant CPC":                   stream(StreamInfo{AllowedCPC: []string{"a"}}),
+		"variant video range":           stream(StreamInfo{VideoRange: "A,B=1"}),
+		"variant video range quote":     stream(StreamInfo{VideoRange: "A\"B"}),
+		"variant layout":                stream(StreamInfo{ReqVideoLayout: []string{"CH-NEW"}}),
+		"variant layout twice":          stream(StreamInfo{ReqVideoLayout: []string{"CH-MONO/CH-MONO"}}),
+		"variant stable ID":             stream(StreamInfo{StableVariantID: ":"}),
+		"variant pathway":               stream(StreamInfo{PathwayID: "\""}),
+		"I-frame variant without URI":   iframe(StreamInfo{}),
+		"I-frame variant HDCP level":    iframe(StreamInfo{URI: "a", HDCPLevel: "NEW"}),
+		"session data without ID":       sessionData(SessionData{Value: "a"}),
+		"session data empty":            sessionData(SessionData{DataID: "a"}),
+		"session data with both":        sessionData(SessionData{DataID: "a", Value: "a", URI: "a"}),
+		"session data format":           sessionData(SessionData{DataID: "a", URI: "a", Format: "XML"}),
+		"session data format, no URI":   sessionData(SessionData{DataID: "a", Value: "a", Format: SessionDataRaw}),
+		"session key none":              sessionKey(Key{Method: KeyMethodNone}),
+		"session key without URI":       sessionKey(Key{Method: KeyMethodAES128}),
+		"session key IV":                sessionKey(Key{Method: KeyMethodAES256GCM, URI: "a", IV: "0xA"}),
+		"steering without URI":          &MultivariantPlaylist{ContentSteering: &ContentSteering{}},
+		"unknown is a multivariant tag": unknown("#EXT-X-MEDIA:TYPE=AUDIO"),
+
 		"date range without ID":            dateRange(DateRange{}),
 		"date range quote":                 dateRange(DateRange{ID: "\""}),
 		"date range newline":               dateRange(DateRange{ID: "a", Class: "\n"}),
@@ -171,6 +264,8 @@ func TestMarshalErrors(t *testing.T) {
 		"title with a tab":                 segment(Segment{URI: "a", Title: "a\tb"}),
 		"unknown has a tab":                unknown("#EXT-A:a\tb"),
 		"key none with URI":                segment(Segment{URI: "a", Keys: []Key{{Method: KeyMethodNone, URI: "k"}}}),
+		"channels reference":               &MultivariantPlaylist{Defines: v, Renditions: []Rendition{{Type: MediaTypeAudio, GroupID: "g", Name: "n", Channels: "{$v} !"}}},
+		"stable ID reference":              &MultivariantPlaylist{Defines: v, Variants: []Variant{{StreamInfo: StreamInfo{URI: "a", StableVariantID: "{$v} !"}}}},
 		"negative version":                 &MediaPlaylist{Version: -1},
 		"quote":                            defines(Define{Name: "a", Value: `"`}),
 		"newline":                          defines(Define{Name: "a", Value: "\n"}),
@@ -253,6 +348,7 @@ func TestMarshalErrorText(t *testing.T) {
 		`DateRanges[0]: SCTE35-OUT: invalid hexadecimal-sequence "zz"`:                                media(MediaPlaylist{DateRanges: []DateRange{{ID: "a", SCTE35Out: "zz"}}}),
 		"DateRanges[0]: X-FOO: value is empty":                                                        media(MediaPlaylist{DateRanges: []DateRange{{ID: "a", Extensions: []Attribute{{"X-FOO", "", true}}}}}),
 		`DateRanges[0]: CLASS: variable "q" is not declared before it is used`:                        media(MediaPlaylist{DateRanges: []DateRange{{ID: "a", Class: "{$q}"}}}),
+		`Variants[0]: CODECS: variable "q" is not declared before it is used`:                         &MultivariantPlaylist{Variants: []Variant{{StreamInfo: StreamInfo{URI: "a", Codecs: []string{"{$q}"}}}}},
 		"Segments[0]: KeysBeforeMap needs Map":                                                        media(MediaPlaylist{Segments: []Segment{{URI: "a", KeysBeforeMap: []Key{{Method: KeyMethodNone}}}}}),
 		"Segments[0]: UnknownTags[1]: control character U+000A is not allowed":                        media(MediaPlaylist{Segments: []Segment{{URI: "a", UnknownTags: newline}}}),
 		"pending segment: URI is empty":                                                               media(MediaPlaylist{Pending: &Segment{Parts: []Part{{}}}}),
@@ -262,6 +358,13 @@ func TestMarshalErrorText(t *testing.T) {
 		"target duration is not a whole number of seconds, 1 or more":                                 &MediaPlaylist{Segments: []Segment{{}}},
 		"Defines[1]: variable \"a\" is declared twice":                                                &MultivariantPlaylist{Defines: []Define{{Name: "a"}, {Name: "a"}}},
 		"UnknownTags[1]: control character U+000A is not allowed":                                     &MultivariantPlaylist{UnknownTags: newline},
+		"SessionData[0]: DATA-ID is empty":                                                            &MultivariantPlaylist{SessionData: []SessionData{{Value: "a"}}},
+		"SessionKeys[0]: METHOD of a session key is NONE":                                             &MultivariantPlaylist{SessionKeys: []Key{{Method: KeyMethodNone}}},
+		"Renditions[0]: invalid TYPE \"\"":                                                            &MultivariantPlaylist{Renditions: []Rendition{{GroupID: "g", Name: "n"}}},
+		"Variants[0]: URI is empty":                                                                   &MultivariantPlaylist{Variants: []Variant{{}}},
+		"IFrameVariants[0]: URI is empty":                                                             &MultivariantPlaylist{IFrameVariants: []IFrameVariant{{}}},
+		`Variants[0]: REQ-VIDEO-LAYOUT: entry "CH-MONO/CH-STEREO" sets CH twice`:                      &MultivariantPlaylist{Variants: []Variant{{StreamInfo: StreamInfo{URI: "a", ReqVideoLayout: []string{"CH-MONO/CH-STEREO"}}}}},
+		`Variants[0]: invalid video layout "CH-NEW"`:                                                  &MultivariantPlaylist{Variants: []Variant{{StreamInfo: StreamInfo{URI: "a", ReqVideoLayout: []string{"CH-NEW"}}}}},
 	}
 	for want, p := range tests {
 		if _, err := p.MarshalText(); err == nil || err.Error() != "m3u8: "+want {

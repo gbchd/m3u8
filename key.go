@@ -34,7 +34,8 @@ func isKeyFormatVersions(s string) bool {
 	return true
 }
 
-// Key is EXT-X-KEY.
+// Key is EXT-X-KEY in a media playlist and EXT-X-SESSION-KEY in a multivariant
+// playlist.
 type Key struct {
 	Method            KeyMethod
 	URI               string
@@ -52,6 +53,15 @@ func parseSegmentKey(a *attributeReader) (Key, error) {
 		return Key{}, fmt.Errorf("unknown key method %q", string(k.Method))
 	}
 	return k, err
+}
+
+// parseSessionKey reads EXT-X-SESSION-KEY.
+func parseSessionKey(a *attributeReader) (Key, error) {
+	k, err := parseKey(a)
+	if err != nil {
+		return Key{}, err
+	}
+	return k, k.checkSession()
 }
 
 // parseKey also returns the method if it returns an error from finish.
@@ -100,13 +110,22 @@ func (k Key) check(vars variables) error {
 	return nil
 }
 
+// checkSession applies Section 4.4.6.5.
+func (k Key) checkSession() error {
+	if k.Method == KeyMethodNone {
+		return errors.New("METHOD of a session key is NONE")
+	}
+	return nil
+}
+
 func (k *Key) minSize() int {
 	return len("#EXT-X-KEY:METHOD=\n") + len(k.Method) + attributeSize("URI", k.URI) + attributeSize("IV", k.IV) +
 		attributeSize("KEYFORMAT", k.KeyFormat) + attributeSize("KEYFORMATVERSIONS", k.KeyFormatVersions)
 }
 
-func (w *writer) key(k Key) {
-	a := w.attributes("EXT-X-KEY")
+// key writes the tag, which is EXT-X-KEY or EXT-X-SESSION-KEY.
+func (w *writer) key(tag string, k Key) {
+	a := w.attributes(tag)
 	a.requiredEnum("METHOD", k.Method, keyMethods...)
 	w.fail(k.check(w.vars))
 	a.quoted("URI", k.URI)

@@ -45,7 +45,7 @@ func Parse(data []byte) (Playlist, error) {
 	} else {
 		// A playlist without tags of either kind is an empty multivariant
 		// playlist (Section 4.1).
-		b = &multivariantParser{}
+		b = &multivariantParser{empty: kind == kindAny}
 	}
 	// If there are several errors, the first one from checkText or line.read is returned. If
 	// there is none, it is a tag of the wrong kind, and then one from parseLine.

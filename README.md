@@ -2,7 +2,7 @@
 
 A Go library that reads and writes [HLS](https://datatracker.ietf.org/doc/html/draft-pantos-hls-rfc8216bis) playlists: text to struct, and struct back to text.
 
-> **Status:** just started. There is no public API yet.
+> **Status:** early. Parsing and writing work for both playlist types; the API may still change.
 
 ## Goals
 

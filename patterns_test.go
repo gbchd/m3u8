@@ -22,16 +22,23 @@ func randomText(r *rand.Rand, pieces []string) string {
 // TestPatterns compares each check with the regular expression that says the same.
 func TestPatterns(t *testing.T) {
 	pieces := []string{"0", "1", "9", "a", "f", "g", "z", "A", "F", "G", "Z", "x", "X", "0x", "-", "+", ".", "/", ",", ":", "=", "_", "{$", "}", "{$a}", " ", "@", "[", "`", "{", "\x00", "\n", "\xff", "é"}
+	channels := `^([0-9]+(/([A-Z0-9-]+(,[A-Z0-9-]+)*)?|/[A-Z0-9-]+(,[A-Z0-9-]+)*(/([A-Z0-9-]+(,[A-Z0-9-]+)*)?)+)?|[A-Z0-9,/\x00-]*\x00[A-Z0-9,/\x00-]*)$`
 	tests := map[string]struct {
 		pattern string
 		check   func(string) bool
 	}{
-		"variable name":     {`^[a-zA-Z0-9_-]+$`, isVariableName},
-		"hexadecimal":       {`^0[xX][0-9A-F]+$`, isHexSequence},
-		"signed decimal":    {`^-?([0-9]+\.?[0-9]*|\.[0-9]+)$`, isSignedDecimal},
-		"absolute URI":      {`^[a-zA-Z][a-zA-Z0-9+.-]*:`, isAbsoluteURI},
-		"KEYFORMATVERSIONS": {`^0*[1-9][0-9]*(/0*[1-9][0-9]*)*$`, isKeyFormatVersions},
-		"variable":          {`\{\$[a-zA-Z0-9_-]+\}`, hasVariable},
+		"variable name":       {`^[a-zA-Z0-9_-]+$`, isVariableName},
+		"hexadecimal":         {`^0[xX][0-9A-F]+$`, isHexSequence},
+		"signed decimal":      {`^-?([0-9]+\.?[0-9]*|\.[0-9]+)$`, isSignedDecimal},
+		"absolute URI":        {`^[a-zA-Z][a-zA-Z0-9+.-]*:`, isAbsoluteURI},
+		"KEYFORMATVERSIONS":   {`^0*[1-9][0-9]*(/0*[1-9][0-9]*)*$`, isKeyFormatVersions},
+		"stable ID":           {`^[a-zA-Z0-9+/=._\x00-]+$`, isStableID},
+		"INSTREAM-ID":         {`^[a-zA-Z0-9.\x00]+$`, isInstreamID},
+		"CHANNELS":            {channels, isChannels},
+		"SUPPLEMENTAL-CODECS": {`^[^/]+(/[^/]+)*$`, isSupplementalCodec},
+		"caption ID":          {`^(CC[1-4]|SERVICE([1-9]|[1-5][0-9]|6[0-3]))$|\x00`, isCaptionID},
+		"ALLOWED-CPC":         {`^(.+:[A-Z0-9-]|.*\x00)[A-Z0-9-]*(/[A-Z0-9-]+)*$`, isAllowedCPC},
+		"variable":            {`\{\$[a-zA-Z0-9_-]+\}`, hasVariable},
 	}
 	for name, tt := range tests {
 		t.Run(name, func(t *testing.T) {
