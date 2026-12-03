@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# Playlist fixtures may use LF or CRLF on purpose: never convert them.
+*.m3u8 -text
