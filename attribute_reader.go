@@ -86,6 +86,10 @@ func (a *attributeReader) split(s string) error {
 	return nil
 }
 
+func isAttributeName(s string) bool {
+	return s != "" && allBytes(s, isLabelByte)
+}
+
 // finish is called after every known attribute is read. It returns
 // errIgnoreTag if the spec says to ignore the tag, which comes before other
 // errors because a newer version may have changed the rules of such a tag.
@@ -169,6 +173,19 @@ func (a *attributeReader) quoted(name string) string {
 	return value
 }
 
+// entries reads a quoted, comma-separated list.
+func (a *attributeReader) entries(name string) []string {
+	value := a.quoted(name)
+	if value == "" {
+		return nil
+	}
+	list := strings.Split(value, ",")
+	if slices.Contains(list, "") {
+		a.fail(name, errors.New("list has an empty entry"))
+	}
+	return list
+}
+
 // enum reads an enumerated-string. Other values than those make finish ignore
 // the tag.
 func (a *attributeReader) enum[T ~string](name string, values ...T) T {
@@ -196,6 +213,18 @@ func (a *attributeReader) unquoted[T any](name string, parse func(string) (T, er
 	return v
 }
 
+func (a *attributeReader) integer(name string) uint64 {
+	return a.unquoted(name, parseInteger)
+}
+
+// optionalInteger returns nil if the attribute is missing.
+func (a *attributeReader) optionalInteger(name string) *uint64 {
+	if !a.has(name) {
+		return nil
+	}
+	return new(a.integer(name))
+}
+
 func (a *attributeReader) duration(name string) time.Duration {
 	return a.unquoted(name, parseDuration)
 }
@@ -210,6 +239,26 @@ func (a *attributeReader) optionalDuration(name string) *time.Duration {
 
 func (a *attributeReader) signedDuration(name string) time.Duration {
 	return a.unquoted(name, parseSignedDuration)
+}
+
+// hex reads a hexadecimal-sequence as written.
+func (a *attributeReader) hex(name string) string {
+	return a.unquoted(name, func(s string) (string, error) { return s, checkHex(s, a.vars) })
+}
+
+// date reads a quoted date. If it uses a variable, it returns the text as written.
+func (a *attributeReader) date(name string) (t time.Time, text string) {
+	value, ok := a.lookup(name, true)
+	if !ok {
+		return time.Time{}, ""
+	}
+	if hasVariable(value) {
+		a.fail(name, checkReference(value, dateChars, a.vars))
+		return time.Time{}, value
+	}
+	t, err := parseDate(value)
+	a.fail(name, err)
+	return t, ""
 }
 
 // byteRange reads a quoted byte range.

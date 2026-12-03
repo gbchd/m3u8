@@ -3,6 +3,7 @@ package m3u8
 import (
 	"fmt"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -11,7 +12,8 @@ import (
 // of the attributeReader methods that read the result.
 type attributeWriter struct {
 	w     *writer
-	start int // of the list in the buffer
+	start int      // of the list in the buffer
+	names *nameSet // if not nil, gets the name of each attribute
 }
 
 // attributes starts a tag with an attribute list, which finish ends.
@@ -25,6 +27,9 @@ func (a *attributeWriter) finish() { a.w.endLine() }
 
 // name starts an attribute, whose value comes next.
 func (a *attributeWriter) name(name string) {
+	if a.names != nil {
+		a.names.put(name)
+	}
 	if len(a.w.buf) > a.start {
 		a.w.buf = append(a.w.buf, ',')
 	}
@@ -45,6 +50,26 @@ func attributeSize(name, value string) int {
 		return 0
 	}
 	return len(",=") + len(name) + len(value)
+}
+
+// entriesSize returns the length of a list without quotes, or 0 for an empty list.
+func entriesSize[T ~string](name string, list []T) int {
+	if len(list) == 0 {
+		return 0
+	}
+	n := len("=") + len(name)
+	for _, s := range list {
+		n += len(",") + len(s)
+	}
+	return n
+}
+
+// dateSize is the length of a date attribute, or 0 for the zero time.
+func dateSize(name string, t time.Time) int {
+	if t.IsZero() {
+		return 0
+	}
+	return len(`,=""`) + len(name) + len("2000-01-01T00:00:00.000Z")
 }
 
 // The methods below add one attribute of the given type. Unless a comment says
@@ -103,6 +128,51 @@ func (a *attributeWriter) yes(name string, value bool) {
 	}
 }
 
+func (a *attributeWriter) integer(name string, n uint64) {
+	if n != 0 {
+		a.requiredInteger(name, n)
+	}
+}
+
+// optionalInteger adds nothing if n is nil.
+func (a *attributeWriter) optionalInteger(name string, n *uint64) {
+	if n != nil {
+		a.requiredInteger(name, *n)
+	}
+}
+
+// entries adds a quoted, comma-separated list. Each check runs on the whole list
+// before the next one, because only the first error is kept.
+func (a *attributeWriter) entries[T ~string](name string, list []T) {
+	if len(list) == 0 {
+		return
+	}
+	for _, s := range list {
+		if s == "" || strings.IndexByte(string(s), ',') >= 0 {
+			a.w.fail(fmt.Errorf("%s has an invalid entry %q", name, string(s)))
+		}
+	}
+	for _, s := range list {
+		a.checkQuotes(name, string(s))
+	}
+	a.name(name)
+	a.w.quote()
+	for i, s := range list {
+		a.fail(name, a.w.vars.check(string(s))) // no variable contains a comma
+		if i > 0 {
+			a.w.buf = append(a.w.buf, ',')
+		}
+		a.w.text(string(s))
+	}
+	a.w.quote()
+}
+
+// requiredInteger also adds zero.
+func (a *attributeWriter) requiredInteger(name string, n uint64) {
+	a.name(name)
+	a.w.buf = strconv.AppendUint(a.w.buf, n, 10)
+}
+
 // optionalDuration adds nothing if d is nil.
 func (a *attributeWriter) optionalDuration(name string, d *time.Duration) {
 	if d != nil {
@@ -122,6 +192,29 @@ func (a *attributeWriter) requiredDuration(name string, d time.Duration) {
 func (a *attributeWriter) signedDuration(name string, d time.Duration) {
 	a.name(name)
 	a.w.buf = appendDuration(a.w.buf, d)
+}
+
+// hex adds a hexadecimal-sequence.
+func (a *attributeWriter) hex(name, value string) {
+	if value != "" {
+		a.fail(name, checkHex(value, a.w.vars))
+		a.add(name, value)
+	}
+}
+
+// date adds a quoted date, or the text of a date that uses a variable.
+func (a *attributeWriter) date(name string, t time.Time, text string) {
+	if text != "" {
+		if !t.IsZero() {
+			a.w.fail(fmt.Errorf("%s has both a date and a text", name))
+		}
+		a.reference(name, text, dateChars)
+	} else if !t.IsZero() {
+		a.name(name)
+		a.w.quote()
+		a.w.date(t)
+		a.w.quote()
+	}
 }
 
 // byteRange adds a quoted byte range.

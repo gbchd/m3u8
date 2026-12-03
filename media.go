@@ -22,6 +22,8 @@ type MediaPlaylist struct {
 	IFramesOnly           bool           // EXT-X-I-FRAMES-ONLY
 	PartTarget            *time.Duration // EXT-X-PART-INF; zero is a real value
 	ServerControl         *ServerControl // EXT-X-SERVER-CONTROL
+	Skip                  *Skip          // EXT-X-SKIP
+	DateRanges            []DateRange    // EXT-X-DATERANGE
 	UnknownTags           []string       // before the first segment tag
 
 	Segments []Segment
@@ -29,6 +31,9 @@ type MediaPlaylist struct {
 	// such as the parts of a live segment that is not finished yet.
 	// Its URI, Duration and Title are not used.
 	Pending *Segment
+
+	PreloadHints     []PreloadHint     // EXT-X-PRELOAD-HINT
+	RenditionReports []RenditionReport // EXT-X-RENDITION-REPORT
 }
 
 // PlaylistType is the value of EXT-X-PLAYLIST-TYPE.
@@ -174,6 +179,21 @@ func (m *MediaPlaylist) parseTag(l *line, a *attributeReader) error {
 		m.PartTarget, err = parsePartInf(a.read(l.value))
 	case "EXT-X-SERVER-CONTROL":
 		m.ServerControl, err = parseServerControl(a.read(l.value))
+	case "EXT-X-SKIP":
+		m.Skip, err = parseSkip(a.read(l.value))
+		// The skipped segments are the oldest ones (Section 6.2.5.1).
+		if err == nil && m.Skip.SkippedSegments > 0 && len(m.Segments) > 0 {
+			err = errors.New("EXT-X-SKIP is after a segment")
+		}
+	case "EXT-X-DATERANGE":
+		err = appendTag(&m.DateRanges, l, a, parseDateRange)
+	case "EXT-X-PRELOAD-HINT":
+		var h PreloadHint
+		if h, err = parsePreloadHint(a.read(l.value)); err == nil {
+			m.addPreloadHint(h)
+		}
+	case "EXT-X-RENDITION-REPORT":
+		err = appendTag(&m.RenditionReports, l, a, parseRenditionReport)
 	}
 	return err
 }
@@ -237,10 +257,12 @@ func (s ServerControl) check() error {
 }
 
 // checkByteRange checks that a range without an offset continues a range of
-// the same resource (Section 4.4.4.2).
+// the same resource (Section 4.4.4.2). In a delta update, the segment before
+// the first one can be skipped, so it cannot be checked (Section 6.2.5.1).
 func (m *MediaPlaylist) checkByteRange(i int) error {
 	s := &m.Segments[i]
-	if s.ByteRange == nil || s.ByteRange.Offset != nil {
+	skipped := i == 0 && m.Skip != nil && m.Skip.SkippedSegments > 0
+	if s.ByteRange == nil || s.ByteRange.Offset != nil || skipped {
 		return nil
 	}
 	if i == 0 || m.Segments[i-1].ByteRange == nil || !sameResource(m.Segments[i-1].URI, s.URI) {
@@ -255,6 +277,10 @@ func (m *MediaPlaylist) MarshalText() ([]byte, error) {
 	w := writer{buf: newBuffer(m.minSize())}
 	w.header(header{m.Version, m.IndependentSegments, m.Start, m.Defines}, true)
 	w.mediaTags(m)
+	if m.Skip != nil {
+		w.skip(m.Skip)
+	}
+	w.items("DateRanges", len(m.DateRanges), func(i int) { w.dateRange(&m.DateRanges[i]) })
 	w.unknownTags(m.UnknownTags)
 	w.items("Segments", len(m.Segments), func(i int) {
 		w.fail(m.checkByteRange(i))
@@ -267,6 +293,8 @@ func (m *MediaPlaylist) MarshalText() ([]byte, error) {
 			w.err = fmt.Errorf("pending segment: %w", w.err)
 		}
 	}
+	w.items("PreloadHints", len(m.PreloadHints), func(i int) { w.preloadHint(&m.PreloadHints[i]) })
+	w.items("RenditionReports", len(m.RenditionReports), func(i int) { w.renditionReport(m.RenditionReports[i]) })
 	if m.EndList {
 		w.flag("EXT-X-ENDLIST")
 	}
@@ -276,6 +304,9 @@ func (m *MediaPlaylist) MarshalText() ([]byte, error) {
 // minSize returns a length that the text is never below.
 func (m *MediaPlaylist) minSize() int {
 	n := len("#EXTM3U\n#EXT-X-TARGETDURATION:1\n") + linesSize(m.UnknownTags)
+	for i := range m.DateRanges {
+		n += m.DateRanges[i].minSize()
+	}
 	for i := range m.Segments {
 		s := &m.Segments[i]
 		n += len("#EXTINF:1,\n\n") + len(s.URI) + len(s.Title) + s.minTagsSize()

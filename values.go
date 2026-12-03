@@ -65,6 +65,13 @@ func isHexSequence(s string) bool {
 	return len(s) > 2 && s[0] == '0' && (s[1] == 'x' || s[1] == 'X') && allBytes(s[2:], isHexDigit)
 }
 
+// isSignedDecimal reports whether s is a signed-decimal-floating-point
+// (Section 4.2).
+func isSignedDecimal(s string) bool {
+	whole, frac, _ := strings.Cut(strings.TrimPrefix(s, "-"), ".")
+	return (whole != "" || frac != "") && allBytes(whole, isDigit) && allBytes(frac, isDigit)
+}
+
 func isHexDigit(c byte) bool { return isDigit(c) || 'A' <= c && c <= 'F' }
 
 func isDigit(c byte) bool { return '0' <= c && c <= '9' }

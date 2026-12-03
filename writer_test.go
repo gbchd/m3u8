@@ -2,6 +2,8 @@ package m3u8
 
 import (
 	"path/filepath"
+	"slices"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -84,6 +86,26 @@ gap.mp4
 #EXT-X-PART:URI="267.0.mp4",DURATION=0.5
 #EXT-PENDING
 `,
+		"media-metadata": `#EXTM3U
+#EXT-X-VERSION:10
+#EXT-X-DEFINE:NAME="v",VALUE="0xAB"
+#EXT-X-TARGETDURATION:4
+#EXT-X-SKIP:SKIPPED-SEGMENTS=3,RECENTLY-REMOVED-DATERANGES="old-1	{$v}"
+#EXT-X-DATERANGE:ID="splice-6FFFFFF0",START-DATE="2014-03-05T11:15:00.000Z",PLANNED-DURATION=59.993,SCTE35-OUT=0xFC002F000000000000FF000014056FFFFFF000E081622DCAFF000052636200000000000A0008029896F50000008700000000
+#EXT-X-DATERANGE:ID="splice-6FFFFFF0",DURATION=0,SCTE35-CMD=0XFC,SCTE35-IN={$v}
+#EXT-X-DATERANGE:ID="ad-{$v}",CLASS="com.example",START-DATE="2014-03-05T12:00:00.500+01:00",CUE="ONCE,PRE,{$v}",END-DATE="2014-03-05T12:30:00.000Z",X-URI="{$v}/ad,1",X-HEX=0xFF,X-VAR={$v},X-NUMBER=-1.50
+#EXT-X-DATERANGE:ID="next",CLASS="c",START-DATE="2014-03-05T13:00:00.000Z",END-ON-NEXT=YES
+#EXT-HEADER
+#EXT-X-PROGRAM-DATE-TIME:2014-03-05T11:15:00.000Z
+#EXT-X-BYTERANGE:10
+#EXTINF:4,
+a.mp4
+#EXT-X-PART:URI="b.mp4",DURATION=2,BYTERANGE="5@0"
+#EXT-X-PRELOAD-HINT:TYPE=PART,URI="b.mp4",BYTERANGE-START=5
+#EXT-X-PRELOAD-HINT:TYPE=MAP,URI="{$v}",BYTERANGE-LENGTH=0
+#EXT-X-RENDITION-REPORT:URI="/1M/LL-HLS.m3u8",LAST-MSN=274,LAST-PART=1
+#EXT-X-RENDITION-REPORT:LAST-MSN=0,LAST-PART=0
+`,
 	}
 	for name, want := range tests {
 		t.Run(name, func(t *testing.T) {
@@ -106,6 +128,12 @@ func TestMarshalErrors(t *testing.T) {
 	segment := func(s Segment) Playlist { return &MediaPlaylist{Segments: []Segment{s}} }
 	defines := func(d ...Define) Playlist { return &MultivariantPlaylist{Defines: d} }
 	unknown := func(s string) Playlist { return &MultivariantPlaylist{UnknownTags: []string{s}} }
+	dateRange := func(d DateRange) Playlist { return &MediaPlaylist{DateRanges: []DateRange{d}} }
+	extension := func(x ...Attribute) Playlist { return dateRange(DateRange{ID: "a", Extensions: x}) }
+	skip := func(ids ...string) Playlist { return &MediaPlaylist{Skip: &Skip{RecentlyRemovedDateRanges: ids}} }
+	hint := func(h PreloadHint) Playlist { return &MediaPlaylist{PreloadHints: []PreloadHint{h}} }
+	report := func(r RenditionReport) Playlist { return &MediaPlaylist{RenditionReports: []RenditionReport{r}} }
+	start := time.Date(2020, 1, 1, 0, 0, 0, 0, time.UTC)
 	v := []Define{{Name: "v", Value: "x"}}
 	rangeSegment := func(b *ByteRange) Playlist {
 		return &MediaPlaylist{Defines: v, Segments: []Segment{{URI: "a", ByteRange: b}}}
@@ -113,62 +141,93 @@ func TestMarshalErrors(t *testing.T) {
 	mapRange := func(b *ByteRange) Playlist {
 		return &MediaPlaylist{Defines: v, Segments: []Segment{{URI: "a", Map: &Map{URI: "m", ByteRange: b}}}}
 	}
+	dateText := func(d DateRange) Playlist { return &MediaPlaylist{Defines: v, DateRanges: []DateRange{d}} }
 	tests := map[string]Playlist{
-		"title with a tab":          segment(Segment{URI: "a", Title: "a\tb"}),
-		"unknown has a tab":         unknown("#EXT-A:a\tb"),
-		"key none with URI":         segment(Segment{URI: "a", Keys: []Key{{Method: KeyMethodNone, URI: "k"}}}),
-		"negative version":          &MediaPlaylist{Version: -1},
-		"quote":                     defines(Define{Name: "a", Value: `"`}),
-		"newline":                   defines(Define{Name: "a", Value: "\n"}),
-		"bad UTF-8":                 defines(Define{Name: "a", Value: "\xff"}),
-		"empty define":              defines(Define{}),
-		"two names":                 defines(Define{Name: "a", QueryParam: "b"}),
-		"import":                    defines(Define{Import: "a"}),
-		"value without name":        defines(Define{QueryParam: "a", Value: "b"}),
-		"duplicate name":            defines(Define{Name: "a"}, Define{QueryParam: "a"}),
-		"undeclared in define":      defines(Define{Name: "a", Value: "{$b}"}),
-		"undeclared in URI":         segment(Segment{URI: "{$a}"}),
-		"empty URI":                 segment(Segment{}),
-		"URI like a comment":        segment(Segment{URI: "#a"}),
-		"URI with a space":          segment(Segment{URI: "a b"}),
-		"negative duration":         segment(Segment{URI: "a", Duration: -1}),
-		"title with a newline":      segment(Segment{URI: "a", Title: "a\nb"}),
-		"unknown is known":          unknown("#EXT-X-DEFINE:NAME=a"),
-		"unknown known flag":        unknown("#EXTM3U"),
-		"unknown known space":       unknown("#EXT-X-VERSION 3"),
-		"unknown has two lines":     unknown("#EXT-A\n#EXT-B"),
-		"unknown not a tag":         unknown("# EXT-A"),
-		"unknown empty":             unknown(""),
-		"unknown in segment":        segment(Segment{URI: "a", UnknownTags: []string{"b"}}),
-		"target fraction":           &MediaPlaylist{TargetDuration: 1},
-		"target negative":           &MediaPlaylist{TargetDuration: -time.Second},
-		"target missing":            &MediaPlaylist{},
-		"playlist type":             &MediaPlaylist{Type: "LIVE"},
-		"part target":               &MediaPlaylist{PartTarget: new(time.Duration(-1))},
-		"hold back":                 &MediaPlaylist{ServerControl: &ServerControl{HoldBack: new(time.Duration(-1))}},
-		"skip without boundary":     &MediaPlaylist{ServerControl: &ServerControl{CanSkipDateRanges: true}},
-		"range without previous":    segment(Segment{URI: "a", ByteRange: &ByteRange{Length: 1}}),
-		"key without method":        segment(Segment{URI: "a", Keys: []Key{{}}}),
-		"key method":                segment(Segment{URI: "a", Keys: []Key{{Method: "NEW", URI: "a"}}}),
-		"key without URI":           segment(Segment{URI: "a", Keys: []Key{{Method: KeyMethodAES128}}}),
-		"key IV":                    segment(Segment{URI: "a", Keys: []Key{{Method: KeyMethodAES128, URI: "a", IV: "0x1,A=1"}}}),
-		"key format":                segment(Segment{URI: "a", Keys: []Key{{Method: KeyMethodAES128, URI: "a", KeyFormat: "\""}}}),
-		"map without URI":           segment(Segment{URI: "a", Map: &Map{}}),
-		"range with a text":         rangeSegment(&ByteRange{Text: "{$v}", Offset: new(uint64(0))}),
-		"map range and text":        mapRange(&ByteRange{Length: 1, Offset: new(uint64(0)), Text: "{$v}"}),
-		"map length and text":       mapRange(&ByteRange{Length: 1, Text: "{$v}"}),
-		"map offset and text":       mapRange(&ByteRange{Offset: new(uint64(1)), Text: "{$v}"}),
-		"map text without variable": mapRange(&ByteRange{Text: "5@0"}),
-		"map text undeclared":       mapRange(&ByteRange{Text: "{$w}"}),
-		"map text quote":            mapRange(&ByteRange{Text: "{$v}\""}),
-		"map without offset":        segment(Segment{URI: "a", Map: &Map{URI: "a", ByteRange: &ByteRange{}}}),
-		"key before map":            segment(Segment{URI: "a", KeysBeforeMap: []Key{{}}, Map: &Map{URI: "a"}}),
-		"date year":                 segment(Segment{URI: "a", ProgramDateTime: time.Date(10000, 1, 1, 0, 0, 0, 0, time.UTC)}),
-		"date zone":                 segment(Segment{URI: "a", ProgramDateTime: time.Date(2000, 1, 1, 0, 0, 0, 0, time.FixedZone("", 1))}),
-		"part without URI":          segment(Segment{URI: "a", Parts: []Part{{}}}),
-		"part duration":             segment(Segment{URI: "a", Parts: []Part{{URI: "a", Duration: -1}}}),
-		"pending part":              &MediaPlaylist{Pending: &Segment{Parts: []Part{{}}}},
-		"unknown in pending":        &MediaPlaylist{Pending: &Segment{UnknownTags: []string{"b"}}},
+		"date range without ID":            dateRange(DateRange{}),
+		"date range quote":                 dateRange(DateRange{ID: "\""}),
+		"date range newline":               dateRange(DateRange{ID: "a", Class: "\n"}),
+		"date range reference":             dateRange(DateRange{ID: "{$a}"}),
+		"date range start":                 dateRange(DateRange{ID: "a", StartDate: time.Date(10000, 1, 1, 0, 0, 0, 0, time.UTC)}),
+		"date range end":                   dateRange(DateRange{ID: "a", EndDate: time.Date(10000, 1, 1, 0, 0, 0, 0, time.UTC)}),
+		"date range duration":              dateRange(DateRange{ID: "a", Duration: new(time.Duration(-1))}),
+		"date range planned":               dateRange(DateRange{ID: "a", PlannedDuration: new(time.Duration(-1))}),
+		"date range cue":                   dateRange(DateRange{ID: "a", Cue: []Cue{"NEW"}}),
+		"date range empty cue":             dateRange(DateRange{ID: "a", Cue: []Cue{""}}),
+		"date range hex":                   dateRange(DateRange{ID: "a", SCTE35Cmd: "0x1,A=1"}),
+		"extension name":                   extension(Attribute{Name: "X-a", Value: "1"}),
+		"extension prefix":                 extension(Attribute{Name: "CLASS", Value: "1"}),
+		"extension empty":                  extension(Attribute{Name: "X-A", Quoted: true}),
+		"extension quote":                  extension(Attribute{Name: "X-A", Value: "\"", Quoted: true}),
+		"extension unquoted":               extension(Attribute{Name: "X-A", Value: "1,X-B=1"}),
+		"extension twice":                  extension(Attribute{Name: "X-A", Value: "1"}, Attribute{Name: "X-A", Value: "1"}),
+		"skip empty ID":                    skip(""),
+		"skip ID with a tab":               skip("a\tb"),
+		"skip ID with a quote":             skip("\""),
+		"hint type":                        hint(PreloadHint{Type: "NEW", URI: "a"}),
+		"hint without URI":                 hint(PreloadHint{Type: PreloadHintMap}),
+		"report empty":                     report(RenditionReport{}),
+		"report quote":                     report(RenditionReport{URI: "\""}),
+		"report absolute URI":              report(RenditionReport{URI: "HTTPS://example.com/a"}),
+		"title with a tab":                 segment(Segment{URI: "a", Title: "a\tb"}),
+		"unknown has a tab":                unknown("#EXT-A:a\tb"),
+		"key none with URI":                segment(Segment{URI: "a", Keys: []Key{{Method: KeyMethodNone, URI: "k"}}}),
+		"negative version":                 &MediaPlaylist{Version: -1},
+		"quote":                            defines(Define{Name: "a", Value: `"`}),
+		"newline":                          defines(Define{Name: "a", Value: "\n"}),
+		"bad UTF-8":                        defines(Define{Name: "a", Value: "\xff"}),
+		"empty define":                     defines(Define{}),
+		"two names":                        defines(Define{Name: "a", QueryParam: "b"}),
+		"import":                           defines(Define{Import: "a"}),
+		"value without name":               defines(Define{QueryParam: "a", Value: "b"}),
+		"duplicate name":                   defines(Define{Name: "a"}, Define{QueryParam: "a"}),
+		"undeclared in define":             defines(Define{Name: "a", Value: "{$b}"}),
+		"undeclared in URI":                segment(Segment{URI: "{$a}"}),
+		"empty URI":                        segment(Segment{}),
+		"URI like a comment":               segment(Segment{URI: "#a"}),
+		"URI with a space":                 segment(Segment{URI: "a b"}),
+		"negative duration":                segment(Segment{URI: "a", Duration: -1}),
+		"title with a newline":             segment(Segment{URI: "a", Title: "a\nb"}),
+		"unknown is known":                 unknown("#EXT-X-DEFINE:NAME=a"),
+		"unknown known flag":               unknown("#EXTM3U"),
+		"unknown known space":              unknown("#EXT-X-VERSION 3"),
+		"unknown has two lines":            unknown("#EXT-A\n#EXT-B"),
+		"unknown not a tag":                unknown("# EXT-A"),
+		"unknown empty":                    unknown(""),
+		"unknown in segment":               segment(Segment{URI: "a", UnknownTags: []string{"b"}}),
+		"target fraction":                  &MediaPlaylist{TargetDuration: 1},
+		"target negative":                  &MediaPlaylist{TargetDuration: -time.Second},
+		"target missing":                   &MediaPlaylist{},
+		"playlist type":                    &MediaPlaylist{Type: "LIVE"},
+		"part target":                      &MediaPlaylist{PartTarget: new(time.Duration(-1))},
+		"hold back":                        &MediaPlaylist{ServerControl: &ServerControl{HoldBack: new(time.Duration(-1))}},
+		"skip without boundary":            &MediaPlaylist{ServerControl: &ServerControl{CanSkipDateRanges: true}},
+		"range without previous":           segment(Segment{URI: "a", ByteRange: &ByteRange{Length: 1}}),
+		"range after zero skipped":         &MediaPlaylist{Skip: &Skip{}, Segments: []Segment{{URI: "a", ByteRange: &ByteRange{Length: 1}}}},
+		"key without method":               segment(Segment{URI: "a", Keys: []Key{{}}}),
+		"key method":                       segment(Segment{URI: "a", Keys: []Key{{Method: "NEW", URI: "a"}}}),
+		"key without URI":                  segment(Segment{URI: "a", Keys: []Key{{Method: KeyMethodAES128}}}),
+		"key IV":                           segment(Segment{URI: "a", Keys: []Key{{Method: KeyMethodAES128, URI: "a", IV: "0x1,A=1"}}}),
+		"key format":                       segment(Segment{URI: "a", Keys: []Key{{Method: KeyMethodAES128, URI: "a", KeyFormat: "\""}}}),
+		"map without URI":                  segment(Segment{URI: "a", Map: &Map{}}),
+		"range with a text":                rangeSegment(&ByteRange{Text: "{$v}", Offset: new(uint64(0))}),
+		"map range and text":               mapRange(&ByteRange{Length: 1, Offset: new(uint64(0)), Text: "{$v}"}),
+		"map length and text":              mapRange(&ByteRange{Length: 1, Text: "{$v}"}),
+		"map offset and text":              mapRange(&ByteRange{Offset: new(uint64(1)), Text: "{$v}"}),
+		"map text without variable":        mapRange(&ByteRange{Text: "5@0"}),
+		"map text undeclared":              mapRange(&ByteRange{Text: "{$w}"}),
+		"map text quote":                   mapRange(&ByteRange{Text: "{$v}\""}),
+		"date range date and text":         dateText(DateRange{ID: "a", StartDate: start, StartDateText: "{$v}"}),
+		"date range text without variable": dateText(DateRange{ID: "a", EndDateText: "2020-01-01"}),
+		"date range text undeclared":       dateText(DateRange{ID: "a", EndDateText: "{$w}"}),
+		"date range cue with a space":      dateText(DateRange{ID: "a", Cue: []Cue{"{$v} x"}}),
+		"map without offset":               segment(Segment{URI: "a", Map: &Map{URI: "a", ByteRange: &ByteRange{}}}),
+		"key before map":                   segment(Segment{URI: "a", KeysBeforeMap: []Key{{}}, Map: &Map{URI: "a"}}),
+		"date year":                        segment(Segment{URI: "a", ProgramDateTime: time.Date(10000, 1, 1, 0, 0, 0, 0, time.UTC)}),
+		"date zone":                        segment(Segment{URI: "a", ProgramDateTime: time.Date(2000, 1, 1, 0, 0, 0, 0, time.FixedZone("", 1))}),
+		"part without URI":                 segment(Segment{URI: "a", Parts: []Part{{}}}),
+		"part duration":                    segment(Segment{URI: "a", Parts: []Part{{URI: "a", Duration: -1}}}),
+		"pending part":                     &MediaPlaylist{Pending: &Segment{Parts: []Part{{}}}},
+		"unknown in pending":               &MediaPlaylist{Pending: &Segment{UnknownTags: []string{"b"}}},
 	}
 	for name, p := range tests {
 		t.Run(name, func(t *testing.T) {
@@ -191,9 +250,15 @@ func TestMarshalErrorText(t *testing.T) {
 	tests := map[string]Playlist{
 		"Segments[2]: control character U+000A is not allowed":                                        media(MediaPlaylist{Segments: []Segment{{URI: "a"}, {URI: "a"}, {URI: "a", Title: "x\ny"}, {}}}),
 		"Segments[1]: byte range has no offset and does not follow a byte range of the same resource": media(MediaPlaylist{Segments: []Segment{{URI: "a"}, {URI: "a", ByteRange: &ByteRange{}}}}),
+		`DateRanges[0]: SCTE35-OUT: invalid hexadecimal-sequence "zz"`:                                media(MediaPlaylist{DateRanges: []DateRange{{ID: "a", SCTE35Out: "zz"}}}),
+		"DateRanges[0]: X-FOO: value is empty":                                                        media(MediaPlaylist{DateRanges: []DateRange{{ID: "a", Extensions: []Attribute{{"X-FOO", "", true}}}}}),
+		`DateRanges[0]: CLASS: variable "q" is not declared before it is used`:                        media(MediaPlaylist{DateRanges: []DateRange{{ID: "a", Class: "{$q}"}}}),
 		"Segments[0]: KeysBeforeMap needs Map":                                                        media(MediaPlaylist{Segments: []Segment{{URI: "a", KeysBeforeMap: []Key{{Method: KeyMethodNone}}}}}),
 		"Segments[0]: UnknownTags[1]: control character U+000A is not allowed":                        media(MediaPlaylist{Segments: []Segment{{URI: "a", UnknownTags: newline}}}),
 		"pending segment: URI is empty":                                                               media(MediaPlaylist{Pending: &Segment{Parts: []Part{{}}}}),
+		"DateRanges[1]: ID is empty":                                                                  media(MediaPlaylist{DateRanges: []DateRange{{ID: "a"}, {}}}),
+		"PreloadHints[0]: URI is empty":                                                               media(MediaPlaylist{PreloadHints: []PreloadHint{{Type: PreloadHintMap}}}),
+		"RenditionReports[0]: rendition report is empty":                                              media(MediaPlaylist{RenditionReports: []RenditionReport{{}}}),
 		"target duration is not a whole number of seconds, 1 or more":                                 &MediaPlaylist{Segments: []Segment{{}}},
 		"Defines[1]: variable \"a\" is declared twice":                                                &MultivariantPlaylist{Defines: []Define{{Name: "a"}, {Name: "a"}}},
 		"UnknownTags[1]: control character U+000A is not allowed":                                     &MultivariantPlaylist{UnknownTags: newline},
@@ -205,6 +270,38 @@ func TestMarshalErrorText(t *testing.T) {
 	}
 }
 
+// TestMarshalManyExtensions has more names than nameSet compares one by one.
+func TestMarshalManyExtensions(t *testing.T) {
+	list := make([]Attribute, 0, 30_000)
+	for i := range 30_000 {
+		list = append(list, Attribute{Name: "X-" + strconv.Itoa(i), Value: "1"})
+	}
+	marshal := func(extra ...Attribute) error {
+		d := DateRange{ID: "a", Extensions: append(slices.Clip(list), extra...)}
+		_, err := (&MediaPlaylist{TargetDuration: time.Second, DateRanges: []DateRange{d, d}}).MarshalText()
+		return err
+	}
+	start := time.Now()
+	if err := marshal(); err != nil {
+		t.Error(err)
+	}
+	if d := time.Since(start); d > time.Second {
+		t.Errorf("took %v", d)
+	}
+	for name, want := range map[string]string{
+		"X-0":     "m3u8: DateRanges[0]: X-0 appears twice",
+		"X-29999": "m3u8: DateRanges[0]: X-29999 appears twice",
+		"ID":      "m3u8: DateRanges[0]: ID appears twice",
+		"CLASS":   `m3u8: DateRanges[0]: CLASS: invalid extension attribute name "CLASS"`,
+	} {
+		if err := marshal(Attribute{Name: name, Value: "1"}); err == nil || err.Error() != want {
+			t.Errorf("%s: got error %v, want %s", name, err, want)
+		}
+	}
+}
+
+// TestMinSize checks that minSize is never above the length of the text, and that
+// little of the buffer is left over.
 func TestMinSize(t *testing.T) {
 	files, err := filepath.Glob("testdata/*.m3u8")
 	if err != nil {

@@ -54,9 +54,11 @@ func plainVOD(tb testing.TB) []byte {
 	return marshal(tb, m)
 }
 
-// lowLatency is a live playlist with parts, dates and keys.
+// lowLatency is a live playlist with parts, dates, keys and date ranges.
 func lowLatency(tb testing.TB) []byte {
 	m := parseFixture[*MediaPlaylist](tb, "media-low-latency")
+	metadata := parseFixture[*MediaPlaylist](tb, "media-metadata")
+	m.Defines, m.PreloadHints, m.RenditionReports = metadata.Defines, metadata.PreloadHints, metadata.RenditionReports
 	s := m.Segments[0]
 	m.Segments = nil
 	for i := range 100 {
@@ -70,6 +72,12 @@ func lowLatency(tb testing.TB) []byte {
 		}
 		m.Segments = append(m.Segments, next)
 	}
+	for i := range 25 {
+		for _, d := range metadata.DateRanges {
+			d.ID = fmt.Sprintf("%s-%d", d.ID, i)
+			m.DateRanges = append(m.DateRanges, d)
+		}
+	}
 	return marshal(tb, m)
 }
 
@@ -79,7 +87,7 @@ type benchPlaylist struct {
 }
 
 func benchPlaylists(tb testing.TB) []benchPlaylist {
-	small := []string{"media-vod", "media-low-latency", "plain-m3u"}
+	small := []string{"media-vod", "media-low-latency", "media-metadata", "dates", "plain-m3u"}
 	list := make([]benchPlaylist, 0, 3+len(small))
 	list = append(list,
 		benchPlaylist{"long-vod", longVOD(tb)},

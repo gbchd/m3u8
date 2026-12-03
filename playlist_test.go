@@ -41,6 +41,8 @@ func roundTrip(t testing.TB, data []byte) (Playlist, string) {
 }
 
 func TestParseRoundTrip(t *testing.T) {
+	date := time.Date(2010, 2, 19, 14, 54, 0, 0, time.UTC)
+	start := time.Date(2020, 1, 1, 0, 0, 0, 0, time.UTC)
 	tests := map[string]Playlist{
 		"shared-multivariant": &MultivariantPlaylist{
 			Version:             11,
@@ -71,6 +73,14 @@ func TestParseRoundTrip(t *testing.T) {
 		"empty":        &MultivariantPlaylist{},
 		"plain-m3u":    &MultivariantPlaylist{},
 		"ignored-key":  &MediaPlaylist{TargetDuration: 4 * time.Second, UnknownTags: []string{"#EXT-FOO"}},
+		"sequence-zero": &MediaPlaylist{
+			TargetDuration:        4 * time.Second,
+			MediaSequence:         new(uint64(0)),
+			DiscontinuitySequence: new(uint64(0)),
+			Skip:                  &Skip{},
+			Segments:              []Segment{{URI: "a"}},
+			Pending:               &Segment{Parts: []Part{{URI: "p", Duration: time.Second}}},
+		},
 		"sequence-before-uri": &MediaPlaylist{
 			TargetDuration:        4 * time.Second,
 			MediaSequence:         new(uint64(5)),
@@ -97,6 +107,37 @@ func TestParseRoundTrip(t *testing.T) {
 				URI: "a.ts", Duration: 4 * time.Second,
 				Keys: []Key{{Method: KeyMethodAES128, URI: "a", IV: "0xABCD{$ab}EF"}},
 			}},
+		},
+		"dateranges-no-start": &MediaPlaylist{
+			TargetDuration: 4 * time.Second,
+			DateRanges: []DateRange{
+				{ID: "a", Duration: new(5 * time.Second), EndDate: time.Date(2020, 1, 1, 0, 0, 5, 0, time.UTC)},
+				{ID: "b", EndDate: time.Date(0, 6, 1, 0, 0, 0, 0, time.UTC)},
+			},
+		},
+		"daterange-fraction": &MediaPlaylist{
+			TargetDuration: 4 * time.Second,
+			DateRanges: []DateRange{
+				{
+					ID: "a", StartDate: time.Date(2010, 2, 19, 14, 54, 15, 0, time.UTC),
+					Duration: new(time.Second), EndDate: time.Date(2010, 2, 19, 14, 54, 16, 0, time.UTC),
+				},
+				{
+					ID: "b", StartDate: time.Date(2010, 2, 19, 14, 54, 19, 999999999, time.UTC),
+					Duration: new(time.Second), EndDate: time.Date(2010, 2, 19, 14, 54, 21, 0, time.UTC),
+				},
+			},
+		},
+		"daterange-conflicts": &MediaPlaylist{
+			TargetDuration: 4 * time.Second,
+			DateRanges: []DateRange{
+				{ID: "a", StartDate: start, Cue: []Cue{CuePre, CueOnce, CuePost}},
+				{ID: "b", StartDate: start, Class: "c", EndOnNext: true, Duration: new(5 * time.Second)},
+				{ID: "c", StartDate: start, Class: "c", EndOnNext: true, EndDate: start.Add(5 * time.Second)},
+				{ID: "d", StartDate: start, EndDate: time.Date(2019, 1, 1, 0, 0, 0, 0, time.UTC)},
+				{ID: "e", StartDate: start, Duration: new(5 * time.Second), EndDate: start.Add(9 * time.Second)},
+				{ID: "f", StartDate: start, EndDate: time.Date(2300, 1, 1, 0, 0, 0, 0, time.UTC), Duration: new(time.Duration(0))},
+			},
 		},
 		"media-vod": &MediaPlaylist{
 			Version:               8,
@@ -158,8 +199,51 @@ func TestParseRoundTrip(t *testing.T) {
 				UnknownTags:     []string{"#EXT-PENDING"},
 			},
 		},
-		"ignored-part-inf": &MediaPlaylist{TargetDuration: 4 * time.Second},
-		"key-none-unknown": &MediaPlaylist{TargetDuration: 4 * time.Second, Segments: []Segment{{URI: "a", Duration: time.Second, Keys: []Key{{Method: KeyMethodNone}}}}},
+		"media-metadata": &MediaPlaylist{
+			Version:        10,
+			Defines:        []Define{{Name: "v", Value: "0xAB"}},
+			TargetDuration: 4 * time.Second,
+			Skip:           &Skip{SkippedSegments: 3, RecentlyRemovedDateRanges: []string{"old-1", "{$v}"}},
+			DateRanges: []DateRange{
+				{
+					ID: "splice-6FFFFFF0", StartDate: time.Date(2014, 3, 5, 11, 15, 0, 0, time.UTC),
+					PlannedDuration: new(59993 * time.Millisecond),
+					SCTE35Out:       "0xFC002F000000000000FF000014056FFFFFF000E081622DCAFF000052636200000000000A0008029896F50000008700000000",
+				},
+				{ID: "splice-6FFFFFF0", Duration: new(time.Duration(0)), SCTE35In: "{$v}", SCTE35Cmd: "0XFC"},
+				{
+					ID: "ad-{$v}", Class: "com.example",
+					StartDate: time.Date(2014, 3, 5, 12, 0, 0, 5e8, time.FixedZone("", 60*60)),
+					EndDate:   time.Date(2014, 3, 5, 12, 30, 0, 0, time.UTC),
+					Cue:       []Cue{CueOnce, CuePre, "{$v}"},
+					Extensions: []Attribute{
+						{Name: "X-URI", Value: "{$v}/ad,1", Quoted: true},
+						{Name: "X-HEX", Value: "0xFF"},
+						{Name: "X-VAR", Value: "{$v}"},
+						{Name: "X-NUMBER", Value: "-1.50"},
+					},
+				},
+				{ID: "next", Class: "c", StartDate: time.Date(2014, 3, 5, 13, 0, 0, 0, time.UTC), EndOnNext: true},
+			},
+			UnknownTags: []string{"#EXT-HEADER"},
+			Segments: []Segment{{
+				URI: "a.mp4", Duration: 4 * time.Second, ByteRange: &ByteRange{Length: 10},
+				ProgramDateTime: time.Date(2014, 3, 5, 11, 15, 0, 0, time.UTC),
+			}},
+			Pending: &Segment{Parts: []Part{{URI: "b.mp4", Duration: 2 * time.Second, ByteRange: &ByteRange{Length: 5, Offset: new(uint64(0))}}}},
+			PreloadHints: []PreloadHint{
+				{Type: PreloadHintPart, URI: "b.mp4", ByteRangeStart: 5},
+				{Type: PreloadHintMap, URI: "{$v}", ByteRangeLength: new(uint64(0))},
+			},
+			RenditionReports: []RenditionReport{
+				{URI: "/1M/LL-HLS.m3u8", LastMSN: new(uint64(274)), LastPart: new(uint64(1))},
+				{LastMSN: new(uint64(0)), LastPart: new(uint64(0))},
+			},
+		},
+		"skip-empty":         &MediaPlaylist{TargetDuration: 4 * time.Second, Skip: &Skip{RecentlyRemovedDateRanges: []string{}}},
+		"ignored-dateranges": &MediaPlaylist{TargetDuration: 4 * time.Second},
+		"ignored-part-inf":   &MediaPlaylist{TargetDuration: 4 * time.Second},
+		"key-none-unknown":   &MediaPlaylist{TargetDuration: 4 * time.Second, Segments: []Segment{{URI: "a", Duration: time.Second, Keys: []Key{{Method: KeyMethodNone}}}}},
 		"byterange-spelling": &MediaPlaylist{
 			Defines:        []Define{{Name: "h"}},
 			TargetDuration: 4 * time.Second,
@@ -169,8 +253,22 @@ func TestParseRoundTrip(t *testing.T) {
 				{URI: "{$h}a.mp4", Duration: time.Second, ByteRange: &ByteRange{Length: 10}},
 			},
 		},
+		"dates": &MediaPlaylist{
+			TargetDuration: 4 * time.Second,
+			DateRanges: []DateRange{
+				{ID: "a", StartDate: date, EndDate: date, Duration: new(time.Duration(1))},
+				{ID: "b", Class: "c", EndOnNext: true},
+			},
+			Segments: []Segment{
+				{URI: "0", Duration: 4 * time.Second, ProgramDateTime: date},
+				{URI: "1", Duration: 4 * time.Second, ProgramDateTime: date},
+				{URI: "2", Duration: 4 * time.Second, ProgramDateTime: date},
+				{URI: "3", Duration: 4 * time.Second, ProgramDateTime: date},
+			},
+		},
 		"date-forms": &MediaPlaylist{
 			TargetDuration: 4 * time.Second,
+			DateRanges:     []DateRange{{ID: "a", StartDate: time.Date(2010, 2, 19, 0, 0, 0, 0, time.UTC)}},
 			Segments: []Segment{
 				{URI: "0", Duration: 4 * time.Second, ProgramDateTime: time.Date(2010, 2, 19, 0, 0, 0, 0, time.UTC)},
 				{URI: "1", Duration: 4 * time.Second, ProgramDateTime: time.Date(2017, 1, 1, 0, 0, 0, 0, time.UTC)},
@@ -187,6 +285,12 @@ func TestParseRoundTrip(t *testing.T) {
 		"variables-in-values": &MediaPlaylist{
 			Defines:        []Define{{Name: "r", Value: "5@0"}, {Name: "d", Value: "2020-01-01"}, {Name: "n", Value: "1"}, {Name: "e"}},
 			TargetDuration: 4 * time.Second,
+			DateRanges: []DateRange{
+				{ID: "a", StartDateText: "{$d}T00:00:00Z", EndDateText: "{$d}"},
+				{ID: "b", StartDate: time.Date(2020, 1, 1, 0, 0, 0, 0, time.UTC), EndDateText: "{$d}T01:00Z", Duration: new(time.Second)},
+				{ID: "c", Class: "c", StartDateText: "{$d}", EndDateText: "{$d}", EndOnNext: true},
+				{ID: "d", StartDateText: "2020-W{$n}1-1T00,5"},
+			},
 			Segments: []Segment{{
 				URI: "0", Duration: 4 * time.Second,
 				Map:   &Map{URI: "m", ByteRange: &ByteRange{Text: "{$r}"}},
@@ -205,6 +309,7 @@ func TestParseRoundTrip(t *testing.T) {
 		"ignored-attributes": &MediaPlaylist{
 			Defines:        []Define{{QueryParam: "a"}},
 			TargetDuration: 4 * time.Second,
+			DateRanges:     []DateRange{{ID: "a"}},
 		},
 	}
 	for name, want := range tests {
@@ -274,6 +379,8 @@ func TestParseErrors(t *testing.T) {
 		"bad-byterange-first":          4,
 		"bad-byterange-other-uri":      7,
 		"bad-byterange-whole":          6,
+		"bad-byterange-skip-zero":      6,
+		"bad-byterange-skip-second":    8,
 		"bad-discontinuity-value":      2,
 		"bad-key-method-missing":       2,
 		"bad-key-method-quoted":        2,
@@ -300,9 +407,30 @@ func TestParseErrors(t *testing.T) {
 		"bad-part-uri-missing":         2,
 		"bad-part-duration-missing":    2,
 		"bad-part-byterange":           2,
+		"bad-daterange-id-missing":     2,
+		"bad-daterange-duplicate":      2,
+		"bad-daterange-empty":          2,
+		"bad-daterange-reference":      2,
+		"bad-daterange-hex-reference":  2,
+		"bad-daterange-x-reference":    2,
+		"bad-daterange-date":           2,
 		"bad-map-byterange-text":       3,
 		"bad-map-byterange-comma":      3,
 		"bad-part-byterange-reference": 2,
+		"bad-skip-missing":             2,
+		"bad-skip-integer":             2,
+		"bad-skip-ids":                 2,
+		"bad-skip-unquoted":            2,
+		"bad-skip-twice":               3,
+		"bad-hint-type-missing":        2,
+		"bad-hint-uri-missing":         2,
+		"bad-hint-start":               3,
+		"bad-hint-length":              2,
+		"bad-hint-reference":           2,
+		"bad-report-uri-empty":         2,
+		"bad-report-integer":           2,
+		"bad-report-reference":         2,
+		"bad-report-empty":             2,
 
 		"bad-key-iv-gcm": 2,
 
@@ -310,19 +438,23 @@ func TestParseErrors(t *testing.T) {
 		"bad-tab-comment":               3,
 		"bad-tab-uri":                   2,
 		"bad-tab-unknown":               3,
+		"bad-tab-skip":                  2,
+		"bad-tab-skip-ignored":          2,
 		"bad-key-none-uri":              2,
 		"bad-key-none-iv":               2,
 		"bad-key-none-format":           2,
 		"bad-key-none-versions":         2,
 		"bad-byterange-other-directory": 7,
+		"bad-report-uri-absolute":       2,
 		"bad-date-ordinal":              2,
 
-		"bad-extinf-missing":  5,
-		"bad-extinf-twice":    5,
-		"bad-byterange-twice": 4,
-		"bad-date-twice":      4,
-		"bad-extinf-end":      3,
-		"bad-target-missing":  1,
+		"bad-extinf-missing":     5,
+		"bad-extinf-twice":       5,
+		"bad-byterange-twice":    4,
+		"bad-date-twice":         4,
+		"bad-extinf-end":         3,
+		"bad-target-missing":     1,
+		"bad-skip-after-segment": 5,
 
 		"bad-media-sequence-after-segment":               5,
 		"bad-discontinuity-sequence-after-segment":       5,

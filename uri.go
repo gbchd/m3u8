@@ -11,6 +11,14 @@ import (
 
 var percent = regexp.MustCompile(`%([0-9A-Fa-f]{2})?`)
 
+// isAbsoluteURI reports whether s starts with a scheme (RFC 3986, Section 3.1).
+func isAbsoluteURI(s string) bool {
+	scheme, _, found := strings.Cut(s, ":")
+	return found && scheme != "" && isLetter(scheme[0]) && allBytes(scheme, func(c byte) bool {
+		return isLetter(c) || isDigit(c) || c == '+' || c == '.' || c == '-'
+	})
+}
+
 // checkURI checks a URI line.
 func checkURI(s string, vars variables) error {
 	switch {

@@ -28,6 +28,8 @@ func TestPatterns(t *testing.T) {
 	}{
 		"variable name":     {`^[a-zA-Z0-9_-]+$`, isVariableName},
 		"hexadecimal":       {`^0[xX][0-9A-F]+$`, isHexSequence},
+		"signed decimal":    {`^-?([0-9]+\.?[0-9]*|\.[0-9]+)$`, isSignedDecimal},
+		"absolute URI":      {`^[a-zA-Z][a-zA-Z0-9+.-]*:`, isAbsoluteURI},
 		"KEYFORMATVERSIONS": {`^0*[1-9][0-9]*(/0*[1-9][0-9]*)*$`, isKeyFormatVersions},
 		"variable":          {`\{\$[a-zA-Z0-9_-]+\}`, hasVariable},
 	}

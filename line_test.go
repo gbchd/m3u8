@@ -176,8 +176,8 @@ func TestReaderReuse(t *testing.T) {
 		t.Error("an unknown value does not ignore the tag")
 	}
 	a.read("A=1")
-	if d := a.duration("A"); d != time.Second || a.finish() != nil || a.has("T") || a.has("REQ-A") || len(a.list) != 1 {
-		t.Errorf("got %v and %+v", d, a)
+	if n := a.integer("A"); n != 1 || a.finish() != nil || a.has("T") || a.has("REQ-A") || len(a.list) != 1 {
+		t.Errorf("got %d and %+v", n, a)
 	}
 	a.read("A=2") // used must be false again
 	if a.list[0].used {

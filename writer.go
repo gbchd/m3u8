@@ -12,6 +12,7 @@ type writer struct {
 	buf   []byte
 	start int // of the line that is being written
 	vars  variables
+	names nameSet // of the attributes of a date range
 	err   error
 }
 
