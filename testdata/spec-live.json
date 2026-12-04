@@ -1,0 +1,9677 @@
+[
+ {
+  "Name": "spec-live-parts",
+  "Rules": [
+   "3.2#2",
+   "3.2#4",
+   "3.2#5",
+   "3.2#6",
+   "4.4.3.7#1",
+   "4.4.3.7#2",
+   "4.4.3.7#3",
+   "4.4.3.8#15",
+   "4.4.3.8#17",
+   "4.4.4.9#1",
+   "4.4.4.9#2",
+   "4.4.4.9#3",
+   "4.4.4.9#4",
+   "4.4.4.9#6",
+   "4.4.4.9#8",
+   "6.2.6#1",
+   "B.1#3",
+   "B.1#6",
+   "B.1#19",
+   "6.2.5.2#2",
+   "4.4.3.8#16",
+   "4.4.5#1"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    },
+    {
+     "Parts": [
+      {
+       "URI": "s1.0.ts",
+       "Duration": 1000000000,
+       "Independent": true
+      },
+      {
+       "URI": "s1.1.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.2.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.3.ts",
+       "Duration": 1000000000
+      }
+     ],
+     "Duration": 4000000000,
+     "URI": "s1.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s2.0.ts",
+      "Duration": 1000000000,
+      "Independent": true
+     },
+     {
+      "URI": "s2.1.ts",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-parts-none",
+  "Rules": [
+   "4.4.4.9#1",
+   "4.4.3.7#2",
+   "6.2.6#1",
+   "4.4.3.8#17"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-parts-only",
+  "Rules": [
+   "3.2#2",
+   "4.4.4.9#1"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+    "Parts": [
+     {
+      "URI": "s1.0.ts",
+      "Duration": 1000000000
+     },
+     {
+      "URI": "s1.1.ts",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-parts-endlist",
+  "Rules": [
+   "B.1#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    },
+    {
+     "Parts": [
+      {
+       "URI": "s1.0.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.1.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.2.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.3.ts",
+       "Duration": 1000000000
+      }
+     ],
+     "Duration": 4000000000,
+     "URI": "s1.ts"
+    }
+   ],
+   "EndList": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-all",
+  "Rules": [
+   "4.4.4.9#2",
+   "4.4.4.9#3",
+   "4.4.4.9#4",
+   "4.4.4.9#5",
+   "4.4.4.9#9",
+   "4.4.4.9#12",
+   "4.4.4.9#13"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s1.ts",
+      "Duration": 500000000,
+      "Independent": true,
+      "ByteRange": {
+       "Length": 20000,
+       "Offset": 0
+      },
+      "Gap": true
+     },
+     {
+      "URI": "s1.1.ts",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-values-edge",
+  "Rules": [
+   "4.4.4.9#3",
+   "4.4.4.9#4",
+   "4.2#8"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "https://cdn.example/a?b=1,2&c=%20#f",
+      "Duration": 0,
+      "ByteRange": {
+       "Length": 18446744073709551615,
+       "Offset": 0
+      },
+      "Independent": true
+     },
+     {
+      "URI": "z.ts",
+      "Duration": 0,
+      "ByteRange": {
+       "Length": 0,
+       "Offset": 18446744073709551615
+      }
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-sum-long",
+  "Rules": [
+   "3.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    },
+    {
+     "Parts": [
+      {
+       "URI": "s1.0.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.1.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.2.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.3.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.4.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.5.ts",
+       "Duration": 1000000000
+      }
+     ],
+     "Duration": 4000000000,
+     "URI": "s1.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-sum-short",
+  "Rules": [
+   "3.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    },
+    {
+     "Parts": [
+      {
+       "URI": "s1.0.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.1.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.2.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.3.ts",
+       "Duration": 1000000000
+      }
+     ],
+     "Duration": 4000000000,
+     "URI": "s1.ts"
+    },
+    {
+     "Parts": [
+      {
+       "URI": "s2.0.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s2.1.ts",
+       "Duration": 1000000000
+      }
+     ],
+     "Duration": 4000000000,
+     "URI": "s2.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "Parts are removed in order (6.2.2), so the parts of s2 must be complete while parts of s1 are listed. A validator may skip this check."
+ },
+ {
+  "Name": "spec-live-part-no-inf",
+  "Rules": [
+   "4.4.3.7#1"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    },
+    {
+     "Parts": [
+      {
+       "URI": "s1.0.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.1.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.2.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.3.ts",
+       "Duration": 1000000000
+      }
+     ],
+     "Duration": 4000000000,
+     "URI": "s1.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-no-inf-pending",
+  "Rules": [
+   "4.4.3.7#1"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s1.0.ts",
+      "Duration": 1000000000
+     },
+     {
+      "URI": "s1.1.ts",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-range-chain",
+  "Rules": [
+   "4.4.4.9#8",
+   "4.4.4.9#9",
+   "4.4.4.9#10"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    },
+    {
+     "Parts": [
+      {
+       "URI": "s1.ts",
+       "Duration": 1000000000,
+       "ByteRange": {
+        "Length": 100,
+        "Offset": 0
+       }
+      },
+      {
+       "URI": "s1.ts",
+       "Duration": 1000000000,
+       "ByteRange": {
+        "Length": 50
+       }
+      },
+      {
+       "URI": "s1.ts",
+       "Duration": 1000000000,
+       "ByteRange": {
+        "Length": 1
+       }
+      },
+      {
+       "URI": "s1.ts",
+       "Duration": 1000000000,
+       "ByteRange": {
+        "Length": 7,
+        "Offset": 500
+       }
+      }
+     ],
+     "Duration": 4000000000,
+     "URI": "s1.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s2.ts",
+      "Duration": 1000000000,
+      "ByteRange": {
+       "Length": 10,
+       "Offset": 1000
+      }
+     },
+     {
+      "URI": "s2.ts",
+      "Duration": 1000000000,
+      "ByteRange": {
+       "Length": 20
+      }
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-range-first",
+  "Rules": [
+   "4.4.4.9#11"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s1.ts",
+      "Duration": 1000000000,
+      "ByteRange": {
+       "Length": 100
+      }
+     }
+    ]
+   }
+  },
+  "SameLines": true,
+  "Doubt": "Parse could fail, as Section 4.4.4.2 asks for EXT-X-BYTERANGE."
+ },
+ {
+  "Name": "spec-live-part-range-first-second-parent",
+  "Rules": [
+   "4.4.4.9#11"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    },
+    {
+     "Parts": [
+      {
+       "URI": "s.ts",
+       "Duration": 1000000000,
+       "ByteRange": {
+        "Length": 10,
+        "Offset": 0
+       }
+      },
+      {
+       "URI": "s.ts",
+       "Duration": 1000000000,
+       "ByteRange": {
+        "Length": 10,
+        "Offset": 10
+       }
+      },
+      {
+       "URI": "s.ts",
+       "Duration": 1000000000,
+       "ByteRange": {
+        "Length": 10,
+        "Offset": 20
+       }
+      },
+      {
+       "URI": "s.ts",
+       "Duration": 1000000000,
+       "ByteRange": {
+        "Length": 10,
+        "Offset": 30
+       }
+      }
+     ],
+     "Duration": 4000000000,
+     "URI": "s1.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s.ts",
+      "Duration": 1000000000,
+      "ByteRange": {
+       "Length": 10
+      }
+     }
+    ]
+   }
+  },
+  "SameLines": true,
+  "Doubt": "Parse could fail, as Section 4.4.4.2 asks for EXT-X-BYTERANGE."
+ },
+ {
+  "Name": "spec-live-part-range-after-whole",
+  "Rules": [
+   "4.4.4.9#11"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s1.ts",
+      "Duration": 1000000000
+     },
+     {
+      "URI": "s1.ts",
+      "Duration": 1000000000,
+      "ByteRange": {
+       "Length": 10
+      }
+     }
+    ]
+   }
+  },
+  "SameLines": true,
+  "Doubt": "Parse could fail, as Section 4.4.4.2 asks for EXT-X-BYTERANGE."
+ },
+ {
+  "Name": "spec-live-part-range-other-uri",
+  "Rules": [
+   "4.4.4.9#11"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s1.ts",
+      "Duration": 1000000000,
+      "ByteRange": {
+       "Length": 10,
+       "Offset": 0
+      }
+     },
+     {
+      "URI": "t1.ts",
+      "Duration": 1000000000,
+      "ByteRange": {
+       "Length": 10
+      }
+     }
+    ]
+   }
+  },
+  "SameLines": true,
+  "Doubt": "4.4.4.9 does not repeat that both ranges must be of one resource, as 4.4.4.2 does."
+ },
+ {
+  "Name": "spec-live-part-range-variable",
+  "Rules": [
+   "4.4.4.9#9",
+   "4.3#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "Version": 8,
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Defines": [
+    {
+     "Name": "r",
+     "Value": "10@0"
+    },
+    {
+     "Name": "o",
+     "Value": "10"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s1.ts",
+      "Duration": 1000000000,
+      "ByteRange": {
+       "Text": "{$r}"
+      }
+     },
+     {
+      "URI": "{$o}.ts",
+      "Duration": 1000000000,
+      "ByteRange": {
+       "Text": "5@{$o}"
+      }
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-gap-missing",
+  "Rules": [
+   "4.4.4.9#13",
+   "6.2.1#7"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    },
+    {
+     "Parts": [
+      {
+       "URI": "s1.0.ts",
+       "Duration": 1000000000,
+       "Gap": true
+      },
+      {
+       "URI": "s1.1.ts",
+       "Duration": 1000000000,
+       "Gap": true
+      },
+      {
+       "URI": "s1.2.ts",
+       "Duration": 1000000000,
+       "Gap": true
+      },
+      {
+       "URI": "s1.3.ts",
+       "Duration": 1000000000
+      }
+     ],
+     "Gap": true,
+     "Duration": 4000000000,
+     "URI": "s1.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "Whether a part is available cannot be seen; a part of a gap segment could still be."
+ },
+ {
+  "Name": "spec-live-part-gap-segment",
+  "Rules": [
+   "4.4.4.9#13",
+   "4.4.4.9#12"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    },
+    {
+     "Parts": [
+      {
+       "URI": "s1.0.ts",
+       "Duration": 1000000000,
+       "Gap": true
+      },
+      {
+       "URI": "s1.1.ts",
+       "Duration": 1000000000,
+       "Gap": true
+      },
+      {
+       "URI": "s1.2.ts",
+       "Duration": 1000000000,
+       "Gap": true
+      },
+      {
+       "URI": "s1.3.ts",
+       "Duration": 1000000000,
+       "Gap": true
+      }
+     ],
+     "Gap": true,
+     "Duration": 4000000000,
+     "URI": "s1.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s2.0.ts",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-tags-before",
+  "Rules": [
+   "4.4.4.9#14",
+   "4.4.4.9#15",
+   "4.4.5.3#16"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "Version": 6,
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    },
+    {
+     "Discontinuities": 1,
+     "ProgramDateTime": "2026-01-02T03:04:20.123Z",
+     "Map": {
+      "URI": "i1.mp4"
+     },
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k1",
+       "IV": "0x0123456789ABCDEF0123456789ABCDEF"
+      }
+     ],
+     "Parts": [
+      {
+       "URI": "s1.0.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.1.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.2.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.3.ts",
+       "Duration": 1000000000
+      }
+     ],
+     "Duration": 4000000000,
+     "URI": "s1.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Discontinuities": 1,
+    "ProgramDateTime": "2026-01-02T03:04:30.123Z",
+    "Map": {
+     "URI": "i2.mp4"
+    },
+    "Keys": [
+     {
+      "Method": "AES-128",
+      "URI": "k2",
+      "IV": "0x0123456789ABCDEF0123456789ABCDEF"
+     }
+    ],
+    "Parts": [
+     {
+      "URI": "s2.0.ts",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-before-discontinuity",
+  "Rules": [
+   "4.4.4.9#15"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "The struct does not keep the place of this tag among the parts, so Validate cannot see it. Parse could fail instead."
+ },
+ {
+  "Name": "spec-live-part-before-key",
+  "Rules": [
+   "4.4.4.9#15"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "The struct does not keep the place of this tag among the parts, so Validate cannot see it. Parse could fail instead."
+ },
+ {
+  "Name": "spec-live-part-before-map",
+  "Rules": [
+   "4.4.4.9#15"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "The struct does not keep the place of this tag among the parts, so Validate cannot see it. Parse could fail instead."
+ },
+ {
+  "Name": "spec-live-part-before-date",
+  "Rules": [
+   "4.4.4.9#15"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "The struct does not keep the place of this tag among the parts, so Validate cannot see it. Parse could fail instead."
+ },
+ {
+  "Name": "spec-live-part-before-date-pending",
+  "Rules": [
+   "4.4.4.9#15"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "The struct does not keep the place of this tag among the parts, so Validate cannot see it. Parse could fail instead. The tag could also belong to the segment after this one, if the EXTINF is yet to come."
+ },
+ {
+  "Name": "spec-live-part-target-equal",
+  "Rules": [
+   "4.4.4.9#16",
+   "4.4.4.9#17"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "PartHoldBack": 1000020000
+   },
+   "PartTarget": 333340000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "a",
+      "Duration": 333340000
+     },
+     {
+      "URI": "b",
+      "Duration": 283339000
+     },
+     {
+      "URI": "c",
+      "Duration": 333340000
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-target-over",
+  "Rules": [
+   "4.4.4.9#16"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "PartHoldBack": 1000020000
+   },
+   "PartTarget": 333340000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "a",
+      "Duration": 333340001
+     },
+     {
+      "URI": "c",
+      "Duration": 333340000
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-target-over-last",
+  "Rules": [
+   "4.4.4.9#16"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "a",
+      "Duration": 1000000000
+     },
+     {
+      "URI": "b",
+      "Duration": 1001000000,
+      "Independent": true
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-85-under",
+  "Rules": [
+   "4.4.4.9#17"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "PartHoldBack": 1000020000
+   },
+   "PartTarget": 333340000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "a",
+      "Duration": 283338999
+     },
+     {
+      "URI": "c",
+      "Duration": 333340000
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-85-exceptions",
+  "Rules": [
+   "4.4.4.9#18",
+   "4.4.4.9#19",
+   "4.4.4.9#20"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    },
+    {
+     "Parts": [
+      {
+       "URI": "a",
+       "Duration": 100000000,
+       "Independent": true
+      },
+      {
+       "URI": "b",
+       "Duration": 100000000,
+       "Gap": true
+      },
+      {
+       "URI": "c",
+       "Duration": 100000000
+      },
+      {
+       "URI": "d",
+       "Duration": 100000000,
+       "Gap": true
+      },
+      {
+       "URI": "e",
+       "Duration": 900000000
+      },
+      {
+       "URI": "f",
+       "Duration": 700000000
+      }
+     ],
+     "Duration": 2000000000,
+     "URI": "s1.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "g",
+      "Duration": 900000000
+     },
+     {
+      "URI": "h",
+      "Duration": 100000000
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-85-before-gap-two",
+  "Rules": [
+   "4.4.4.9#19",
+   "4.4.4.9#17"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "a",
+      "Duration": 500000000
+     },
+     {
+      "URI": "b",
+      "Duration": 1000000000
+     },
+     {
+      "URI": "c",
+      "Duration": 1000000000,
+      "Gap": true
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-iframes",
+  "Rules": [
+   "4.4.4.9#21"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "Version": 4,
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "IFramesOnly": true,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s1.0.ts",
+      "Duration": 1000000000
+     },
+     {
+      "URI": "s1.1.ts",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-no-uri",
+  "Rules": [
+   "4.4.4.9#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-no-duration",
+  "Rules": [
+   "4.4.4.9#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-uri-empty",
+  "Rules": [
+   "4.4.4.9#3",
+   "4.2#16"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-uri-unquoted",
+  "Rules": [
+   "4.4.4.9#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-duration-negative",
+  "Rules": [
+   "4.4.4.9#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-duration-empty",
+  "Rules": [
+   "4.4.4.9#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-duration-exponent",
+  "Rules": [
+   "4.4.4.9#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-duration-quoted",
+  "Rules": [
+   "4.4.4.9#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-duration-nan",
+  "Rules": [
+   "4.4.4.9#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-duration-twice",
+  "Rules": [
+   "4.4.4.9#4",
+   "4.2#29"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-independent-quoted",
+  "Rules": [
+   "4.4.4.9#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-gap-quoted",
+  "Rules": [
+   "4.4.4.9#12"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-range-unquoted",
+  "Rules": [
+   "4.4.4.9#9"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-range-empty",
+  "Rules": [
+   "4.4.4.9#9"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-range-no-length",
+  "Rules": [
+   "4.4.4.9#9"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-range-no-offset",
+  "Rules": [
+   "4.4.4.9#9"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-range-too-large",
+  "Rules": [
+   "4.4.4.9#9",
+   "4.2#8"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-range-negative",
+  "Rules": [
+   "4.4.4.9#9"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-bare",
+  "Rules": [
+   "4.4.4.9#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-no-list",
+  "Rules": [
+   "4.4.4.9#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-space",
+  "Rules": [
+   "4.4.4.9#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-part-independent-no",
+  "Rules": [
+   "4.4.4.9#5",
+   "6.3.1#13"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "a",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "Doubt": "6.3.1 ignores the whole tag if NO is not a known value."
+ },
+ {
+  "Name": "spec-live-part-gap-no",
+  "Rules": [
+   "4.4.4.9#12",
+   "6.3.1#13"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "a",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "Doubt": "6.3.1 ignores the whole tag if NO is not a known value."
+ },
+ {
+  "Name": "spec-live-part-gap-lower",
+  "Rules": [
+   "4.4.4.9#12",
+   "6.3.1#13"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-live-part-inf-no-target",
+  "Rules": [
+   "4.4.3.7#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-live-part-inf-no-list",
+  "Rules": [
+   "4.4.3.7#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-live-part-inf-bare",
+  "Rules": [
+   "4.4.3.7#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-live-part-inf-target-empty",
+  "Rules": [
+   "4.4.3.7#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-live-part-inf-target-negative",
+  "Rules": [
+   "4.4.3.7#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-live-part-inf-target-quoted",
+  "Rules": [
+   "4.4.3.7#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-live-part-inf-target-exponent",
+  "Rules": [
+   "4.4.3.7#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-live-part-inf-target-plus",
+  "Rules": [
+   "4.4.3.7#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-live-part-inf-target-inf",
+  "Rules": [
+   "4.4.3.7#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-live-part-inf-twice",
+  "Rules": [
+   "4.4.3#2",
+   "4.4.3.7#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-live-part-inf-zero",
+  "Rules": [
+   "4.4.3.7#3",
+   "4.4.3.7#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 0,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-live-part-inf-fraction",
+  "Rules": [
+   "4.4.3.7#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-part-inf-after-segments",
+  "Rules": [
+   "4.4.3.7#1"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PartTarget": 1000000000
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-control-all",
+  "Rules": [
+   "4.4.3.8#1",
+   "4.4.3.8#2",
+   "4.4.3.8#3",
+   "4.4.3.8#5",
+   "4.4.3.8#6",
+   "4.4.3.8#7",
+   "4.4.3.8#8",
+   "4.4.3.8#11",
+   "4.4.3.8#12",
+   "4.4.3.8#13",
+   "4.4.3.8#15",
+   "4.4.3.8#16",
+   "6.2.5#2",
+   "6.2.5.2#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanSkipUntil": 24000000000,
+    "CanSkipDateRanges": true,
+    "HoldBack": 12000000000,
+    "PartHoldBack": 3000000000,
+    "CanBlockReload": true
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s1.0.ts",
+      "Duration": 1000000000
+     },
+     {
+      "URI": "s1.1.ts",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-control-vod",
+  "Rules": [
+   "4.4.3.8#4",
+   "4.4.3.8#10",
+   "4.4.3.8#9",
+   "4.4.3.8#17"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Type": "VOD",
+   "ServerControl": {
+    "CanSkipUntil": 36000000000,
+    "HoldBack": 18000000000
+   },
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ],
+   "EndList": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-control-block-only",
+  "Rules": [
+   "4.4.3.8#4",
+   "4.4.3.8#9",
+   "4.4.3.8#16",
+   "6.2.5.2#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "ServerControl": {
+    "CanBlockReload": true
+   },
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-control-part-only",
+  "Rules": [
+   "4.4.3.8#11",
+   "4.4.3.8#15"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "ServerControl": {
+    "PartHoldBack": 1500000000
+   },
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-control-skip-under",
+  "Rules": [
+   "4.4.3.8#3"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "ServerControl": {
+    "CanSkipUntil": 35999999999
+   },
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-control-hold-under",
+  "Rules": [
+   "4.4.3.8#8"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "ServerControl": {
+    "HoldBack": 17999999999
+   },
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-control-hold-equal",
+  "Rules": [
+   "4.4.3.8#8",
+   "4.4.3.8#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "ServerControl": {
+    "HoldBack": 18000000000,
+    "CanSkipUntil": 36000000000
+   },
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-control-skip-zero",
+  "Rules": [
+   "4.4.3.8#3"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "ServerControl": {
+    "CanSkipUntil": 0,
+    "CanBlockReload": true
+   },
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-live-control-hold-zero",
+  "Rules": [
+   "4.4.3.8#8"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "ServerControl": {
+    "HoldBack": 0,
+    "CanBlockReload": true
+   },
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-live-control-part-hold-zero",
+  "Rules": [
+   "4.4.3.8#12"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "PartHoldBack": 0,
+    "CanBlockReload": true
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-live-control-dateranges-alone",
+  "Rules": [
+   "4.4.3.8#6"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-live-control-part-hold-3x",
+  "Rules": [
+   "4.4.3.8#13",
+   "4.4.3.8#12"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "PartHoldBack": 1000020000
+   },
+   "PartTarget": 333340000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-control-part-hold-under-3x",
+  "Rules": [
+   "4.4.3.8#13"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "PartHoldBack": 1000019999
+   },
+   "PartTarget": 333340000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-control-part-hold-2x",
+  "Rules": [
+   "4.4.3.8#12",
+   "4.4.3.8#13"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "PartHoldBack": 666680000
+   },
+   "PartTarget": 333340000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-control-part-hold-under-2x",
+  "Rules": [
+   "4.4.3.8#12"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "PartHoldBack": 666679999
+   },
+   "PartTarget": 333340000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-control-part-hold-missing",
+  "Rules": [
+   "4.4.3.8#15"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-control-missing",
+  "Rules": [
+   "4.4.3.8#15"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-control-reload-no",
+  "Rules": [
+   "4.4.3.8#16",
+   "6.3.1#13"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "6.3.1 ignores the whole tag if NO is not a known value."
+ },
+ {
+  "Name": "spec-live-control-dateranges-no",
+  "Rules": [
+   "4.4.3.8#5",
+   "6.3.1#13"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ],
+   "ServerControl": {
+    "CanSkipUntil": 36000000000
+   }
+  },
+  "Doubt": "6.3.1 ignores the whole tag if NO is not a known value."
+ },
+ {
+  "Name": "spec-live-control-reload-quoted",
+  "Rules": [
+   "4.4.3.8#16"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-control-dateranges-quoted",
+  "Rules": [
+   "4.4.3.8#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-control-skip-negative",
+  "Rules": [
+   "4.4.3.8#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-control-skip-quoted",
+  "Rules": [
+   "4.4.3.8#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-control-skip-empty",
+  "Rules": [
+   "4.4.3.8#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-control-hold-inf",
+  "Rules": [
+   "4.4.3.8#7"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-control-hold-negative",
+  "Rules": [
+   "4.4.3.8#7"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-control-hold-unit",
+  "Rules": [
+   "4.4.3.8#7"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-control-part-hold-hex",
+  "Rules": [
+   "4.4.3.8#11"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-control-part-hold-negative",
+  "Rules": [
+   "4.4.3.8#11"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-control-two-dots",
+  "Rules": [
+   "4.4.3.8#7"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-control-only-dot",
+  "Rules": [
+   "4.4.3.8#7"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-control-hold-twice",
+  "Rules": [
+   "4.4.3.8#1",
+   "4.2#29"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-control-trailing-comma",
+  "Rules": [
+   "4.4.3.8#1"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-control-bare",
+  "Rules": [
+   "4.4.3.8#1"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-control-no-list",
+  "Rules": [
+   "4.4.3.8#1"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3,
+  "Doubt": "All attributes are optional, so an empty list could be legal."
+ },
+ {
+  "Name": "spec-live-control-repeated",
+  "Rules": [
+   "4.4.3#2",
+   "4.4.3.8#1"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-live-control-skip-largest",
+  "Rules": [
+   "4.4.3.8#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "ServerControl": {
+    "CanSkipUntil": 9223372036854775807
+   },
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-control-skip-past-largest",
+  "Rules": [
+   "4.4.3.8#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3,
+  "Doubt": "The spec has no limit; time.Duration cannot hold more than this."
+ },
+ {
+  "Name": "spec-live-metadata-several",
+  "Rules": [
+   "4.4.5#1",
+   "4.4.5#3",
+   "4.4.5.4#1",
+   "4.4.5.4#2",
+   "4.4.5.4#5",
+   "4.4.5.4#7",
+   "4.4.5.3#1",
+   "4.4.5.3#2",
+   "4.4.5.3#3",
+   "4.4.5.3#7"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "RenditionReports": [
+    {
+     "URI": "m.m3u8",
+     "LastMSN": 18446744073709551615,
+     "LastPart": 18446744073709551615
+    },
+    {
+     "URI": "../z.m3u8",
+     "LastMSN": 1,
+     "LastPart": 1
+    },
+    {
+     "URI": "../a.m3u8",
+     "LastMSN": 0,
+     "LastPart": 0
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "DateRanges": [
+    {
+     "ID": "b",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    },
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "MAP",
+     "URI": "https://other.example/i.mp4"
+    },
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s1.0.ts",
+      "Duration": 1000000000
+     },
+     {
+      "URI": "s1.1.ts",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-multivariant-daterange",
+  "Rules": [
+   "4.4.5#2",
+   "4.1#20"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-live-multivariant-hint",
+  "Rules": [
+   "4.4.5#2",
+   "4.1#20"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-live-multivariant-report",
+  "Rules": [
+   "4.4.5#2",
+   "4.1#20"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-live-multivariant-skip",
+  "Rules": [
+   "4.4.5#2",
+   "4.1#20"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-live-profile-no-date",
+  "Rules": [
+   "B.1#3"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s1.0.ts",
+      "Duration": 1000000000
+     },
+     {
+      "URI": "s1.1.ts",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "SameLines": true,
+  "Doubt": "A rule of the low-latency profile (Appendix B), which a playlist need not follow. It could be a report, or nothing."
+ },
+ {
+  "Name": "spec-live-profile-no-hint",
+  "Rules": [
+   "B.1#6"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s1.0.ts",
+      "Duration": 1000000000
+     },
+     {
+      "URI": "s1.1.ts",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "SameLines": true,
+  "Doubt": "A rule of the low-latency profile (Appendix B), which a playlist need not follow. It could be a report, or nothing."
+ },
+ {
+  "Name": "spec-live-profile-map-hint-only",
+  "Rules": [
+   "B.1#6"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "MAP",
+     "URI": "i.mp4"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s1.0.ts",
+      "Duration": 1000000000
+     },
+     {
+      "URI": "s1.1.ts",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "SameLines": true,
+  "Doubt": "A rule of the low-latency profile (Appendix B), which a playlist need not follow. It could be a report, or nothing."
+ },
+ {
+  "Name": "spec-live-profile-report-twice",
+  "Rules": [
+   "B.1#8"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "RenditionReports": [
+    {
+     "URI": "a.m3u8",
+     "LastMSN": 1,
+     "LastPart": 1
+    },
+    {
+     "URI": "a.m3u8",
+     "LastMSN": 1,
+     "LastPart": 1
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s1.0.ts",
+      "Duration": 1000000000
+     },
+     {
+      "URI": "s1.1.ts",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "SameLines": true,
+  "Doubt": "A rule of the low-latency profile (Appendix B), which a playlist need not follow. It could be a report, or nothing."
+ },
+ {
+  "Name": "spec-live-profile-target",
+  "Rules": [
+   "B.1#19",
+   "B.1#8"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "ServerControl": {
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 10000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ],
+   "RenditionReports": [
+    {
+     "URI": "a.m3u8",
+     "LastMSN": 1,
+     "LastPart": 1
+    },
+    {
+     "URI": "b.m3u8",
+     "LastMSN": 1,
+     "LastPart": 1
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "URI": "s1.0.ts",
+      "Duration": 1000000000
+     },
+     {
+      "URI": "s1.1.ts",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-all",
+  "Rules": [
+   "4.4.5.1#1",
+   "4.4.5.1#2",
+   "4.4.5.1#4",
+   "4.4.5.1#6",
+   "4.4.5.1#8",
+   "4.4.5.1#11",
+   "4.4.5.1#12",
+   "4.4.5.1#13",
+   "4.4.5.1#15",
+   "4.4.5.1#19",
+   "4.4.5.1#23",
+   "4.4.5.1#24",
+   "4.4.5.1#26",
+   "4.4.5.1#31",
+   "4.4.5.1#35",
+   "4.4.5.1#43",
+   "4.4.5.1#57",
+   "4.4.5.1.1#1",
+   "4.4.5.1.1#3",
+   "4.4.5.1.1#6",
+   "4.4.5.1.1#7",
+   "4.4.5.1.1#22"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a b,=1",
+     "Class": "com.example",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Cue": [
+      "PRE",
+      "ONCE"
+     ],
+     "EndDate": "2026-01-02T03:04:07.289Z",
+     "Duration": 500000000,
+     "PlannedDuration": 1250000000,
+     "Extensions": [
+      {
+       "Name": "X-COM-EXAMPLE-AD-ID",
+       "Value": "XYZ123",
+       "Quoted": true
+      },
+      {
+       "Name": "X-N",
+       "Value": "-1.5",
+       "Quoted": false
+      },
+      {
+       "Name": "X-H",
+       "Value": "0xAB",
+       "Quoted": false
+      },
+      {
+       "Name": "X-1",
+       "Value": "a,b=c",
+       "Quoted": true
+      }
+     ],
+     "SCTE35Cmd": "0xFC00",
+     "SCTE35Out": "0xFC01",
+     "SCTE35In": "0xFC02"
+    },
+    {
+     "ID": "n",
+     "Class": "com.example.next",
+     "StartDate": "2026-01-02T03:04:08.789Z",
+     "EndOnNext": true
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-least",
+  "Rules": [
+   "4.4.5.1#4",
+   "4.4.5.1#10",
+   "4.4.5.1#14",
+   "4.4.5.1#18",
+   "4.4.5.1#22",
+   "4.4.5.1#32",
+   "4.4.5.1#34",
+   "4.4.5.1#38",
+   "4.4.5.1#49",
+   "D.1#1",
+   "D.2#1"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-zero",
+  "Rules": [
+   "4.4.5.1#17",
+   "4.4.5.1#15",
+   "4.4.5.1#19"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 0,
+     "PlannedDuration": 0
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-largest",
+  "Rules": [
+   "4.4.5.1#15",
+   "4.4.5.1#19"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 9223372036854775807,
+     "PlannedDuration": 1
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-duration-past-largest",
+  "Rules": [
+   "4.4.5.1#15"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "The spec has no limit; time.Duration cannot hold more, so the tag is treated as one that cannot be read. 4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-ms",
+  "Rules": [
+   "4.4.5.1#46",
+   "4.4.5.1#47"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.100Z",
+     "EndDate": "2026-01-02T03:04:07.000Z"
+    },
+    {
+     "ID": "b",
+     "StartDate": "2026-01-02T03:04:06.123456Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-offset",
+  "Rules": [
+   "4.4.5.1#46",
+   "4.4.5.1#6",
+   "4.4.5.1#57"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789+08:00",
+     "EndDate": "2026-01-01T14:04:08.789-05:00",
+     "Duration": 2000000000
+    },
+    {
+     "ID": "b",
+     "StartDate": "2026-01-02T03:04:06.789-00:30"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-no-zone",
+  "Rules": [
+   "4.4.5.1#46",
+   "4.4.5.1#48"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "time.Time does not keep how the date was written, so Validate cannot see it. It could be a plain read."
+ },
+ {
+  "Name": "spec-live-range-no-fraction",
+  "Rules": [
+   "4.4.5.1#47"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "time.Time does not keep how the date was written, so Validate cannot see it. It could be a plain read."
+ },
+ {
+  "Name": "spec-live-range-two-digits",
+  "Rules": [
+   "4.4.5.1#47"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.12Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "time.Time does not keep how the date was written, so Validate cannot see it. It could be a plain read."
+ },
+ {
+  "Name": "spec-live-range-zone-hours",
+  "Rules": [
+   "4.4.5.1#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789+08:00"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "ISO 8601 allows this form; the spec only shows YYYY-MM-DDThh:mm:ss.SSSZ. A reader that knows only that form would treat the tag as illegal."
+ },
+ {
+  "Name": "spec-live-range-comma",
+  "Rules": [
+   "4.4.5.1#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "ISO 8601 allows this form; the spec only shows YYYY-MM-DDThh:mm:ss.SSSZ. A reader that knows only that form would treat the tag as illegal."
+ },
+ {
+  "Name": "spec-live-range-basic",
+  "Rules": [
+   "4.4.5.1#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "ISO 8601 allows this form; the spec only shows YYYY-MM-DDThh:mm:ss.SSSZ. A reader that knows only that form would treat the tag as illegal."
+ },
+ {
+  "Name": "spec-live-range-minutes",
+  "Rules": [
+   "4.4.5.1#6",
+   "4.4.5.1#47"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:00Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "ISO 8601 allows this form; the spec only shows YYYY-MM-DDThh:mm:ss.SSSZ. A reader that knows only that form would treat the tag as illegal."
+ },
+ {
+  "Name": "spec-live-range-no-id",
+  "Rules": [
+   "4.4.5.1#3",
+   "4.4.5.1#52",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-id-empty",
+  "Rules": [
+   "4.4.5.1#2",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-id-unquoted",
+  "Rules": [
+   "4.4.5.1#2",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-class-unquoted",
+  "Rules": [
+   "4.4.5.1#4",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-start-unquoted",
+  "Rules": [
+   "4.4.5.1#6",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-start-bad",
+  "Rules": [
+   "4.4.5.1#6",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-start-empty",
+  "Rules": [
+   "4.4.5.1#6",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-end-bad",
+  "Rules": [
+   "4.4.5.1#12",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-end-unquoted",
+  "Rules": [
+   "4.4.5.1#12",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-duration-negative",
+  "Rules": [
+   "4.4.5.1#16",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-planned-negative",
+  "Rules": [
+   "4.4.5.1#20",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-duration-quoted",
+  "Rules": [
+   "4.4.5.1#15",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-planned-quoted",
+  "Rules": [
+   "4.4.5.1#19",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-duration-exponent",
+  "Rules": [
+   "4.4.5.1#15",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-cue-unquoted",
+  "Rules": [
+   "4.4.5.1#8",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-cue-empty",
+  "Rules": [
+   "4.4.5.1#8",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-x-word",
+  "Rules": [
+   "4.4.5.1#26",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-x-empty",
+  "Rules": [
+   "4.4.5.1#26",
+   "4.2#16",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-x-hex-lower",
+  "Rules": [
+   "4.4.5.1#26",
+   "4.2#10",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-x-name-lower",
+  "Rules": [
+   "4.4.5.1#24",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-x-name-underscore",
+  "Rules": [
+   "4.4.5.1#24",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-next-no",
+  "Rules": [
+   "4.4.5.1#35",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-next-quoted",
+  "Rules": [
+   "4.4.5.1#35",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-scte-cmd-quoted",
+  "Rules": [
+   "4.4.5.1.1#3",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-scte-out-no-prefix",
+  "Rules": [
+   "4.4.5.1.1#6",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-scte-in-lower",
+  "Rules": [
+   "4.4.5.1.1#7",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-scte-empty",
+  "Rules": [
+   "4.4.5.1.1#6",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-scte-not-hex",
+  "Rules": [
+   "4.4.5.1.1#3",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-no-list",
+  "Rules": [
+   "4.4.5.1#1",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-bare",
+  "Rules": [
+   "4.4.5.1#1",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-open-quote",
+  "Rules": [
+   "4.4.5.1#1",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-id-twice",
+  "Rules": [
+   "4.4.5.1#1",
+   "4.2#29",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-req",
+  "Rules": [
+   "4.4.5.1#1",
+   "6.3.1#11"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "Version": 12,
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-live-range-ignored-between",
+  "Rules": [
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    },
+    {
+     "ID": "c",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-range-no-start",
+  "Rules": [
+   "4.4.5.1#7"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-start-later",
+  "Rules": [
+   "4.4.5.1#7",
+   "4.4.5.1#53"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "Class": "c"
+    },
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-start-other-id",
+  "Rules": [
+   "4.4.5.1#7"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    },
+    {
+     "ID": "A",
+     "Duration": 1000000000
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-same-id",
+  "Rules": [
+   "4.4.5.1#7",
+   "4.4.5.1#51",
+   "4.4.5.1#52",
+   "4.4.5.1#53",
+   "4.4.5.1#54",
+   "4.4.5.1#56",
+   "4.4.5.1.1#11"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-A",
+       "Value": "1",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "a",
+     "Class": "c",
+     "Duration": 1500000000,
+     "Extensions": [
+      {
+       "Name": "X-B",
+       "Value": "2",
+       "Quoted": false
+      }
+     ]
+    },
+    {
+     "ID": "a",
+     "Extensions": [
+      {
+       "Name": "X-A",
+       "Value": "1",
+       "Quoted": true
+      }
+     ],
+     "EndDate": "2026-01-02T03:04:08.289Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-same-id-class",
+  "Rules": [
+   "4.4.5.1#56",
+   "4.4.5.1.1#11"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    },
+    {
+     "ID": "a",
+     "Class": "d"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-same-id-start",
+  "Rules": [
+   "4.4.5.1#56",
+   "4.4.5.1.1#11",
+   "6.2.1#38"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    },
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.790Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-same-id-x",
+  "Rules": [
+   "4.4.5.1#56",
+   "4.4.5.1.1#11"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-A",
+       "Value": "1",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "a",
+     "Extensions": [
+      {
+       "Name": "X-A",
+       "Value": "2",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-same-id-x-type",
+  "Rules": [
+   "4.4.5.1#56",
+   "4.4.5.1#26"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-A",
+       "Value": "1",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "a",
+     "Extensions": [
+      {
+       "Name": "X-A",
+       "Value": "1",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-same-id-planned",
+  "Rules": [
+   "4.4.5.1#56"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "PlannedDuration": 0
+    },
+    {
+     "ID": "a",
+     "PlannedDuration": 1000000000
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-same-id-splice",
+  "Rules": [
+   "4.4.5.1.1#31",
+   "4.4.5.1.1#30",
+   "4.4.5.1#56"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "splice-1",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "SCTE35Cmd": "0xFC01"
+    },
+    {
+     "ID": "splice-1",
+     "SCTE35Cmd": "0xFC02"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-end-before",
+  "Rules": [
+   "4.4.5.1#13"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "EndDate": "2026-01-02T03:04:06.788Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-end-before-merged",
+  "Rules": [
+   "4.4.5.1#13"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    },
+    {
+     "ID": "a",
+     "EndDate": "2026-01-02T03:04:06.788Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-end-equal",
+  "Rules": [
+   "4.4.5.1#13",
+   "4.4.5.1#14",
+   "4.4.5.1#57"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "EndDate": "2026-01-02T03:04:06.789Z"
+    },
+    {
+     "ID": "a",
+     "Duration": 0
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-end-duration",
+  "Rules": [
+   "4.4.5.1#57"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "EndDate": "2026-01-02T03:04:08.789Z",
+     "Duration": 1500000000
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-end-duration-merged",
+  "Rules": [
+   "4.4.5.1#57"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 1500000000
+    },
+    {
+     "ID": "a",
+     "EndDate": "2026-01-02T03:04:08.789Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-cue-each",
+  "Rules": [
+   "4.4.5.1#8",
+   "4.4.5.1#11"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Cue": [
+      "PRE"
+     ]
+    },
+    {
+     "ID": "b",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Cue": [
+      "POST"
+     ]
+    },
+    {
+     "ID": "c",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Cue": [
+      "ONCE"
+     ]
+    },
+    {
+     "ID": "d",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Cue": [
+      "ONCE",
+      "POST"
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-cue-both",
+  "Rules": [
+   "4.4.5.1#42"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Cue": [
+      "PRE",
+      "ONCE",
+      "POST"
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-cue-unknown",
+  "Rules": [
+   "4.4.5.1#11",
+   "4.2#25"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Cue": [
+      "PRE"
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-live-range-cue-repeat",
+  "Rules": [
+   "4.4.5.1#8",
+   "4.2#24"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Cue": [
+      "ONCE",
+      "ONCE"
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-x-forms",
+  "Rules": [
+   "4.4.5.1#23",
+   "4.4.5.1#26",
+   "4.4.5.1#32"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-A",
+       "Value": "1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-B",
+       "Value": "1",
+       "Quoted": false
+      },
+      {
+       "Name": "X-C",
+       "Value": "0",
+       "Quoted": false
+      },
+      {
+       "Name": "X-D",
+       "Value": "-0.5",
+       "Quoted": false
+      },
+      {
+       "Name": "X-E",
+       "Value": "0x00",
+       "Quoted": false
+      },
+      {
+       "Name": "X-F",
+       "Value": "0x00",
+       "Quoted": true
+      },
+      {
+       "Name": "X-G",
+       "Value": "YES",
+       "Quoted": true
+      },
+      {
+       "Name": "X-COM-EXAMPLE-LONG-9",
+       "Value": "é",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-hex-upper-prefix",
+  "Rules": [
+   "4.4.5.1.1#3",
+   "4.4.5.1#26",
+   "4.2#10"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-A",
+       "Value": "0XAB",
+       "Quoted": false
+      }
+     ],
+     "SCTE35Cmd": "0XFC00"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "The field comment says the text starts with 0x, so Parse could change 0X to 0x."
+ },
+ {
+  "Name": "spec-live-range-x-other-class",
+  "Rules": [
+   "4.4.5.1#28",
+   "D.2#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "Class": "com.example",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "rel.m3u8",
+       "Quoted": true
+      },
+      {
+       "Name": "X-ASSET-LIST",
+       "Value": "1",
+       "Quoted": false
+      },
+      {
+       "Name": "X-RESUME-OFFSET",
+       "Value": "x",
+       "Quoted": true
+      },
+      {
+       "Name": "X-URI",
+       "Value": "2",
+       "Quoted": false
+      }
+     ]
+    },
+    {
+     "ID": "b",
+     "Class": "COM.APPLE.HLS.INTERSTITIAL",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-next-no-class",
+  "Rules": [
+   "4.4.5.1#43"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "EndOnNext": true
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-next-class-merged",
+  "Rules": [
+   "4.4.5.1#43",
+   "4.4.5.1#53"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    },
+    {
+     "ID": "a",
+     "EndOnNext": true
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-next-duration",
+  "Rules": [
+   "4.4.5.1#45"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "EndOnNext": true,
+     "Duration": 1000000000
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-next-end",
+  "Rules": [
+   "4.4.5.1#45"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "EndOnNext": true,
+     "EndDate": "2026-01-02T03:04:07.789Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-next-touching",
+  "Rules": [
+   "4.4.5.1#36",
+   "4.4.5.1#37",
+   "4.4.5.1#44",
+   "4.4.5.1#35",
+   "4.4.5.1#49"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "late",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:05:30.789Z",
+     "Duration": 5000000000
+    },
+    {
+     "ID": "a",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:05:00.789Z",
+     "EndOnNext": true
+    },
+    {
+     "ID": "b",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:05:10.789Z",
+     "EndOnNext": true
+    },
+    {
+     "ID": "d",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:05:20.789Z",
+     "Duration": 10000000000
+    },
+    {
+     "ID": "other",
+     "Class": "z",
+     "StartDate": "2026-01-02T03:05:05.789Z",
+     "Duration": 50000000000
+    },
+    {
+     "ID": "open",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:05:40.789Z",
+     "PlannedDuration": 60000000000
+    },
+    {
+     "ID": "last",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:05:50.789Z",
+     "EndOnNext": true
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-next-overlap",
+  "Rules": [
+   "4.4.5.1#44"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:05:00.789Z",
+     "EndOnNext": true
+    },
+    {
+     "ID": "b",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:05:10.789Z",
+     "Duration": 30000000000
+    },
+    {
+     "ID": "d",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:05:20.789Z",
+     "Duration": 1000000000
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-next-overlap-before",
+  "Rules": [
+   "4.4.5.1#44",
+   "4.4.5.1#36"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:05:00.789Z",
+     "Duration": 10001000000
+    },
+    {
+     "ID": "b",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:05:10.789Z",
+     "EndOnNext": true
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-overlap-allowed",
+  "Rules": [
+   "4.4.5.1#44"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:05:00.789Z",
+     "Duration": 20000000000
+    },
+    {
+     "ID": "b",
+     "Class": "c",
+     "StartDate": "2026-01-02T03:05:10.789Z",
+     "Duration": 20000000000
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-no-date-time",
+  "Rules": [
+   "4.4.5.1#50"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    }
+   ],
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-date-time-pending",
+  "Rules": [
+   "4.4.5.1#50"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    }
+   ],
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "p1.ts"
+    }
+   ],
+   "ServerControl": {
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Pending": {
+    "ProgramDateTime": "2026-01-02T03:04:11.678Z",
+    "Parts": [
+     {
+      "URI": "p0.ts",
+      "Duration": 1000000000
+     }
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-variable",
+  "Rules": [
+   "4.4.5.1#6",
+   "4.4.5.1#12",
+   "4.4.5.1#26",
+   "4.4.5.1.1#3",
+   "4.3#3",
+   "4.3#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "Version": 8,
+   "TargetDuration": 6000000000,
+   "Defines": [
+    {
+     "Name": "d",
+     "Value": "2026-01-02T03:04:06.789Z"
+    },
+    {
+     "Name": "h",
+     "Value": "FC00"
+    },
+    {
+     "Name": "H",
+     "Value": "0xFC"
+    },
+    {
+     "Name": "s",
+     "Value": "06.789"
+    }
+   ],
+   "DateRanges": [
+    {
+     "ID": "{$h}",
+     "Class": "c{$h}",
+     "StartDateText": "{$d}",
+     "EndDateText": "{$d}",
+     "Extensions": [
+      {
+       "Name": "X-A",
+       "Value": "{$h}",
+       "Quoted": true
+      }
+     ],
+     "SCTE35Cmd": "{$H}",
+     "SCTE35Out": "0x{$h}",
+     "SCTE35In": "0xFC"
+    },
+    {
+     "ID": "b",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "EndDateText": "2026-01-02T03:04:{$s}Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-range-cue-variable",
+  "Rules": [
+   "4.4.5.1#8",
+   "4.3#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "Version": 8,
+   "TargetDuration": 6000000000,
+   "Defines": [
+    {
+     "Name": "c",
+     "Value": "PRE"
+    }
+   ],
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Cue": [
+      "{$c}",
+      "ONCE"
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-splice-long",
+  "Rules": [
+   "4.4.5.1.1#17",
+   "4.4.5.1.1#3",
+   "4.4.5.1.1#30",
+   "4.4.5.1#34",
+   "4.4.5.1.1#1"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "0xFFFFFFFF-0",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "SCTE35Cmd": "0x00FC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302F"
+    },
+    {
+     "ID": "0xFFFFFFFF-1",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "SCTE35Cmd": "0x00FC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302FFC302F"
+    },
+    {
+     "ID": "o",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "SCTE35Out": "0xABC"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-splice-pair",
+  "Rules": [
+   "4.4.5.1.1#14",
+   "4.4.5.1.1#15",
+   "4.4.5.1.1#22",
+   "4.4.5.1.1#6",
+   "4.4.5.1.1#7"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "s",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "PlannedDuration": 2000000000,
+     "SCTE35Out": "0xFC01"
+    },
+    {
+     "ID": "s",
+     "SCTE35In": "0xFC02",
+     "Duration": 2500000000
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ],
+   "EndList": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-splice-open",
+  "Rules": [
+   "4.4.5.1#55",
+   "4.4.5.1.1#15"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "s",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "PlannedDuration": 2000000000,
+     "SCTE35Out": "0xFC01"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-splice-in-no-duration",
+  "Rules": [
+   "4.4.5.1.1#15"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "s",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "PlannedDuration": 2000000000,
+     "SCTE35Out": "0xFC01"
+    },
+    {
+     "ID": "s",
+     "SCTE35In": "0xFC02"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ],
+   "EndList": true
+  },
+  "SameLines": true,
+  "Doubt": "The duration could have been given by other tags that a live playlist no longer lists."
+ },
+ {
+  "Name": "spec-live-splice-no-start",
+  "Rules": [
+   "4.4.5.1.1#14",
+   "4.4.5.1#7"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "s",
+     "SCTE35Out": "0xFC01"
+    },
+    {
+     "ID": "s",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "SCTE35In": "0xFC02",
+     "Duration": 2000000000
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ],
+   "EndList": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-example-9-10",
+  "Rules": [
+   "4.4.5.1.1#1",
+   "4.4.5.1.1#6",
+   "4.4.5.1.1#7",
+   "4.4.5.1.1#14",
+   "4.4.5.1.1#15",
+   "4.4.5.1.1#22",
+   "4.4.5.1#51",
+   "4.4.5.1#47"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 60000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2014-03-05T11:15:00.123Z",
+     "Duration": 60000000000,
+     "URI": "a.ts"
+    },
+    {
+     "Duration": 60000000000,
+     "URI": "ad.ts"
+    },
+    {
+     "Duration": 60000000000,
+     "URI": "b.ts"
+    }
+   ],
+   "DateRanges": [
+    {
+     "ID": "splice-6FFFFFF0",
+     "StartDate": "2014-03-05T11:15:00Z",
+     "PlannedDuration": 59993000000,
+     "SCTE35Out": "0xFC002F000000000000FF000014056FFFFFF000E081622DCAFF000052636200000000000A0008029896F50000008700000000"
+    },
+    {
+     "ID": "splice-6FFFFFF0",
+     "Duration": 59993000000,
+     "SCTE35In": "0xFC002A000000000000FF00000F056FFFFFF000408162802E6100000000000A0008029896F50000008700000000"
+    }
+   ]
+  },
+  "Doubt": "The example breaks the SHOULD about fractions of a second. time.Time does not keep how the date was written, so Validate cannot see it. It could be a plain read."
+ },
+ {
+  "Name": "spec-live-example-9-11",
+  "Rules": [
+   "3.2#2",
+   "4.4.4.9#14",
+   "4.4.4.9#15",
+   "4.4.4.9#20",
+   "4.4.5.3#16",
+   "4.4.5.4#3",
+   "6.2.1#32"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "Version": 6,
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "PartHoldBack": 6000120000
+   },
+   "PartTarget": 2000040000,
+   "MediaSequence": 268,
+   "Segments": [
+    {
+     "Map": {
+      "URI": "init.mp4"
+     },
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000080000,
+     "URI": "fileSequence268.mp4"
+    },
+    {
+     "Duration": 4000080000,
+     "URI": "fileSequence269.mp4"
+    },
+    {
+     "Duration": 4000080000,
+     "URI": "fileSequence270.mp4"
+    },
+    {
+     "Parts": [
+      {
+       "Duration": 2000040000,
+       "Independent": true,
+       "URI": "filePart271.0.mp4"
+      },
+      {
+       "Duration": 2000040000,
+       "URI": "filePart271.1.mp4"
+      }
+     ],
+     "Duration": 4000080000,
+     "URI": "fileSequence271.mp4"
+    },
+    {
+     "Parts": [
+      {
+       "Duration": 2000040000,
+       "Independent": true,
+       "URI": "filePart272.0.mp4"
+      },
+      {
+       "Duration": 500010000,
+       "URI": "filePart272.1.mp4"
+      }
+     ],
+     "Duration": 2500050000,
+     "URI": "fileSequence272.mp4"
+    },
+    {
+     "Discontinuities": 1,
+     "Parts": [
+      {
+       "Duration": 2000040000,
+       "Independent": true,
+       "URI": "midRoll273.0.mp4"
+      },
+      {
+       "Duration": 2000040000,
+       "URI": "midRoll273.1.mp4"
+      }
+     ],
+     "Duration": 4000080000,
+     "URI": "midRoll273.mp4"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "midRoll274.1.mp4"
+    }
+   ],
+   "RenditionReports": [
+    {
+     "URI": "/1M/LL-HLS.m3u8",
+     "LastMSN": 274,
+     "LastPart": 1
+    }
+   ],
+   "Pending": {
+    "Parts": [
+     {
+      "Duration": 2000040000,
+      "Independent": true,
+      "URI": "midRoll274.0.mp4"
+     }
+    ]
+   }
+  },
+  "SameLines": true,
+  "Doubt": "The example leaves out its start. With a date on its first segment, the segment after the discontinuity SHOULD have one too (6.2.1)."
+ },
+ {
+  "Name": "spec-live-skip",
+  "Rules": [
+   "4.4.5.2#1",
+   "4.4.5.2#2",
+   "4.4.5.2#4",
+   "4.4.5.2#5",
+   "4.4.5.2#6",
+   "6.2.5#2",
+   "6.2.5.1#1",
+   "6.2.5.1#3",
+   "6.2.5.1#6",
+   "6.3.7#3",
+   "8#15"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "Version": 9,
+   "TargetDuration": 1000000000,
+   "ServerControl": {
+    "CanSkipUntil": 6000000000
+   },
+   "MediaSequence": 10,
+   "DiscontinuitySequence": 2,
+   "Skip": {
+    "SkippedSegments": 3
+   },
+   "Segments": [
+    {
+     "Duration": 1000000000,
+     "URI": "d13.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d14.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d15.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d16.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d17.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d18.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-skip-all",
+  "Rules": [
+   "4.4.5.2#4",
+   "4.4.5.2#5",
+   "4.4.5.2#7",
+   "6.2.5.1#5",
+   "8#16"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "Version": 10,
+   "TargetDuration": 1000000000,
+   "ServerControl": {
+    "CanSkipUntil": 6000000000,
+    "CanSkipDateRanges": true
+   },
+   "MediaSequence": 10,
+   "DiscontinuitySequence": 2,
+   "Skip": {
+    "SkippedSegments": 3,
+    "RecentlyRemovedDateRanges": [
+     "b 1,x",
+     "a",
+     "c"
+    ]
+   },
+   "Segments": [
+    {
+     "Duration": 1000000000,
+     "URI": "d13.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d14.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d15.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d16.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d17.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d18.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-skip-removed-one",
+  "Rules": [
+   "4.4.5.2#7"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "Version": 10,
+   "TargetDuration": 1000000000,
+   "ServerControl": {
+    "CanSkipUntil": 6000000000,
+    "CanSkipDateRanges": true
+   },
+   "MediaSequence": 10,
+   "DiscontinuitySequence": 2,
+   "Skip": {
+    "SkippedSegments": 3,
+    "RecentlyRemovedDateRanges": [
+     "a"
+    ]
+   },
+   "Segments": [
+    {
+     "Duration": 1000000000,
+     "URI": "d13.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d14.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d15.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d16.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d17.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d18.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-skip-removed-empty",
+  "Rules": [
+   "4.4.5.2#9"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "Version": 10,
+   "TargetDuration": 1000000000,
+   "ServerControl": {
+    "CanSkipUntil": 6000000000,
+    "CanSkipDateRanges": true
+   },
+   "MediaSequence": 10,
+   "DiscontinuitySequence": 2,
+   "Skip": {
+    "SkippedSegments": 3,
+    "RecentlyRemovedDateRanges": []
+   },
+   "Segments": [
+    {
+     "Duration": 1000000000,
+     "URI": "d13.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d14.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d15.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d16.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d17.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d18.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-skip-zero",
+  "Rules": [
+   "4.4.5.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "Version": 9,
+   "TargetDuration": 1000000000,
+   "ServerControl": {
+    "CanSkipUntil": 6000000000
+   },
+   "MediaSequence": 10,
+   "DiscontinuitySequence": 2,
+   "Skip": {
+    "SkippedSegments": 0
+   },
+   "Segments": [
+    {
+     "Duration": 1000000000,
+     "URI": "d13.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d14.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d15.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d16.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d17.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d18.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-skip-largest",
+  "Rules": [
+   "4.4.5.2#5",
+   "4.2#8"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "Version": 9,
+   "TargetDuration": 1000000000,
+   "ServerControl": {
+    "CanSkipUntil": 6000000000
+   },
+   "Skip": {
+    "SkippedSegments": 18446744073709551615
+   },
+   "Segments": [
+    {
+     "Duration": 1000000000,
+     "URI": "d13.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d14.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d15.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d16.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d17.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d18.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-skip-dateranges",
+  "Rules": [
+   "4.4.5.1#50",
+   "4.4.5.2#1",
+   "6.2.5.1#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "Version": 9,
+   "TargetDuration": 1000000000,
+   "ServerControl": {
+    "CanSkipUntil": 6000000000
+   },
+   "MediaSequence": 10,
+   "DiscontinuitySequence": 2,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    }
+   ],
+   "Skip": {
+    "SkippedSegments": 3
+   },
+   "Segments": [
+    {
+     "Duration": 1000000000,
+     "URI": "d13.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d14.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d15.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d16.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d17.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d18.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "4.4.5.1 asks for an EXT-X-PROGRAM-DATE-TIME in any playlist with a date range, but here it can be among the skipped tags."
+ },
+ {
+  "Name": "spec-live-skip-no-until",
+  "Rules": [
+   "6.2.5.1#1",
+   "6.2.5.1#7",
+   "6.2.5.1#3"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "Version": 9,
+   "TargetDuration": 1000000000,
+   "ServerControl": {
+    "CanBlockReload": true
+   },
+   "MediaSequence": 10,
+   "DiscontinuitySequence": 2,
+   "Skip": {
+    "SkippedSegments": 3
+   },
+   "Segments": [
+    {
+     "Duration": 1000000000,
+     "URI": "d13.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d14.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d15.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d16.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d17.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d18.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-skip-no-control",
+  "Rules": [
+   "6.2.5.1#1",
+   "6.2.5.1#7"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "Version": 9,
+   "TargetDuration": 1000000000,
+   "MediaSequence": 10,
+   "DiscontinuitySequence": 2,
+   "Skip": {
+    "SkippedSegments": 3
+   },
+   "Segments": [
+    {
+     "Duration": 1000000000,
+     "URI": "d13.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d14.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d15.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d16.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d17.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d18.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-skip-endlist",
+  "Rules": [
+   "6.2.5.1#7"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "Version": 9,
+   "TargetDuration": 1000000000,
+   "ServerControl": {
+    "CanSkipUntil": 6000000000
+   },
+   "MediaSequence": 10,
+   "DiscontinuitySequence": 2,
+   "Skip": {
+    "SkippedSegments": 3
+   },
+   "Segments": [
+    {
+     "Duration": 1000000000,
+     "URI": "d13.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d14.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d15.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d16.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d17.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d18.ts"
+    }
+   ],
+   "EndList": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-skip-too-much",
+  "Rules": [
+   "6.2.5.1#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "Version": 9,
+   "TargetDuration": 1000000000,
+   "ServerControl": {
+    "CanSkipUntil": 6000000000
+   },
+   "MediaSequence": 10,
+   "DiscontinuitySequence": 2,
+   "Skip": {
+    "SkippedSegments": 3
+   },
+   "Segments": [
+    {
+     "Duration": 1000000000,
+     "URI": "d13.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d14.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d15.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "report: the text says which segments are replaced, but without a MUST."
+ },
+ {
+  "Name": "spec-live-skip-after-segment",
+  "Rules": [
+   "4.4.5.2#2",
+   "6.2.5.1#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "The struct does not keep the place of the tag, so Validate cannot see it and writing moves it. Parse could fail instead."
+ },
+ {
+  "Name": "spec-live-skip-removed-present",
+  "Rules": [
+   "6.2.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "Version": 10,
+   "TargetDuration": 1000000000,
+   "ServerControl": {
+    "CanSkipUntil": 6000000000,
+    "CanSkipDateRanges": true
+   },
+   "MediaSequence": 10,
+   "DiscontinuitySequence": 2,
+   "DateRanges": [
+    {
+     "ID": "a",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    }
+   ],
+   "Skip": {
+    "SkippedSegments": 3,
+    "RecentlyRemovedDateRanges": [
+     "a"
+    ]
+   },
+   "Segments": [
+    {
+     "Duration": 1000000000,
+     "URI": "d13.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d14.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d15.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d16.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d17.ts"
+    },
+    {
+     "Duration": 1000000000,
+     "URI": "d18.ts"
+    }
+   ],
+   "Pending": {
+    "ProgramDateTime": "2026-01-02T03:04:05.678Z"
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-skip-twice",
+  "Rules": [
+   "4.4.5#4",
+   "4.4.5.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 8
+ },
+ {
+  "Name": "spec-live-skip-no-count",
+  "Rules": [
+   "4.4.5.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 7
+ },
+ {
+  "Name": "spec-live-skip-count-negative",
+  "Rules": [
+   "4.4.5.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 7
+ },
+ {
+  "Name": "spec-live-skip-count-fraction",
+  "Rules": [
+   "4.4.5.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 7
+ },
+ {
+  "Name": "spec-live-skip-count-quoted",
+  "Rules": [
+   "4.4.5.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 7
+ },
+ {
+  "Name": "spec-live-skip-count-empty",
+  "Rules": [
+   "4.4.5.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 7
+ },
+ {
+  "Name": "spec-live-skip-count-hex",
+  "Rules": [
+   "4.4.5.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 7
+ },
+ {
+  "Name": "spec-live-skip-count-too-large",
+  "Rules": [
+   "4.4.5.2#5",
+   "4.2#8"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 7
+ },
+ {
+  "Name": "spec-live-skip-count-too-long",
+  "Rules": [
+   "4.4.5.2#5",
+   "4.2#9"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 7
+ },
+ {
+  "Name": "spec-live-skip-removed-unquoted",
+  "Rules": [
+   "4.4.5.2#7"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 7
+ },
+ {
+  "Name": "spec-live-skip-no-list",
+  "Rules": [
+   "4.4.5.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 7
+ },
+ {
+  "Name": "spec-live-skip-bare",
+  "Rules": [
+   "4.4.5.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 7
+ },
+ {
+  "Name": "spec-live-hint-all",
+  "Rules": [
+   "4.4.5.3#1",
+   "4.4.5.3#2",
+   "4.4.5.3#3",
+   "4.4.5.3#5",
+   "4.4.5.3#7",
+   "4.4.5.3#8",
+   "4.4.5.3#10",
+   "4.4.5.3#12"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "https://other.example:8443/p.ts?a=1",
+     "ByteRangeStart": 18446744073709551615,
+     "ByteRangeLength": 18446744073709551615
+    },
+    {
+     "Type": "MAP",
+     "URI": "../i.mp4",
+     "ByteRangeStart": 1,
+     "ByteRangeLength": 0
+    }
+   ],
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-hint-least",
+  "Rules": [
+   "4.4.5.3#11",
+   "4.4.5.3#13"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "p.ts"
+    },
+    {
+     "Type": "MAP",
+     "URI": "i.mp4",
+     "ByteRangeLength": 5
+    }
+   ],
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-hint-start-zero",
+  "Rules": [
+   "4.4.5.3#11",
+   "4.4.5.3#10"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "p.ts",
+     "ByteRangeStart": 0
+    }
+   ],
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-live-hint-two-parts",
+  "Rules": [
+   "6.2.6#11",
+   "6.3.8#6"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "z.ts"
+    }
+   ],
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-live-hint-endlist",
+  "Rules": [
+   "4.4.5.3#17"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "p.ts"
+    }
+   ],
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ],
+   "EndList": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-hint-endlist-first",
+  "Rules": [
+   "4.4.5.3#17"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "MAP",
+     "URI": "i.mp4"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-hint-future",
+  "Rules": [
+   "4.4.5.3#3",
+   "6.3.8#5",
+   "6.3.1#13"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "p.ts"
+    }
+   ],
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-live-hint-lower",
+  "Rules": [
+   "4.4.5.3#3",
+   "6.3.8#5",
+   "6.3.1#13"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "p.ts"
+    }
+   ],
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-live-hint-no-type",
+  "Rules": [
+   "4.4.5.3#4",
+   "4.4.5.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-hint-no-uri",
+  "Rules": [
+   "4.4.5.3#9"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-hint-type-quoted",
+  "Rules": [
+   "4.4.5.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-hint-type-empty",
+  "Rules": [
+   "4.4.5.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3,
+  "Doubt": "An empty TYPE could be an unrecognized one, so that the tag is ignored."
+ },
+ {
+  "Name": "spec-live-hint-uri-unquoted",
+  "Rules": [
+   "4.4.5.3#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-hint-uri-empty",
+  "Rules": [
+   "4.4.5.3#5",
+   "4.2#16"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-hint-start-negative",
+  "Rules": [
+   "4.4.5.3#10"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-hint-start-quoted",
+  "Rules": [
+   "4.4.5.3#10"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-hint-start-too-large",
+  "Rules": [
+   "4.4.5.3#10",
+   "4.2#8"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-hint-length-fraction",
+  "Rules": [
+   "4.4.5.3#12"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-hint-length-empty",
+  "Rules": [
+   "4.4.5.3#12"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-hint-length-too-large",
+  "Rules": [
+   "4.4.5.3#12",
+   "4.2#8"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-hint-no-list",
+  "Rules": [
+   "4.4.5.3#1"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-hint-bare",
+  "Rules": [
+   "4.4.5.3#1"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-report-all",
+  "Rules": [
+   "4.4.5.4#1",
+   "4.4.5.4#2",
+   "4.4.5.4#3",
+   "4.4.5.4#5",
+   "4.4.5.4#7"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "RenditionReports": [
+    {
+     "URI": "../1M/a.m3u8?x=1",
+     "LastMSN": 273,
+     "LastPart": 2
+    },
+    {
+     "URI": "/b.m3u8",
+     "LastMSN": 0,
+     "LastPart": 0
+    },
+    {
+     "URI": "//h.example/c.m3u8",
+     "LastMSN": 18446744073709551615,
+     "LastPart": 18446744073709551615
+    }
+   ],
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "A URI that starts with // is a relative reference in RFC 3986, but it names another host."
+ },
+ {
+  "Name": "spec-live-report-omitted",
+  "Rules": [
+   "4.4.5.4#6",
+   "4.4.5.4#9",
+   "4.4.5.4#10"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "RenditionReports": [
+    {
+     "URI": "a.m3u8"
+    },
+    {
+     "URI": "b.m3u8",
+     "LastMSN": 1
+    },
+    {
+     "URI": "c.m3u8",
+     "LastPart": 1
+    }
+   ],
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-report-absolute",
+  "Rules": [
+   "4.4.5.4#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-live-report-no-uri",
+  "Rules": [
+   "4.4.5.4#4"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "RenditionReports": [
+    {
+     "LastMSN": 1,
+     "LastPart": 0
+    }
+   ],
+   "Segments": [
+    {
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "The omission rule lets a server leave out a mandatory attribute, but the URI of another Rendition cannot equal this one. It could be a plain read."
+ },
+ {
+  "Name": "spec-live-report-uri-unquoted",
+  "Rules": [
+   "4.4.5.4#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-report-uri-empty",
+  "Rules": [
+   "4.4.5.4#2",
+   "4.2#16"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-report-msn-negative",
+  "Rules": [
+   "4.4.5.4#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-report-msn-quoted",
+  "Rules": [
+   "4.4.5.4#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-report-msn-empty",
+  "Rules": [
+   "4.4.5.4#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-report-msn-too-large",
+  "Rules": [
+   "4.4.5.4#5",
+   "4.2#8"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-report-part-fraction",
+  "Rules": [
+   "4.4.5.4#7"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-report-part-negative",
+  "Rules": [
+   "4.4.5.4#7"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-report-part-too-large",
+  "Rules": [
+   "4.4.5.4#7",
+   "4.2#8"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-report-no-list",
+  "Rules": [
+   "4.4.5.4#1"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-report-bare",
+  "Rules": [
+   "4.4.5.4#1"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-live-ad-all",
+  "Rules": [
+   "D.2#2",
+   "D.2#3",
+   "D.2#4",
+   "D.2#14",
+   "D.2#17",
+   "D.2#21",
+   "D.2#22",
+   "D.2#29",
+   "D.2#30",
+   "D.2#35",
+   "D.2#38",
+   "D.2#41",
+   "D.2#43",
+   "D.2#46",
+   "D.3#1",
+   "D.3#2",
+   "D.3#4",
+   "D.3#6",
+   "D.4#1",
+   "D.4#2",
+   "4.4.5.1#46"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-RESUME-OFFSET",
+       "Value": "-1.5",
+       "Quoted": false
+      },
+      {
+       "Name": "X-PLAYOUT-LIMIT",
+       "Value": "10.5",
+       "Quoted": false
+      },
+      {
+       "Name": "X-SNAP",
+       "Value": "OUT,IN",
+       "Quoted": true
+      },
+      {
+       "Name": "X-RESTRICT",
+       "Value": "SKIP,JUMP",
+       "Quoted": true
+      },
+      {
+       "Name": "X-CONTENT-MAY-VARY",
+       "Value": "NO",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TIMELINE-OCCUPIES",
+       "Value": "RANGE",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TIMELINE-STYLE",
+       "Value": "PRIMARY",
+       "Quoted": true
+      },
+      {
+       "Name": "X-SKIP-CONTROL-OFFSET",
+       "Value": "2",
+       "Quoted": false
+      },
+      {
+       "Name": "X-SKIP-CONTROL-DURATION",
+       "Value": "5",
+       "Quoted": false
+      },
+      {
+       "Name": "X-SKIP-CONTROL-LABEL-ID",
+       "Value": "Exit-Label_z",
+       "Quoted": true
+      },
+      {
+       "Name": "X-COM-EXAMPLE-BEACON",
+       "Value": "123",
+       "Quoted": false
+      }
+     ],
+     "Cue": [
+      "PRE",
+      "ONCE"
+     ],
+     "Duration": 15000000000
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-least",
+  "Rules": [
+   "D.1#1",
+   "D.1#9",
+   "D.2#1",
+   "D.2#4",
+   "D.2#15",
+   "D.2#16",
+   "D.2#20",
+   "D.2#23",
+   "D.2#31",
+   "D.2#36",
+   "D.2#39",
+   "D.2#42",
+   "D.3#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-values",
+  "Rules": [
+   "D.2#14",
+   "D.2#17",
+   "D.2#21",
+   "D.2#29",
+   "D.2#35",
+   "D.2#38",
+   "D.2#41",
+   "D.3#1",
+   "D.3#2",
+   "D.3#3",
+   "D.2#16",
+   "D.2#20"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-RESUME-OFFSET",
+       "Value": "0",
+       "Quoted": false
+      },
+      {
+       "Name": "X-PLAYOUT-LIMIT",
+       "Value": "0",
+       "Quoted": false
+      },
+      {
+       "Name": "X-SNAP",
+       "Value": "IN",
+       "Quoted": true
+      },
+      {
+       "Name": "X-RESTRICT",
+       "Value": "JUMP",
+       "Quoted": true
+      },
+      {
+       "Name": "X-CONTENT-MAY-VARY",
+       "Value": "YES",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TIMELINE-OCCUPIES",
+       "Value": "POINT",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TIMELINE-STYLE",
+       "Value": "HIGHLIGHT",
+       "Quoted": true
+      },
+      {
+       "Name": "X-SKIP-CONTROL-OFFSET",
+       "Value": "0",
+       "Quoted": false
+      },
+      {
+       "Name": "X-SKIP-CONTROL-DURATION",
+       "Value": "0",
+       "Quoted": false
+      },
+      {
+       "Name": "X-SKIP-CONTROL-LABEL-ID",
+       "Value": "-",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "ad2",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad2.m3u8?_HLS_interstitial_id=ad2",
+       "Quoted": true
+      },
+      {
+       "Name": "X-RESUME-OFFSET",
+       "Value": "1.25",
+       "Quoted": false
+      },
+      {
+       "Name": "X-SKIP-CONTROL-OFFSET",
+       "Value": "18446744073709551615",
+       "Quoted": false
+      },
+      {
+       "Name": "X-SKIP-CONTROL-DURATION",
+       "Value": "18446744073709551615",
+       "Quoted": false
+      },
+      {
+       "Name": "X-SKIP-CONTROL-LABEL-ID",
+       "Value": "_",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-list",
+  "Rules": [
+   "D.2#6",
+   "D.2#7",
+   "D.4#1",
+   "D.4#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-LIST",
+       "Value": "lists/a.json?x=1&_HLS_interstitial_id=ad1",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "ad2",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-LIST",
+       "Value": "https://ads.example/a.json?_HLS_interstitial_id=ad2",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-list-unknown-items",
+  "Rules": [
+   "D.2#22",
+   "D.2#30"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-SNAP",
+       "Value": "OUT,FUTURE",
+       "Quoted": true
+      },
+      {
+       "Name": "X-RESTRICT",
+       "Value": "FUTURE",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-order",
+  "Rules": [
+   "D.2#48",
+   "D.2#49"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "z",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/z.m3u8?_HLS_interstitial_id=z",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "a",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/a.m3u8?_HLS_interstitial_id=a",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "m",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/m.m3u8?_HLS_interstitial_id=m",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-merged",
+  "Rules": [
+   "D.2#4",
+   "4.4.5.1#53"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "ad1",
+     "Duration": 15000000000
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-asset-merged",
+  "Rules": [
+   "D.2#4",
+   "4.4.5.1#53"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "Extensions": [
+      {
+       "Name": "X-RESUME-OFFSET",
+       "Value": "0",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-no-asset",
+  "Rules": [
+   "D.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z"
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-both-assets",
+  "Rules": [
+   "D.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-ASSET-LIST",
+       "Value": "a.json?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-both-assets-merged",
+  "Rules": [
+   "D.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "ad1",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-LIST",
+       "Value": "a.json?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-uri-relative",
+  "Rules": [
+   "D.2#3",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-uri-number",
+  "Rules": [
+   "D.2#3",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "1",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-list-number",
+  "Rules": [
+   "D.2#6",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-LIST",
+       "Value": "0xAB",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-resume-quoted",
+  "Rules": [
+   "D.2#14",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-RESUME-OFFSET",
+       "Value": "0",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-resume-hex",
+  "Rules": [
+   "D.2#14",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-RESUME-OFFSET",
+       "Value": "0x10",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-limit-quoted",
+  "Rules": [
+   "D.2#17",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-PLAYOUT-LIMIT",
+       "Value": "10",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-limit-negative",
+  "Rules": [
+   "D.2#17",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-PLAYOUT-LIMIT",
+       "Value": "-1",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-snap-number",
+  "Rules": [
+   "D.2#21",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-SNAP",
+       "Value": "1",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-restrict-number",
+  "Rules": [
+   "D.2#29",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-RESTRICT",
+       "Value": "1",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-vary-number",
+  "Rules": [
+   "D.2#35",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-CONTENT-MAY-VARY",
+       "Value": "1",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-occupies-number",
+  "Rules": [
+   "D.2#38",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TIMELINE-OCCUPIES",
+       "Value": "1",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-style-number",
+  "Rules": [
+   "D.2#41",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TIMELINE-STYLE",
+       "Value": "1",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-skip-offset-fraction",
+  "Rules": [
+   "D.3#1",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-SKIP-CONTROL-OFFSET",
+       "Value": "1.5",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-skip-offset-negative",
+  "Rules": [
+   "D.3#1",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-SKIP-CONTROL-OFFSET",
+       "Value": "-1",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-skip-offset-quoted",
+  "Rules": [
+   "D.3#1",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-SKIP-CONTROL-OFFSET",
+       "Value": "1",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-skip-offset-too-large",
+  "Rules": [
+   "D.3#1",
+   "4.2#8",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-SKIP-CONTROL-OFFSET",
+       "Value": "18446744073709551616",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-skip-duration-fraction",
+  "Rules": [
+   "D.3#2",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-SKIP-CONTROL-DURATION",
+       "Value": "1.5",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-skip-duration-negative",
+  "Rules": [
+   "D.3#2",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-SKIP-CONTROL-DURATION",
+       "Value": "-1",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-skip-duration-quoted",
+  "Rules": [
+   "D.3#2",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-SKIP-CONTROL-DURATION",
+       "Value": "1",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-skip-label-number",
+  "Rules": [
+   "D.3#4",
+   "4.4.5.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-SKIP-CONTROL-LABEL-ID",
+       "Value": "1",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "read: only the MUST of 4.4.5.1 about CLASS semantics covers it; Appendix D has none."
+ },
+ {
+  "Name": "spec-live-ad-skip-label-digit",
+  "Rules": [
+   "D.3#6"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-SKIP-CONTROL-LABEL-ID",
+       "Value": "Exit1",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-skip-label-space",
+  "Rules": [
+   "D.3#6"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-SKIP-CONTROL-LABEL-ID",
+       "Value": "Exit label",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-vary-unknown",
+  "Rules": [
+   "D.2#35",
+   "D.2#44"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-CONTENT-MAY-VARY",
+       "Value": "MAYBE",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "report: 4.4.5.1 says a Date Range MUST adhere to the semantics of its CLASS."
+ },
+ {
+  "Name": "spec-live-ad-occupies-unknown",
+  "Rules": [
+   "D.2#38",
+   "D.2#44"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TIMELINE-OCCUPIES",
+       "Value": "LINE",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "report: 4.4.5.1 says a Date Range MUST adhere to the semantics of its CLASS."
+ },
+ {
+  "Name": "spec-live-ad-style-unknown",
+  "Rules": [
+   "D.2#41",
+   "D.2#44"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TIMELINE-STYLE",
+       "Value": "primary",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "report: 4.4.5.1 says a Date Range MUST adhere to the semantics of its CLASS."
+ },
+ {
+  "Name": "spec-live-ad-cue-both",
+  "Rules": [
+   "D.2#46",
+   "4.4.5.1#42"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      }
+     ],
+     "Cue": [
+      "PRE",
+      "POST"
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-snap-word",
+  "Rules": [
+   "4.4.5.1#26",
+   "D.2#21",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-ad-restrict-word",
+  "Rules": [
+   "4.4.5.1#26",
+   "D.2#29",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-ad-vary-word",
+  "Rules": [
+   "4.4.5.1#26",
+   "D.2#35",
+   "4.4.5.1#58"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "Doubt": "4.4.5.1 says clients SHOULD ignore a DATERANGE with illegal syntax, so it is kept as written with the unknown tags. Section 4 says clients MUST fail to parse. The line could also be dropped, or stored in part."
+ },
+ {
+  "Name": "spec-live-ad-id-differs",
+  "Rules": [
+   "D.4#2"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/a.m3u8?_HLS_interstitial_id=ad2",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-list-id-differs",
+  "Rules": [
+   "D.4#2"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-LIST",
+       "Value": "a.json?_HLS_interstitial_id=AD1",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-ad-hls-parameter",
+  "Rules": [
+   "D.4#3"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/a.m3u8?_HLS_interstitial_id=ad1&_HLS_foo=1",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-example-d-6",
+  "Rules": [
+   "D.6#1",
+   "D.6#2",
+   "D.6#3",
+   "D.2#43",
+   "D.4#1",
+   "4.4.5#1"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2020-01-02T21:55:40.000Z",
+     "Duration": 6000000000,
+     "URI": "main1.0.ts"
+    }
+   ],
+   "EndList": true,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2020-01-02T21:55:44.000Z",
+     "Duration": 15000000000,
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "http://example.com/ad1.m3u8",
+       "Quoted": true
+      },
+      {
+       "Name": "X-RESUME-OFFSET",
+       "Value": "0",
+       "Quoted": false
+      },
+      {
+       "Name": "X-RESTRICT",
+       "Value": "SKIP,JUMP",
+       "Quoted": true
+      },
+      {
+       "Name": "X-COM-EXAMPLE-BEACON",
+       "Value": "123",
+       "Quoted": false
+      }
+     ]
+    }
+   ]
+  },
+  "Doubt": "The URI has no _HLS_interstitial_id (D.4, a SHOULD for packagers), but it is the example of the spec and the parameter can be added later. It could be an advise."
+ },
+ {
+  "Name": "spec-live-example-d-7",
+  "Rules": [
+   "D.7#1",
+   "D.2#6",
+   "D.3#1",
+   "D.3#2",
+   "D.3#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2020-01-02T21:55:40.000Z",
+     "Duration": 6000000000,
+     "URI": "main1.mp4"
+    }
+   ],
+   "EndList": true,
+   "DateRanges": [
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2020-01-02T21:55:44.000Z",
+     "Duration": 30000000000,
+     "Extensions": [
+      {
+       "Name": "X-ASSET-LIST",
+       "Value": "http://example.com/adv.json",
+       "Quoted": true
+      },
+      {
+       "Name": "X-RESUME-OFFSET",
+       "Value": "0",
+       "Quoted": false
+      },
+      {
+       "Name": "X-SKIP-CONTROL-OFFSET",
+       "Value": "2",
+       "Quoted": false
+      },
+      {
+       "Name": "X-SKIP-CONTROL-DURATION",
+       "Value": "5",
+       "Quoted": false
+      },
+      {
+       "Name": "X-SKIP-CONTROL-LABEL-ID",
+       "Value": "Exit-Label",
+       "Quoted": true
+      }
+     ]
+    }
+   ]
+  },
+  "Doubt": "The URI has no _HLS_interstitial_id (D.4, a SHOULD for packagers), but it is the example of the spec and the parameter can be added later. It could be an advise."
+ },
+ {
+  "Name": "spec-live-preload",
+  "Rules": [
+   "F#1",
+   "F#2",
+   "F#3",
+   "F#5",
+   "F#6",
+   "F#7",
+   "F#8",
+   "F#4",
+   "F#12",
+   "D.2#53"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 5000000000,
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.apple.hls.interstitial",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "p2",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "EndDate": "2026-01-02T03:04:11.789Z",
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.apple.hls.interstitial",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:12.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-preload-no-target",
+  "Rules": [
+   "F#1",
+   "F#5",
+   "D.2#53"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 0,
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.apple.hls.interstitial",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-preload-merged",
+  "Rules": [
+   "F#2",
+   "F#8",
+   "4.4.5.1#53"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 5000000000,
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.apple.hls.interstitial",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "Extensions": [
+      {
+       "Name": "X-A",
+       "Value": "1",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-preload-endlist",
+  "Rules": [
+   "D.2#64"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 5000000000,
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.apple.hls.interstitial",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ],
+   "EndList": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-preload-no-uri",
+  "Rules": [
+   "F#2"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 5000000000,
+     "Extensions": [
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.apple.hls.interstitial",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-preload-uri-number",
+  "Rules": [
+   "F#2"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 5000000000,
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "1",
+       "Quoted": false
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.apple.hls.interstitial",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-preload-no-target-id",
+  "Rules": [
+   "F#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 5000000000,
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.apple.hls.interstitial",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-preload-target-id-number",
+  "Rules": [
+   "F#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 5000000000,
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "1",
+       "Quoted": false
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.apple.hls.interstitial",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-preload-no-target-class",
+  "Rules": [
+   "F#7"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 5000000000,
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-preload-target-class-number",
+  "Rules": [
+   "F#6",
+   "F#7"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 5000000000,
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "1",
+       "Quoted": false
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-preload-target-class-differs",
+  "Rules": [
+   "F#6",
+   "F#12"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 5000000000,
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.example",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:12.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "report: 4.4.5.1 says a Date Range MUST adhere to the semantics of its CLASS. The SHOULD NOT is about what the client does."
+ },
+ {
+  "Name": "spec-live-preload-no-duration",
+  "Rules": [
+   "F#8"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.apple.hls.interstitial",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-preload-planned-only",
+  "Rules": [
+   "F#8"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "PlannedDuration": 5000000000,
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.apple.hls.interstitial",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-preload-cue",
+  "Rules": [
+   "F#9"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 5000000000,
+     "Cue": [
+      "PRE"
+     ],
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.apple.hls.interstitial",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-preload-next",
+  "Rules": [
+   "F#10"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 5000000000,
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.apple.hls.interstitial",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "EndOnNext": true
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "END-ON-NEXT and DURATION (F#8) exclude each other in one tag, so they are in two tags with one ID."
+ },
+ {
+  "Name": "spec-live-preload-query-differs",
+  "Rules": [
+   "F#3"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 5000000000,
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.apple.hls.interstitial",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:12.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?x=1&_HLS_interstitial_id=ad1",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-live-preload-uri-differs",
+  "Rules": [
+   "F#4"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 6000000000,
+   "DateRanges": [
+    {
+     "ID": "p1",
+     "Class": "com.apple.hls.preload",
+     "StartDate": "2026-01-02T03:04:06.789Z",
+     "Duration": 5000000000,
+     "Extensions": [
+      {
+       "Name": "X-URI",
+       "Value": "https://ads.example/other.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-ID",
+       "Value": "ad1",
+       "Quoted": true
+      },
+      {
+       "Name": "X-TARGET-CLASS",
+       "Value": "com.apple.hls.interstitial",
+       "Quoted": true
+      }
+     ]
+    },
+    {
+     "ID": "ad1",
+     "Class": "com.apple.hls.interstitial",
+     "StartDate": "2026-01-02T03:04:12.789Z",
+     "Extensions": [
+      {
+       "Name": "X-ASSET-URI",
+       "Value": "https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",
+       "Quoted": true
+      }
+     ]
+    }
+   ],
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 6000000000,
+     "URI": "a.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "The SHOULD is about what the client does, so it could be a plain read."
+ },
+ {
+  "Name": "spec-live-req-ignored",
+  "Rules": [
+   "6.3.1#11"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "Version": 12,
+   "TargetDuration": 4000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ]
+  }
+ }
+]

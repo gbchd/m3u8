@@ -1,0 +1,9 @@
+#EXTM3U
+#EXT-X-SESSION-DATA:DATA-ID="com.example.title",VALUE="A, B=C; 100% {'x' is not here}",LANGUAGE="en"
+#EXT-X-SESSION-DATA:DATA-ID="com.example.title",VALUE="Ünï",LANGUAGE="es"
+#EXT-X-SESSION-DATA:DATA-ID="com.example.title",VALUE="none"
+#EXT-X-SESSION-DATA:DATA-ID="com.example.json",URI="d.json",FORMAT=JSON,LANGUAGE="en"
+#EXT-X-SESSION-DATA:DATA-ID="com.example.raw",URI="d.bin",FORMAT=RAW
+#EXT-X-SESSION-DATA:DATA-ID="com.example.absent",URI="e.json"
+#EXT-X-STREAM-INF:BANDWIDTH=1000,CODECS="avc1.4d401e,mp4a.40.2"
+v.m3u8

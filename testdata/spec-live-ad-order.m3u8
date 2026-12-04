@@ -1,0 +1,8 @@
+#EXTM3U
+#EXT-X-TARGETDURATION:6
+#EXT-X-DATERANGE:ID="z",CLASS="com.apple.hls.interstitial",START-DATE="2026-01-02T03:04:06.789Z",X-ASSET-URI="https://ads.example/z.m3u8?_HLS_interstitial_id=z"
+#EXT-X-DATERANGE:ID="a",CLASS="com.apple.hls.interstitial",START-DATE="2026-01-02T03:04:06.789Z",X-ASSET-URI="https://ads.example/a.m3u8?_HLS_interstitial_id=a"
+#EXT-X-DATERANGE:ID="m",CLASS="com.apple.hls.interstitial",START-DATE="2026-01-02T03:04:06.789Z",X-ASSET-URI="https://ads.example/m.m3u8?_HLS_interstitial_id=m"
+#EXT-X-PROGRAM-DATE-TIME:2026-01-02T03:04:05.678Z
+#EXTINF:6,
+a.ts

@@ -1,0 +1,4 @@
+#EXTM3U
+#EXT-X-MAP:URI="a	b"
+#EXTINF:1,
+a

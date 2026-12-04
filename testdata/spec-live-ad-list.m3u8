@@ -1,0 +1,7 @@
+#EXTM3U
+#EXT-X-TARGETDURATION:6
+#EXT-X-DATERANGE:ID="ad1",CLASS="com.apple.hls.interstitial",START-DATE="2026-01-02T03:04:06.789Z",X-ASSET-LIST="lists/a.json?x=1&_HLS_interstitial_id=ad1"
+#EXT-X-DATERANGE:ID="ad2",CLASS="com.apple.hls.interstitial",START-DATE="2026-01-02T03:04:06.789Z",X-ASSET-LIST="https://ads.example/a.json?_HLS_interstitial_id=ad2"
+#EXT-X-PROGRAM-DATE-TIME:2026-01-02T03:04:05.678Z
+#EXTINF:6,
+a.ts
