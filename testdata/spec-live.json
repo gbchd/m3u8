@@ -1131,8 +1131,53 @@
    "4.4.4.9#15"
   ],
   "Kind": "media",
-  "Expect": "reject",
-  "Doubt": "The struct does not keep the place of this tag among the parts, so Validate cannot see it. Parse could fail instead."
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    },
+    {
+     "ProgramDateTime": "2026-01-02T03:04:09.678Z",
+     "Parts": [
+      {
+       "URI": "s1.0.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.1.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.2.ts",
+       "Duration": 1000000000
+      },
+      {
+       "URI": "s1.3.ts",
+       "Duration": 1000000000
+      }
+     ],
+     "Duration": 4000000000,
+     "URI": "s1.ts"
+    }
+   ],
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "The struct does not keep the place of this tag among the parts, so Validate cannot see it, and MarshalText writes it before the parts. The date has one meaning wherever it is written, so Parse accepts it. Parse could fail instead."
  },
  {
   "Name": "spec-live-part-before-date-pending",
@@ -1140,8 +1185,43 @@
    "4.4.4.9#15"
   ],
   "Kind": "media",
-  "Expect": "reject",
-  "Doubt": "The struct does not keep the place of this tag among the parts, so Validate cannot see it. Parse could fail instead. The tag could also belong to the segment after this one, if the EXTINF is yet to come."
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "ServerControl": {
+    "CanBlockReload": true,
+    "PartHoldBack": 3000000000
+   },
+   "PartTarget": 1000000000,
+   "Segments": [
+    {
+     "ProgramDateTime": "2026-01-02T03:04:05.678Z",
+     "Duration": 4000000000,
+     "URI": "s0.ts"
+    }
+   ],
+   "Pending": {
+    "ProgramDateTime": "2026-01-02T03:04:09.678Z",
+    "Parts": [
+     {
+      "URI": "s1.0.ts",
+      "Duration": 1000000000
+     },
+     {
+      "URI": "s1.1.ts",
+      "Duration": 1000000000
+     }
+    ]
+   },
+   "PreloadHints": [
+    {
+     "Type": "PART",
+     "URI": "next.ts"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "The struct does not keep the place of this tag among the parts, so Validate cannot see it, and MarshalText writes it before the parts. The date has one meaning wherever it is written, so Parse accepts it. Parse could fail instead. The tag could also belong to the segment after this one, if the EXTINF is yet to come."
  },
  {
   "Name": "spec-live-part-target-equal",

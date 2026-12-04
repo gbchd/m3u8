@@ -47,8 +47,11 @@ type Part struct {
 }
 
 // beforeParts lists the tags that also apply to the first part of a segment, so
-// they must come before it (Section 4.4.4.9).
-var beforeParts = []string{"EXT-X-DISCONTINUITY", "EXT-X-KEY", "EXT-X-MAP", "EXT-X-PROGRAM-DATE-TIME"}
+// they must come before it (Section 4.4.4.9). EXT-X-PROGRAM-DATE-TIME must too,
+// but it is accepted after a part: it dates the segment, whose start is the start
+// of its first part, wherever it is written. MarshalText writes it before the
+// parts. The tags here would change how the earlier parts are read.
+var beforeParts = []string{"EXT-X-DISCONTINUITY", "EXT-X-KEY", "EXT-X-MAP"}
 
 func (s *Segment) parseTag(l *line, a *attributeReader) error {
 	var err error
