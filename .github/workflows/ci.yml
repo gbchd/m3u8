@@ -1,8 +1,7 @@
 name: CI
 
+# Pushes to main run these jobs through release.yml, before release-please.
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_call:
 
