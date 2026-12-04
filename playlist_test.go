@@ -631,8 +631,9 @@ func FuzzParse(f *testing.F) {
 		f.Add(readFixture(f, strings.TrimSuffix(filepath.Base(name), ".m3u8")))
 	}
 	f.Fuzz(func(t *testing.T, data []byte) {
-		if _, err := Parse(data); err == nil {
+		if p, err := Parse(data); err == nil {
 			roundTrip(t, data)
+			p.Validate()
 		}
 	})
 }

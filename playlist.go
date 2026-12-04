@@ -11,6 +11,17 @@ import (
 // MarshalText writes it as playlist text.
 type Playlist interface {
 	encoding.TextMarshaler
+	// Validate lists the rules of the spec that the playlist breaks and that
+	// Parse does not check. Each error is a *RuleError.
+	//
+	// An empty list does not prove that the playlist is valid. Validate leaves
+	// out the rules about media files, other playlists and earlier versions of
+	// this one. It does not check that text is NFC (Section 4.1), or that
+	// CODECS is present when a variant names a group (Section 4.4.6.1.1).
+	//
+	// Validate checks the struct, so a tag or list entry that Parse ignored
+	// (Section 6.3.1) counts as absent.
+	Validate() []error
 	isPlaylist()
 }
 

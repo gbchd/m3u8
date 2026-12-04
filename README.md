@@ -9,6 +9,7 @@ A Go library that reads and writes [HLS](https://datatracker.ietf.org/doc/html/d
 - **Parse:** turn `.m3u8` text into Go structs.
 - **Serialize:** turn those structs back into valid `.m3u8` text.
 - **Round trip:** parsing, writing and parsing again gives the same structs.
+- **Validate:** list the MUST rules of the spec that a playlist breaks and that parsing does not check.
 - **Both playlist types:** multivariant (also called master) and media playlists.
 
 ## Install

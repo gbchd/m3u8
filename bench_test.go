@@ -159,3 +159,19 @@ func BenchmarkMarshalText(b *testing.B) {
 		})
 	}
 }
+
+func BenchmarkValidate(b *testing.B) {
+	for _, p := range benchPlaylists(b) {
+		b.Run(p.name, func(b *testing.B) {
+			playlist, err := Parse(p.text)
+			if err != nil {
+				b.Fatal(err)
+			}
+			b.ReportAllocs()
+			b.SetBytes(int64(len(p.text)))
+			for b.Loop() {
+				playlist.Validate()
+			}
+		})
+	}
+}
