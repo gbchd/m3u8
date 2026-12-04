@@ -76,6 +76,22 @@ func checkText[T string | []byte](s T) error {
 	return checkRunes(string(s))
 }
 
+// withoutBlankTitle returns an EXTINF line without its title if the title is only
+// spaces and tabs, and the line otherwise. Parse accepts such a title, tabs included,
+// although Section 4.1 allows no tab: Section 4.4.4.1 counts it as missing, and
+// Apple's mediafilesegmenter ends every EXTINF with a tab. MarshalText still refuses
+// a tab.
+func withoutBlankTitle(s string) string {
+	if !strings.HasPrefix(s, "#EXTINF:") {
+		return s
+	}
+	i := strings.IndexByte(s, ',')
+	if i < 0 || strings.Trim(s[i+1:], " \t") != "" {
+		return s
+	}
+	return s[:i+1]
+}
+
 func checkRunes(s string) error {
 	skip := strings.HasPrefix(s, "#EXT-X-SKIP:")
 	control := rune(-1)
