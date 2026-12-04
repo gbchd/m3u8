@@ -69,7 +69,9 @@ func Parse(data []byte) (Playlist, error) {
 			continue
 		}
 		if err := checkText(text); err != nil {
-			return nil, &ParseError{num, err}
+			if err = checkText(withoutBlankTitle(text)); err != nil {
+				return nil, &ParseError{num, err}
+			}
 		}
 		if text[0] == '#' && !strings.HasPrefix(text, "#EXT") {
 			continue // a comment

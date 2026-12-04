@@ -2536,6 +2536,30 @@
   }
  },
  {
+  "Name": "spec-media-extinf-title-tab",
+  "Rules": [
+   "4.1#5",
+   "4.4.4.1#10"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 10000000000
+    }
+   ]
+  },
+  "Doubt": "reject: Section 4.1 allows no tab, but Section 4.4.4.1 counts a title made only of whitespace as missing. Apple's mediafilesegmenter ends every EXTINF with a tab."
+ },
+ {
   "Name": "spec-media-extinf-title-brace",
   "Rules": [
    "4.4.4.1#9"

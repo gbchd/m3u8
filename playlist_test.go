@@ -556,6 +556,9 @@ func TestParseErrors(t *testing.T) {
 		"bad-key-iv-gcm":                2,
 
 		"bad-tab-title":                     2,
+		"bad-tab-title-after-text":          2,
+		"bad-tab-duration":                  2,
+		"bad-control-blank-title":           2,
 		"bad-tab-comment":                   3,
 		"bad-tab-quoted":                    2,
 		"bad-tab-uri":                       2,

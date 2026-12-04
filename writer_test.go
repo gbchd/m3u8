@@ -350,6 +350,7 @@ func TestMarshalErrorText(t *testing.T) {
 		`DateRanges[0]: CLASS: variable "q" is not declared before it is used`:                        media(MediaPlaylist{DateRanges: []DateRange{{ID: "a", Class: "{$q}"}}}),
 		`Variants[0]: CODECS: variable "q" is not declared before it is used`:                         &MultivariantPlaylist{Variants: []Variant{{StreamInfo: StreamInfo{URI: "a", Codecs: []string{"{$q}"}}}}},
 		"Segments[0]: KeysBeforeMap needs Map":                                                        media(MediaPlaylist{Segments: []Segment{{URI: "a", KeysBeforeMap: []Key{{Method: KeyMethodNone}}}}}),
+		"Segments[0]: control character U+0009 is not allowed":                                        media(MediaPlaylist{Segments: []Segment{{URI: "a", Title: "\t"}}}),
 		"Segments[0]: UnknownTags[1]: control character U+000A is not allowed":                        media(MediaPlaylist{Segments: []Segment{{URI: "a", UnknownTags: newline}}}),
 		"pending segment: URI is empty":                                                               media(MediaPlaylist{Pending: &Segment{Parts: []Part{{}}}}),
 		"DateRanges[1]: ID is empty":                                                                  media(MediaPlaylist{DateRanges: []DateRange{{ID: "a"}, {}}}),
