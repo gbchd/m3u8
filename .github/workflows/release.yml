@@ -1,0 +1,32 @@
+name: Release
+
+# release-please keeps a release pull request open, titled
+# "chore(release): vX.Y.Z", that updates CHANGELOG.md from the Conventional
+# Commits on main. Merging it is the decision to release: the next run of this
+# workflow creates the tag and the GitHub release. Configuration lives in
+# release-please-config.json; the first release is v0.0.1.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+
+  release-please:
+    name: Release Please
+    needs: ci
+    runs-on: ubuntu-latest
+    concurrency:
+      group: release-please
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@v5
