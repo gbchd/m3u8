@@ -35,6 +35,21 @@ func TestMarshalOrder(t *testing.T) {
 	}
 }
 
+// A date that Parse accepted after a part is written before the parts, where
+// Section 4.4.4.9 asks for it.
+func TestMarshalDateBeforeParts(t *testing.T) {
+	for _, name := range []string{"spec-live-part-before-date", "spec-live-part-before-date-pending"} {
+		t.Run(name, func(t *testing.T) {
+			_, got := roundTrip(t, readFixture(t, name))
+			date := strings.Index(got, "#EXT-X-PROGRAM-DATE-TIME:2026-01-02T03:04:09.678Z")
+			part := strings.Index(got, `#EXT-X-PART:URI="s1.0.ts"`)
+			if date < 0 || part < 0 || date > part {
+				t.Errorf("want the date before the first part of s1, got\n%s", got)
+			}
+		})
+	}
+}
+
 func TestMarshalMedia(t *testing.T) {
 	tests := map[string]string{
 		"media-vod": `#EXTM3U

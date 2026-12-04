@@ -594,7 +594,6 @@ func TestParseErrors(t *testing.T) {
 		"bad-part-before-discontinuity": 4,
 		"bad-part-before-key":           4,
 		"bad-part-before-map":           4,
-		"bad-part-before-date":          4,
 	}
 	for name, line := range tests {
 		t.Run(name, func(t *testing.T) {
