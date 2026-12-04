@@ -4,6 +4,8 @@ A Go library that reads and writes [HLS](https://datatracker.ietf.org/doc/html/d
 
 > **Status:** early. Parsing and writing work for both playlist types; the API may still change.
 
+> **Disclaimer:** this repository is an experiment with dynamic workflows.
+
 ## Goals
 
 - **Parse:** turn `.m3u8` text into Go structs.
