@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.0.1 (2026-12-04)
+
+
+### Features
+
+* parse and write HLS playlists ([0be5171](https://github.com/gbchd/m3u8/commit/0be5171c6b044dc35df686b2616a1ee5c4c5ae04))
+* **parser:** add media metadata tags ([a6bb905](https://github.com/gbchd/m3u8/commit/a6bb9053e967fe9cbd9afc806c89e6f468a47cc0))
+* **parser:** add media playlists ([5fbb13d](https://github.com/gbchd/m3u8/commit/5fbb13d08430b5192288e2556149a84d2b54269a))
+* **parser:** add multivariant playlists ([6422911](https://github.com/gbchd/m3u8/commit/642291159fdec05796796abe8e77c2644d1b1e67))
+* **parser:** add Validate ([44599f6](https://github.com/gbchd/m3u8/commit/44599f64e02ef1d64a61f3d3702c53479fc8deef))
