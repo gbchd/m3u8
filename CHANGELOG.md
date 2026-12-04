@@ -5,13 +5,11 @@
 
 ### Features
 
-* **parser:** accept EXT-X-PROGRAM-DATE-TIME after a part ([e6b1bfb](https://github.com/gbchd/m3u8/commit/e6b1bfbabc1ecc4fef997537eeeaad2037a9da57))
 * **parser:** accept EXT-X-PROGRAM-DATE-TIME after a part ([9daaaa1](https://github.com/gbchd/m3u8/commit/9daaaa1775907ca63eb079cfd5a665f00636c48c))
 
 
 ### Bug Fixes
 
-* **parser:** accept tabs in an EXTINF title made only of whitespace ([18d3fb1](https://github.com/gbchd/m3u8/commit/18d3fb1e464ff05e5137682c3df35dbbe0ffd010))
 * **parser:** accept tabs in an EXTINF title made only of whitespace ([840f618](https://github.com/gbchd/m3u8/commit/840f618fcca3f82ed4f314cb5f5b515165a019b4))
 
 ## 0.0.1 (2026-12-04)
