@@ -1,0 +1,7977 @@
+[
+ {
+  "Name": "spec-media-example-simple",
+  "Rules": [
+   "3#1",
+   "3#2",
+   "3#5",
+   "4.4.3.1#2",
+   "4.4.4#1",
+   "4.4.4.1#3",
+   "4.4.4.1#4",
+   "4.4.4.4#32",
+   "8#1",
+   "8#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "http://media.example.com/first.ts",
+     "Duration": 9009000000
+    },
+    {
+     "URI": "http://media.example.com/second.ts",
+     "Duration": 9009000000
+    },
+    {
+     "URI": "http://media.example.com/third.ts",
+     "Duration": 3003000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-example-live",
+  "Rules": [
+   "4.4.3.2#1",
+   "4.4.3.2#2",
+   "3#4",
+   "3#6",
+   "6.2.1#15"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 8000000000,
+   "Version": 3,
+   "Segments": [
+    {
+     "URI": "https://priv.example.com/fileSequence2680.ts",
+     "Duration": 7975000000
+    },
+    {
+     "URI": "https://priv.example.com/fileSequence2681.ts",
+     "Duration": 7941000000
+    },
+    {
+     "URI": "https://priv.example.com/fileSequence2682.ts",
+     "Duration": 7975000000
+    }
+   ],
+   "MediaSequence": 2680
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-example-encrypted",
+  "Rules": [
+   "4.4.4.4#1",
+   "4.4.4.4#2",
+   "4.4.4.4#5",
+   "4.4.4.4#12",
+   "4.4.4.4#21",
+   "4.4.4.4#25",
+   "5.1#1",
+   "5.2#2",
+   "6.2.3#1",
+   "6.2.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 15000000000,
+   "Version": 3,
+   "Segments": [
+    {
+     "URI": "http://media.example.com/fileSequence52-A.ts",
+     "Duration": 2833000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "https://priv.example.com/key.php?r=52"
+      }
+     ]
+    },
+    {
+     "URI": "http://media.example.com/fileSequence52-B.ts",
+     "Duration": 15000000000
+    },
+    {
+     "URI": "http://media.example.com/fileSequence52-C.ts",
+     "Duration": 13333000000
+    },
+    {
+     "URI": "http://media.example.com/fileSequence53-A.ts",
+     "Duration": 15000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "https://priv.example.com/key.php?r=53"
+      }
+     ]
+    }
+   ],
+   "MediaSequence": 7794
+  }
+ },
+ {
+  "Name": "spec-media-example-date",
+  "Rules": [
+   "4.4.4.6#7",
+   "4.4.4.6#1",
+   "4.4.4.6#3",
+   "6.3.3#16",
+   "6.2.1#31"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "ProgramDateTime": "2010-02-19T14:54:23.031+08:00"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-tags-after-segments",
+  "Rules": [
+   "4.4.3#1",
+   "4.4.3.1#2",
+   "4.4.3.4#2",
+   "4.4.3.5#1",
+   "4.4.3.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 9500000000
+    }
+   ],
+   "Type": "VOD",
+   "IFramesOnly": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-tags-between",
+  "Rules": [
+   "4.4.3#1",
+   "4.4.3.1#2",
+   "4.4.3.4#2",
+   "4.4.3.5#1",
+   "4.4.3.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Title": "one"
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 9500000000,
+     "Title": "two"
+    }
+   ],
+   "Type": "EVENT",
+   "IFramesOnly": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-endlist-first",
+  "Rules": [
+   "4.4.3.4#1",
+   "4.4.3.4#2",
+   "4.4.3.4#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 10000000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-all-playlist-tags",
+  "Rules": [
+   "4.4.3#1",
+   "4.4.3.2#1",
+   "4.4.3.2#2",
+   "4.4.3.2#3",
+   "4.4.3.3#1",
+   "4.4.3.3#2",
+   "4.4.3.4#1",
+   "4.4.3.5#3",
+   "4.4.3.6#1",
+   "4.4.3.6#3",
+   "4.4.3.6#8",
+   "8#7"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000
+    }
+   ],
+   "MediaSequence": 7,
+   "DiscontinuitySequence": 3,
+   "IFramesOnly": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-no-segments",
+  "Rules": [
+   "4.4.3.1#3",
+   "4.4.3.5#2",
+   "4.4.4.4#32"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-type-vod",
+  "Rules": [
+   "4.4.3.5#3",
+   "4.4.3.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "Type": "VOD"
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-type-event",
+  "Rules": [
+   "4.4.3.5#3",
+   "4.4.3.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "Type": "EVENT"
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-type-event-live",
+  "Rules": [
+   "4.4.3.5#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "Type": "EVENT"
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-type-vod-no-endlist",
+  "Rules": [
+   "6.2.1#41"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "Type": "VOD"
+  },
+  "SameLines": true,
+  "Doubt": "read: the spec asks for EXT-X-ENDLIST once the final segment is there. That a VOD playlist has its final segment follows only because it cannot change."
+ },
+ {
+  "Name": "spec-media-type-other",
+  "Rules": [
+   "4.4.3.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3,
+  "Doubt": "report: PlaylistType can hold another text"
+ },
+ {
+  "Name": "spec-media-type-lowercase",
+  "Rules": [
+   "4.4.3.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3,
+  "Doubt": "report: PlaylistType can hold another text"
+ },
+ {
+  "Name": "spec-media-type-quoted",
+  "Rules": [
+   "4.4.3.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-type-empty",
+  "Rules": [
+   "4.4.3.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-type-space",
+  "Rules": [
+   "4.4.3.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-type-no-value",
+  "Rules": [
+   "4.4.3.5#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-repeat-targetduration",
+  "Rules": [
+   "4.4.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-repeat-media-sequence",
+  "Rules": [
+   "4.4.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-repeat-discontinuity-sequence",
+  "Rules": [
+   "4.4.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-repeat-endlist",
+  "Rules": [
+   "4.4.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-repeat-playlist-type",
+  "Rules": [
+   "4.4.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-repeat-i-frames-only",
+  "Rules": [
+   "4.4.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-media-repeat-part-inf",
+  "Rules": [
+   "4.4.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-media-repeat-server-control",
+  "Rules": [
+   "4.4.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-repeat-targetduration-other",
+  "Rules": [
+   "4.4.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-media-repeat-endlist-end",
+  "Rules": [
+   "4.4.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 6
+ },
+ {
+  "Name": "spec-media-media-sequence-zero",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "MediaSequence": 0
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-media-sequence-max",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "MediaSequence": 18446744073709551615
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-media-sequence-20-digits",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "MediaSequence": 10
+  }
+ },
+ {
+  "Name": "spec-media-media-sequence-over",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-media-sequence-21-digits",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-media-sequence-empty",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-media-sequence-negative",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-media-sequence-plus",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-media-sequence-decimal",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-media-sequence-text",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-media-sequence-hex",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-media-sequence-space",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-media-sequence-trailing",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-media-sequence-quoted",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-media-sequence-comma",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-media-sequence-no-value",
+  "Rules": [
+   "4.4.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-zero",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "DiscontinuitySequence": 0
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-max",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "DiscontinuitySequence": 18446744073709551615
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-20-digits",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "DiscontinuitySequence": 10
+  }
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-over",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-21-digits",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-empty",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-negative",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-plus",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-decimal",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-text",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-hex",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-space",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-trailing",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-quoted",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-comma",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-no-value",
+  "Rules": [
+   "4.4.3.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-bitrate-zero",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Bitrate": 0
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-bitrate-max",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Bitrate": 18446744073709551615
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-bitrate-20-digits",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Bitrate": 10
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-media-bitrate-over",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-bitrate-21-digits",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-bitrate-empty",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-bitrate-negative",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-bitrate-plus",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-bitrate-decimal",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-bitrate-text",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-bitrate-hex",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-bitrate-space",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-bitrate-trailing",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-bitrate-quoted",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-bitrate-comma",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-bitrate-no-value",
+  "Rules": [
+   "4.4.4.8#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-targetduration-smallest",
+  "Rules": [
+   "4.4.3.1#5",
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 1000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 1000000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-targetduration-largest-held",
+  "Rules": [
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 9223372036000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-targetduration-past-held",
+  "Rules": [
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 2,
+  "Doubt": "read: the spec allows up to 2^64-1 seconds, but time.Duration stops at 9223372036"
+ },
+ {
+  "Name": "spec-media-targetduration-max",
+  "Rules": [
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 2,
+  "Doubt": "read: the spec allows 2^64-1 seconds, but time.Duration stops at 9223372036"
+ },
+ {
+  "Name": "spec-media-targetduration-over",
+  "Rules": [
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 2
+ },
+ {
+  "Name": "spec-media-targetduration-20-digits",
+  "Rules": [
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-media-targetduration-zero",
+  "Rules": [
+   "4.4.3.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 2,
+  "Doubt": "report: readable, but zero is also what stands for a missing tag"
+ },
+ {
+  "Name": "spec-media-targetduration-empty",
+  "Rules": [
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 2
+ },
+ {
+  "Name": "spec-media-targetduration-negative",
+  "Rules": [
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 2
+ },
+ {
+  "Name": "spec-media-targetduration-plus",
+  "Rules": [
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 2
+ },
+ {
+  "Name": "spec-media-targetduration-decimal",
+  "Rules": [
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 2
+ },
+ {
+  "Name": "spec-media-targetduration-text",
+  "Rules": [
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 2
+ },
+ {
+  "Name": "spec-media-targetduration-space",
+  "Rules": [
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 2
+ },
+ {
+  "Name": "spec-media-targetduration-trailing",
+  "Rules": [
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 2
+ },
+ {
+  "Name": "spec-media-targetduration-seconds",
+  "Rules": [
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 2
+ },
+ {
+  "Name": "spec-media-targetduration-quoted",
+  "Rules": [
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 2
+ },
+ {
+  "Name": "spec-media-targetduration-21-digits",
+  "Rules": [
+   "4.4.3.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 2
+ },
+ {
+  "Name": "spec-media-targetduration-no-value",
+  "Rules": [
+   "4.4.3.1#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 2
+ },
+ {
+  "Name": "spec-media-targetduration-missing",
+  "Rules": [
+   "4.4.3.1#6"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "report: TargetDuration 0 could stand for the missing tag"
+ },
+ {
+  "Name": "spec-media-targetduration-missing-empty",
+  "Rules": [
+   "4.4.3.1#6"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "report: TargetDuration 0 could stand for the missing tag"
+ },
+ {
+  "Name": "spec-media-targetduration-missing-segment-only",
+  "Rules": [
+   "4.4.3.1#6"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "report: TargetDuration 0 could stand for the missing tag"
+ },
+ {
+  "Name": "spec-media-long-v6-rounds-down",
+  "Rules": [
+   "4.4.3.1#1",
+   "8#12"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.m4s",
+     "Duration": 10499999999,
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-long-v6-half",
+  "Rules": [
+   "4.4.3.1#1",
+   "6.2.1#1"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.m4s",
+     "Duration": 10500000000,
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-long-v6-half-fits",
+  "Rules": [
+   "4.4.3.1#1",
+   "8#12"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 11000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.m4s",
+     "Duration": 10500000000,
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-long-v6-integer",
+  "Rules": [
+   "4.4.3.1#1",
+   "6.2.1#1"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.m4s",
+     "Duration": 11000000000,
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-long-no-version",
+  "Rules": [
+   "4.4.3.1#1",
+   "6.2.1#1"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 11000000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-long-equal",
+  "Rules": [
+   "4.4.3.1#1",
+   "6.2.1#1"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-long-v3-half",
+  "Rules": [
+   "4.4.3.1#1",
+   "6.2.1#1"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10500000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-long-v3-fraction",
+  "Rules": [
+   "8#12"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10400000000
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "advise or report: Section 8 notes that up to version 5 the Target Duration was the exact maximum, but the MUST of 4.4.3.1 rounds for every version"
+ },
+ {
+  "Name": "spec-media-long-gap",
+  "Rules": [
+   "4.4.3.1#1"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 11000000000,
+     "Gap": true
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-long-second",
+  "Rules": [
+   "4.4.3.1#1",
+   "6.2.1#1"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 11000000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-sequences-absent",
+  "Rules": [
+   "3#5",
+   "4.4.3.2#4",
+   "4.4.3.3#3",
+   "4.4.3.4#2",
+   "6.2.1#29"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 10000000000,
+     "Discontinuities": 1
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-sequence-unrelated-uris",
+  "Rules": [
+   "4.4.3.2#6",
+   "3#4",
+   "3#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "seg900.ts",
+     "Duration": 10000000000
+    },
+    {
+     "URI": "seg3.ts",
+     "Duration": 10000000000
+    },
+    {
+     "URI": "seg3.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "MediaSequence": 5
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-media-sequence-after-segment",
+  "Rules": [
+   "4.4.3.2#7"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "reject: the struct does not keep where the tag was, so Validate cannot see it"
+ },
+ {
+  "Name": "spec-media-media-sequence-before-uri",
+  "Rules": [
+   "4.4.3.2#7"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "MediaSequence": 5
+  },
+  "SameLines": true,
+  "Doubt": "report: the segment may be taken to start at its first tag"
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-after-segment",
+  "Rules": [
+   "4.4.3.3#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "reject: the struct does not keep where the tag was, so Validate cannot see it"
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-after-discontinuity",
+  "Rules": [
+   "4.4.3.3#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "reject: the struct does not keep where the tag was, so Validate cannot see it"
+ },
+ {
+  "Name": "spec-media-discontinuity-sequence-before-discontinuity",
+  "Rules": [
+   "4.4.3.3#4",
+   "4.4.3.3#5",
+   "4.4.3.2#7"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Discontinuities": 1
+    }
+   ],
+   "DiscontinuitySequence": 5,
+   "MediaSequence": 2
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-flag-value-endlist",
+  "Rules": [
+   "4.4.3.4#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3,
+  "Doubt": "read: the spec gives the tag no value, but does not say to fail on one"
+ },
+ {
+  "Name": "spec-media-flag-value-i-frames-only",
+  "Rules": [
+   "4.4.3.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4,
+  "Doubt": "read: the spec gives the tag no value, but does not say to fail on one"
+ },
+ {
+  "Name": "spec-media-flag-value-discontinuity",
+  "Rules": [
+   "4.4.4.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3,
+  "Doubt": "read: the spec gives the tag no value, but does not say to fail on one"
+ },
+ {
+  "Name": "spec-media-flag-value-gap",
+  "Rules": [
+   "4.4.4.7#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3,
+  "Doubt": "read: the spec gives the tag no value, but does not say to fail on one"
+ },
+ {
+  "Name": "spec-media-longer-tag-names",
+  "Rules": [
+   "4.4.3.4#3",
+   "4.4.3.6#3",
+   "4.4.4.3#2",
+   "4.4.4.7#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "UnknownTags": [
+      "#EXT-X-DISCONTINUITY-2",
+      "#EXT-X-GAPS",
+      "#EXT-X-KEYS:METHOD=NONE",
+      "#EXT-X-MAPS:x",
+      "#EXT-X-BYTERANGES:x",
+      "#EXTINFO:x"
+     ]
+    }
+   ],
+   "UnknownTags": [
+    "#EXT-X-ENDLISTS",
+    "#EXT-X-I-FRAMES-ONLY-2",
+    "#EXT-X-TARGETDURATIONS:x"
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-targetduration",
+  "Rules": [
+   "4.4.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-media-sequence",
+  "Rules": [
+   "4.4.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-discontinuity-sequence",
+  "Rules": [
+   "4.4.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-endlist",
+  "Rules": [
+   "4.4.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-playlist-type",
+  "Rules": [
+   "4.4.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-i-frames-only",
+  "Rules": [
+   "4.4.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-part-inf",
+  "Rules": [
+   "4.4.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-server-control",
+  "Rules": [
+   "4.4.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-extinf",
+  "Rules": [
+   "4.4.4#3",
+   "4.4.4#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-byterange",
+  "Rules": [
+   "4.4.4#3",
+   "4.4.4#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-discontinuity",
+  "Rules": [
+   "4.4.4#3",
+   "4.4.4#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-key",
+  "Rules": [
+   "4.4.4#3",
+   "4.4.4#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-map",
+  "Rules": [
+   "4.4.4#3",
+   "4.4.4#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-program-date-time",
+  "Rules": [
+   "4.4.4#3",
+   "4.4.4#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-gap",
+  "Rules": [
+   "4.4.4#3",
+   "4.4.4#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-bitrate",
+  "Rules": [
+   "4.4.4#3",
+   "4.4.4#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-multivariant-part",
+  "Rules": [
+   "4.4.4#3",
+   "4.4.4#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-segments-media",
+  "Rules": [
+   "4.4.4#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-segments-stream-inf",
+  "Rules": [
+   "4.4.4#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-segments-i-frame-stream-inf",
+  "Rules": [
+   "4.4.4#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-segments-session-data",
+  "Rules": [
+   "4.4.4#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-segments-session-key",
+  "Rules": [
+   "4.4.4#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-segments-content-steering",
+  "Rules": [
+   "4.4.4#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-segment-first",
+  "Rules": [
+   "4.4.4#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-key-first",
+  "Rules": [
+   "4.4.4#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-mixed-targetduration-first",
+  "Rules": [
+   "4.4.3#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-all-segment-tags",
+  "Rules": [
+   "3#1",
+   "3.1#2",
+   "4.4.4#1",
+   "4.4.4#2",
+   "4.4.4.2#1",
+   "4.4.4.3#1",
+   "4.4.4.7#2",
+   "4.4.4.8#3",
+   "4.4.4.8#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.m4s",
+     "Duration": 9500000000,
+     "Title": "Title",
+     "Discontinuities": 1,
+     "ProgramDateTime": "2010-02-19T14:54:23.031Z",
+     "Gap": true,
+     "ByteRange": {
+      "Length": 1000,
+      "Offset": 100
+     },
+     "KeysBeforeMap": [
+      {
+       "Method": "AES-128",
+       "URI": "k1",
+       "IV": "0x1",
+       "KeyFormat": "identity",
+       "KeyFormatVersions": "1"
+      }
+     ],
+     "Map": {
+      "URI": "i.mp4",
+      "ByteRange": {
+       "Length": 100,
+       "Offset": 0
+      }
+     },
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k2",
+       "IV": "0x2"
+      }
+     ],
+     "Bitrate": 800
+    },
+    {
+     "URI": "b.m4s",
+     "Duration": 9500000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-tags-after-extinf",
+  "Rules": [
+   "4.4.4#1",
+   "4.4.4#2",
+   "4.4.4.2#2",
+   "4.4.4.6#2",
+   "4.4.4.7#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.m4s",
+     "Duration": 9500000000,
+     "Title": "Title",
+     "Discontinuities": 1,
+     "ProgramDateTime": "2010-02-19T14:54:23.031Z",
+     "Gap": true,
+     "ByteRange": {
+      "Length": 1000,
+      "Offset": 100
+     },
+     "Map": {
+      "URI": "i.mp4"
+     },
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k2"
+      }
+     ],
+     "Bitrate": 800
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-trailing-tags",
+  "Rules": [
+   "4.4.4#1",
+   "4.4.4#2",
+   "4.4.4.3#1"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000
+    }
+   ],
+   "Pending": {
+    "Discontinuities": 1,
+    "KeysBeforeMap": [
+     {
+      "Method": "NONE"
+     }
+    ],
+    "Map": {
+     "URI": "i.mp4"
+    },
+    "Keys": [
+     {
+      "Method": "AES-128",
+      "URI": "k"
+     }
+    ],
+    "Bitrate": 800,
+    "ProgramDateTime": "2010-02-19T14:54:23.031Z",
+    "Gap": true,
+    "ByteRange": {
+     "Length": 1000,
+     "Offset": 100
+    }
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-trailing-discontinuity",
+  "Rules": [
+   "4.4.4#1"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "Pending": {
+    "Discontinuities": 1
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-one-shot-tags",
+  "Rules": [
+   "4.4.4#2",
+   "4.4.4.6#2",
+   "4.4.4.7#2",
+   "4.4.4.2#2",
+   "4.4.4.2#10",
+   "6.3.3#20"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Title": "T",
+     "Gap": true,
+     "ByteRange": {
+      "Length": 100,
+      "Offset": 5
+     },
+     "ProgramDateTime": "2010-02-19T14:54:23.031Z"
+    },
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-date-late",
+  "Rules": [
+   "6.3.3#18",
+   "6.3.3#20"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 10000000000,
+     "ProgramDateTime": "2010-02-19T14:54:23.031Z"
+    },
+    {
+     "URI": "c.ts",
+     "Duration": 10000000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-extinf-zero",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 0
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-extinf-nanosecond",
+  "Rules": [
+   "4.4.4.1#4",
+   "4.4.4.1#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 1
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-extinf-nine-digits",
+  "Rules": [
+   "4.4.4.1#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9123456789
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-extinf-many-digits",
+  "Rules": [
+   "4.4.4.1#4",
+   "4.4.4.1#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9009009009
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-media-extinf-zero-fraction",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-media-extinf-leading-zeros",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-media-extinf-largest-held",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 9223372036000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9223372036000000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-extinf-past-held",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3,
+  "Doubt": "report: the spec sets no limit here, only time.Duration does; it is then longer than the Target Duration"
+ },
+ {
+  "Name": "spec-media-extinf-negative",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-plus",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-exponent",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-nan",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-inf",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-hex",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-underscore",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-two-dots",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-dot",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-empty",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-text",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-space",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-space-after",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-quoted",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-unit",
+  "Rules": [
+   "4.4.4.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-no-value",
+  "Rules": [
+   "4.4.4.1#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-extinf-no-comma",
+  "Rules": [
+   "4.4.4.1#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3,
+  "Doubt": "read: the duration is clear, and many playlists leave the comma out"
+ },
+ {
+  "Name": "spec-media-extinf-title-punctuation",
+  "Rules": [
+   "4.4.4.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Title": "a, \"b\"=c,,d;#EXT"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-extinf-title-spaces",
+  "Rules": [
+   "4.4.4.1#5",
+   "4.4.4.1#9"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Title": " My title "
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-extinf-title-utf8",
+  "Rules": [
+   "4.4.4.1#9"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Title": "Été 日本 🎬"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-extinf-title-comma",
+  "Rules": [
+   "4.4.4.1#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Title": ","
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-extinf-title-blank",
+  "Rules": [
+   "4.4.4.1#10"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-media-extinf-title-brace",
+  "Rules": [
+   "4.4.4.1#9"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Title": "{$name}"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-extinf-title-empty",
+  "Rules": [
+   "4.4.4.1#10",
+   "4.4.4.1#9"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-extinf-v1-fraction",
+  "Rules": [
+   "4.4.4.1#7",
+   "8#5",
+   "4.4.1.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 1,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-extinf-no-version-fraction",
+  "Rules": [
+   "4.4.4.1#7",
+   "8#2",
+   "8#5",
+   "4.4.1.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-extinf-v2-fraction",
+  "Rules": [
+   "4.4.4.1#7",
+   "8#5",
+   "4.4.1.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 2,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "IV": "0x1"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-extinf-v1-integer-as-float",
+  "Rules": [
+   "8#5",
+   "4.4.4.1#7"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 1,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ]
+  },
+  "Doubt": "report: the text is floating-point, but the struct does not keep the text"
+ },
+ {
+  "Name": "spec-media-extinf-missing",
+  "Rules": [
+   "4.4.4.1#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-extinf-missing-second",
+  "Rules": [
+   "4.4.4.1#1",
+   "4.4.4.1#2",
+   "4.4.4#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-media-extinf-missing-other-tags",
+  "Rules": [
+   "4.4.4.1#2",
+   "4.4.4.7#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-extinf-no-uri",
+  "Rules": [
+   "6.2.1#3",
+   "4.4.4#1"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-extinf-no-uri-endlist",
+  "Rules": [
+   "6.2.1#3",
+   "4.4.4#1"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-extinf-comment-between",
+  "Rules": [
+   "4.4.4#1"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-extinf-twice",
+  "Rules": [
+   "4.4.4.1#1"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4,
+  "Doubt": "read: the spec does not say what a second one before the same URI means"
+ },
+ {
+  "Name": "spec-media-byterange-twice",
+  "Rules": [
+   "4.4.4.2#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 5,
+  "Doubt": "read: the spec does not say what a second one before the same URI means"
+ },
+ {
+  "Name": "spec-media-date-twice",
+  "Rules": [
+   "4.4.4.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4,
+  "Doubt": "read: the spec does not say what a second one before the same URI means"
+ },
+ {
+  "Name": "spec-media-gap-twice",
+  "Rules": [
+   "4.4.4.7#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Gap": true
+    }
+   ]
+  },
+  "Doubt": "reject: a second one before the same URI"
+ },
+ {
+  "Name": "spec-media-byterange-offset",
+  "Rules": [
+   "4.4.4.2#3",
+   "4.4.4.2#4",
+   "4.4.4.2#5",
+   "4.4.4.2#11",
+   "8#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 1000,
+      "Offset": 200
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-byterange-zero-offset",
+  "Rules": [
+   "4.4.4.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 1000,
+      "Offset": 0
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-byterange-zero-length",
+  "Rules": [
+   "4.4.4.2#4",
+   "4.4.4.2#10"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 0,
+      "Offset": 0
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-byterange-max-length",
+  "Rules": [
+   "4.4.4.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 18446744073709551615,
+      "Offset": 0
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-byterange-max-offset",
+  "Rules": [
+   "4.4.4.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 0,
+      "Offset": 18446744073709551615
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-byterange-over-length",
+  "Rules": [
+   "4.4.4.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-over-offset",
+  "Rules": [
+   "4.4.4.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-empty",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-no-value",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-no-offset-after-at",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-no-length",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-at-only",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-negative",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-negative-offset",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-plus",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-decimal",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-two-offsets",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-quoted",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-space",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-space-at",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-space-after-at",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-trailing",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-dash",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-hex",
+  "Rules": [
+   "4.4.4.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-byterange-v3",
+  "Rules": [
+   "4.4.4.2#11",
+   "8#6",
+   "4.4.1.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 1000,
+      "Offset": 0
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-byterange-no-version",
+  "Rules": [
+   "4.4.4.2#11",
+   "8#2",
+   "8#6",
+   "4.4.1.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "ByteRange": {
+      "Length": 1000,
+      "Offset": 0
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-byterange-continues",
+  "Rules": [
+   "4.4.4.2#6",
+   "4.4.4.2#7",
+   "4.4.4.2#8",
+   "6.2.1#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 100,
+      "Offset": 50
+     }
+    },
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 200
+     }
+    },
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 300
+     }
+    },
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 5,
+      "Offset": 0
+     }
+    },
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 6
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-byterange-shared-resource",
+  "Rules": [
+   "6.2.1#4",
+   "4.4.4.2#1",
+   "4.4.4.2#10"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 100,
+      "Offset": 0
+     }
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 100,
+      "Offset": 0
+     }
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 100
+     }
+    },
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 100,
+      "Offset": 100
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-byterange-no-base-first",
+  "Rules": [
+   "4.4.4.2#7",
+   "4.4.4.2#9"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "report: ByteRange can hold a length with no offset, but 4.4.4.2 itself says to fail"
+ },
+ {
+  "Name": "spec-media-byterange-no-base-other-uri",
+  "Rules": [
+   "4.4.4.2#8",
+   "4.4.4.2#9"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "report: ByteRange can hold a length with no offset, but 4.4.4.2 itself says to fail"
+ },
+ {
+  "Name": "spec-media-byterange-no-base-whole-resource",
+  "Rules": [
+   "4.4.4.2#8",
+   "4.4.4.2#9",
+   "4.4.4.2#10"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "report: ByteRange can hold a length with no offset, but 4.4.4.2 itself says to fail"
+ },
+ {
+  "Name": "spec-media-byterange-no-base-interrupted",
+  "Rules": [
+   "4.4.4.2#8",
+   "4.4.4.2#9"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "report: ByteRange can hold a length with no offset, but 4.4.4.2 itself says to fail"
+ },
+ {
+  "Name": "spec-media-byterange-no-base-after-whole",
+  "Rules": [
+   "4.4.4.2#8",
+   "4.4.4.2#9",
+   "4.4.4.2#10"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "report: ByteRange can hold a length with no offset, but 4.4.4.2 itself says to fail"
+ },
+ {
+  "Name": "spec-media-discontinuity-count",
+  "Rules": [
+   "6.2.1#30",
+   "6.2.1#29",
+   "4.4.4.3#1"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Discontinuities": 1
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 10000000000,
+     "Discontinuities": 2
+    },
+    {
+     "URI": "c.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "DiscontinuitySequence": 4
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-full",
+  "Rules": [
+   "4.4.4.4#5",
+   "4.4.4.4#17",
+   "4.4.4.4#21",
+   "4.4.4.4#23",
+   "4.4.4.4#26",
+   "4.4.4.4#28",
+   "4.4.4.4#29",
+   "4.4.4.4#31",
+   "5.2#1",
+   "5.2#5",
+   "6.3.6#1",
+   "8#8",
+   "8#9"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "https://e.com/k?a=1,b",
+       "IV": "0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+       "KeyFormat": "com.example",
+       "KeyFormatVersions": "1/2/5"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-none",
+  "Rules": [
+   "4.4.4.4#7",
+   "4.4.4.4#9"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "NONE"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-aes128",
+  "Rules": [
+   "4.4.4.4#7",
+   "4.4.4.4#12",
+   "4.4.4.4#25",
+   "4.4.4.4#27",
+   "4.4.4.4#30",
+   "5.2#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-aes128-iv",
+  "Rules": [
+   "4.4.4.4#12",
+   "4.4.4.4#24",
+   "5.2#4",
+   "5.2#1",
+   "8#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 2,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "IV": "0x0123456789ABCDEF0123456789ABCDEF"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-sample-aes",
+  "Rules": [
+   "4.4.4.4#7",
+   "4.4.4.4#17",
+   "5.2#2",
+   "8#8"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-sample-aes-ctr",
+  "Rules": [
+   "4.4.4.4#8",
+   "4.4.4.4#20"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "SAMPLE-AES-CTR",
+       "URI": "k",
+       "KeyFormat": "identity"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-aes-256-gcm",
+  "Rules": [
+   "4.4.4.4#8",
+   "4.4.4.4#14",
+   "5.2#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-256-GCM",
+       "URI": "k"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-unknown-keyformat",
+  "Rules": [
+   "6.3.6#1",
+   "4.4.4.4#26"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "KeyFormat": "urn:uuid:1 2"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-identity-explicit",
+  "Rules": [
+   "4.4.4.4#27",
+   "4.4.4.4#30"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "KeyFormat": "identity",
+       "KeyFormatVersions": "1"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-unknown-method",
+  "Rules": [
+   "6.3.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Doubt": "read: 6.3.1 ignores a tag with an unknown enumerated-string, but then the segments would look unencrypted",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-key-method-missing",
+  "Rules": [
+   "4.4.4.4#6"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-key-method-quoted",
+  "Rules": [
+   "4.4.4.4#6"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-key-method-empty",
+  "Rules": [
+   "4.4.4.4#6"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-key-empty",
+  "Rules": [
+   "4.4.4.4#5",
+   "4.4.4.4#6"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-key-no-value",
+  "Rules": [
+   "4.4.4.4#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-key-not-a-list",
+  "Rules": [
+   "4.4.4.4#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-key-uri-missing-aes-128",
+  "Rules": [
+   "4.4.4.4#22",
+   "6.2.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-key-uri-missing-sample-aes",
+  "Rules": [
+   "4.4.4.4#22",
+   "6.2.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-key-uri-missing-sample-aes-ctr",
+  "Rules": [
+   "4.4.4.4#22",
+   "6.2.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-key-uri-missing-aes-256-gcm",
+  "Rules": [
+   "4.4.4.4#22",
+   "6.2.3#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-key-uri-unquoted",
+  "Rules": [
+   "4.4.4.4#21"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-key-uri-empty",
+  "Rules": [
+   "4.4.4.4#21"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-key-none-uri",
+  "Rules": [
+   "4.4.4.4#10"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-key-none-iv",
+  "Rules": [
+   "4.4.4.4#10"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-key-none-keyformat",
+  "Rules": [
+   "4.4.4.4#10"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-key-none-keyformatversions",
+  "Rules": [
+   "4.4.4.4#10"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-key-gcm-iv",
+  "Rules": [
+   "4.4.4.4#14",
+   "5.2#6"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-key-ctr-iv",
+  "Rules": [
+   "4.4.4.4#20"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-media-key-iv-zero",
+  "Rules": [
+   "4.4.4.4#23",
+   "4.4.4.4#25",
+   "5.2#1",
+   "5.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 2,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "IV": "0x0"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-iv-zero-32",
+  "Rules": [
+   "4.4.4.4#23",
+   "4.4.4.4#25",
+   "5.2#1",
+   "5.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 2,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "IV": "0x00000000000000000000000000000000"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-iv-short",
+  "Rules": [
+   "4.4.4.4#23",
+   "4.4.4.4#25",
+   "5.2#1",
+   "5.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 2,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "IV": "0xA"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-iv-max",
+  "Rules": [
+   "4.4.4.4#23",
+   "4.4.4.4#25",
+   "5.2#1",
+   "5.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 2,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "IV": "0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-iv-leading-zeros",
+  "Rules": [
+   "4.4.4.4#23",
+   "4.4.4.4#25",
+   "5.2#1",
+   "5.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 2,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "IV": "0x00000000000000000000000000000001"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-iv-upper-x",
+  "Rules": [
+   "4.4.4.4#23"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 2,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "IV": "0XAB"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-iv-33-digits",
+  "Rules": [
+   "4.4.4.4#23",
+   "5.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-key-iv-no-digits",
+  "Rules": [
+   "4.4.4.4#23"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-key-iv-no-prefix",
+  "Rules": [
+   "4.4.4.4#23"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-key-iv-quoted",
+  "Rules": [
+   "4.4.4.4#23"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-key-iv-empty",
+  "Rules": [
+   "4.4.4.4#23"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-key-iv-not-hex",
+  "Rules": [
+   "4.4.4.4#23"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-key-iv-negative",
+  "Rules": [
+   "4.4.4.4#23"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-key-iv-space",
+  "Rules": [
+   "4.4.4.4#23"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-key-iv-no-version",
+  "Rules": [
+   "4.4.4.4#24",
+   "8#2",
+   "8#4",
+   "4.4.1.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "IV": "0x1"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-iv-v1",
+  "Rules": [
+   "4.4.4.4#24",
+   "8#4",
+   "4.4.1.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 1,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "IV": "0x1"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-keyformat-v4",
+  "Rules": [
+   "4.4.4.4#28",
+   "8#9",
+   "4.4.1.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "KeyFormat": "identity"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-keyformat-no-version",
+  "Rules": [
+   "4.4.4.4#28",
+   "8#2",
+   "8#9",
+   "4.4.1.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "KeyFormat": "x"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-keyformat-v5",
+  "Rules": [
+   "4.4.4.4#28",
+   "8#9"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "KeyFormat": "x"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-keyformat-unquoted",
+  "Rules": [
+   "4.4.4.4#26"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-key-keyformat-empty",
+  "Rules": [
+   "4.4.4.4#26"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-v4",
+  "Rules": [
+   "4.4.4.4#31",
+   "8#9",
+   "4.4.1.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "KeyFormatVersions": "1"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-no-version",
+  "Rules": [
+   "4.4.4.4#31",
+   "8#2",
+   "8#9",
+   "4.4.1.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "KeyFormatVersions": "1"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-one",
+  "Rules": [
+   "4.4.4.4#29"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "KeyFormatVersions": "1"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-two",
+  "Rules": [
+   "4.4.4.4#29"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "KeyFormatVersions": "1/2"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-max",
+  "Rules": [
+   "4.4.4.4#29"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "KeyFormatVersions": "18446744073709551615"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-zero",
+  "Rules": [
+   "4.4.4.4#29"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4,
+  "Doubt": "report: the field can hold any text"
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-zero-item",
+  "Rules": [
+   "4.4.4.4#29"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4,
+  "Doubt": "report: the field can hold any text"
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-trailing-slash",
+  "Rules": [
+   "4.4.4.4#29"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4,
+  "Doubt": "report: the field can hold any text"
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-leading-slash",
+  "Rules": [
+   "4.4.4.4#29"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4,
+  "Doubt": "report: the field can hold any text"
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-double-slash",
+  "Rules": [
+   "4.4.4.4#29"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4,
+  "Doubt": "report: the field can hold any text"
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-text",
+  "Rules": [
+   "4.4.4.4#29"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4,
+  "Doubt": "report: the field can hold any text"
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-negative",
+  "Rules": [
+   "4.4.4.4#29"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4,
+  "Doubt": "report: the field can hold any text"
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-decimal",
+  "Rules": [
+   "4.4.4.4#29"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4,
+  "Doubt": "report: the field can hold any text"
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-comma",
+  "Rules": [
+   "4.4.4.4#29"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4,
+  "Doubt": "report: the field can hold any text"
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-space",
+  "Rules": [
+   "4.4.4.4#29"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4,
+  "Doubt": "report: the field can hold any text"
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-empty",
+  "Rules": [
+   "4.4.4.4#29"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-key-keyformatversions-unquoted",
+  "Rules": [
+   "4.4.4.4#29"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-key-sample-aes-v4",
+  "Rules": [
+   "8#8",
+   "4.4.1.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-sample-aes-no-version",
+  "Rules": [
+   "8#8",
+   "8#2",
+   "4.4.1.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-sample-aes-iv-no-keyformat",
+  "Rules": [
+   "4.4.4.4#17",
+   "5.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k",
+       "IV": "0x1"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-scope",
+  "Rules": [
+   "4.4.4.4#2",
+   "4.4.4.4#3",
+   "4.4.4.4#9",
+   "6.2.3#6",
+   "6.3.6#7"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k1"
+      }
+     ]
+    },
+    {
+     "URI": "c.ts",
+     "Duration": 10000000000
+    },
+    {
+     "URI": "d.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k2"
+      }
+     ]
+    },
+    {
+     "URI": "e.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "NONE"
+      }
+     ]
+    },
+    {
+     "URI": "f.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k2"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-formats",
+  "Rules": [
+   "4.4.4.4#2",
+   "4.4.4.4#4",
+   "6.2.3#3",
+   "6.2.3#4",
+   "6.3.6#1"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k1",
+       "IV": "0x1"
+      },
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k2",
+       "IV": "0x1",
+       "KeyFormat": "com.a"
+      },
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k3",
+       "IV": "0x1",
+       "KeyFormat": "com.b"
+      }
+     ]
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k4",
+       "IV": "0x1",
+       "KeyFormat": "com.a"
+      }
+     ]
+    },
+    {
+     "URI": "c.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "NONE"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-two-methods",
+  "Rules": [
+   "6.2.3#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k1"
+      },
+      {
+       "Method": "AES-128",
+       "URI": "k2",
+       "KeyFormat": "com.a"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-two-methods-later",
+  "Rules": [
+   "6.2.3#3",
+   "4.4.4.4#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k1"
+      }
+     ]
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k2",
+       "KeyFormat": "com.a"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-two-ivs",
+  "Rules": [
+   "6.2.3#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k1",
+       "IV": "0x1"
+      },
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k2",
+       "IV": "0x2",
+       "KeyFormat": "com.a"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-same-iv-padded",
+  "Rules": [
+   "6.2.3#3",
+   "5.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k1",
+       "IV": "0x1"
+      },
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k2",
+       "IV": "0x00000000000000000000000000000001",
+       "KeyFormat": "com.a"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-identity-replaced",
+  "Rules": [
+   "4.4.4.4#2",
+   "4.4.4.4#27"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k1"
+      }
+     ]
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k2",
+       "KeyFormat": "identity"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-replaced-same-segment",
+  "Rules": [
+   "4.4.4.4#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k1"
+      },
+      {
+       "Method": "AES-128",
+       "URI": "k2"
+      }
+     ]
+    }
+   ]
+  },
+  "Doubt": "only k2 kept: k1 applies to no segment and no map"
+ },
+ {
+  "Name": "spec-media-map-uri",
+  "Rules": [
+   "3.1#2",
+   "4.4.4.5#2",
+   "4.4.4.5#3",
+   "4.4.4.5#7",
+   "4.4.4.5#10",
+   "8#10",
+   "8#11"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-map-full",
+  "Rules": [
+   "4.4.4.5#4",
+   "4.4.4.5#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Map": {
+      "URI": "i.mp4",
+      "ByteRange": {
+       "Length": 600,
+       "Offset": 20
+      }
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-map-zero-offset",
+  "Rules": [
+   "4.4.4.5#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Map": {
+      "URI": "i.mp4",
+      "ByteRange": {
+       "Length": 600,
+       "Offset": 0
+      }
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-map-max-range",
+  "Rules": [
+   "4.4.4.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Map": {
+      "URI": "i.mp4",
+      "ByteRange": {
+       "Length": 0,
+       "Offset": 18446744073709551615
+      }
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-map-uri-missing",
+  "Rules": [
+   "4.4.4.5#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-uri-unquoted",
+  "Rules": [
+   "4.4.4.5#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-uri-empty",
+  "Rules": [
+   "4.4.4.5#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-empty",
+  "Rules": [
+   "4.4.4.5#2",
+   "4.4.4.5#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-no-value",
+  "Rules": [
+   "4.4.4.5#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-not-a-list",
+  "Rules": [
+   "4.4.4.5#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-range-no-offset",
+  "Rules": [
+   "4.4.4.5#6"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-range-unquoted",
+  "Rules": [
+   "4.4.4.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-range-empty",
+  "Rules": [
+   "4.4.4.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-range-at-end",
+  "Rules": [
+   "4.4.4.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-range-no-length",
+  "Rules": [
+   "4.4.4.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-range-negative",
+  "Rules": [
+   "4.4.4.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-range-over",
+  "Rules": [
+   "4.4.4.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-range-text",
+  "Rules": [
+   "4.4.4.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-range-space",
+  "Rules": [
+   "4.4.4.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-range-two",
+  "Rules": [
+   "4.4.4.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 4
+ },
+ {
+  "Name": "spec-media-map-v5",
+  "Rules": [
+   "4.4.4.5#10",
+   "8#11",
+   "4.4.1.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-map-no-version",
+  "Rules": [
+   "4.4.4.5#10",
+   "8#2",
+   "8#10",
+   "8#11",
+   "4.4.1.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-map-scope",
+  "Rules": [
+   "4.4.4.5#1",
+   "4.4.4#2",
+   "3.1#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "b.m4s",
+     "Duration": 9500000000,
+     "Map": {
+      "URI": "i.mp4"
+     }
+    },
+    {
+     "URI": "c.m4s",
+     "Duration": 9500000000,
+     "Discontinuities": 1
+    },
+    {
+     "URI": "d.m4s",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k"
+      }
+     ]
+    },
+    {
+     "URI": "e.m4s",
+     "Duration": 9500000000,
+     "KeysBeforeMap": [
+      {
+       "Method": "NONE"
+      }
+     ],
+     "Map": {
+      "URI": "j.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-before-map",
+  "Rules": [
+   "4.4.4.4#2",
+   "4.4.4.5#11"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "KeysBeforeMap": [
+      {
+       "Method": "AES-128",
+       "URI": "k1",
+       "IV": "0x1"
+      }
+     ],
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-after-map",
+  "Rules": [
+   "4.4.4.4#2",
+   "4.4.4.4#3",
+   "4.4.4.5#11"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k2"
+      }
+     ],
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-around-map",
+  "Rules": [
+   "4.4.4.4#2",
+   "4.4.4.5#11"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "KeysBeforeMap": [
+      {
+       "Method": "AES-128",
+       "URI": "k1",
+       "IV": "0x1"
+      }
+     ],
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k2"
+      }
+     ],
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-keys-before-map",
+  "Rules": [
+   "4.4.4.4#2",
+   "4.4.4.4#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "KeysBeforeMap": [
+      {
+       "Method": "AES-128",
+       "URI": "k1",
+       "IV": "0x1"
+      },
+      {
+       "Method": "AES-128",
+       "URI": "k3",
+       "IV": "0x1",
+       "KeyFormat": "com.a"
+      }
+     ],
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-map-key-no-iv",
+  "Rules": [
+   "4.4.4.5#11"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "KeysBeforeMap": [
+      {
+       "Method": "AES-128",
+       "URI": "k2"
+      }
+     ],
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-map-key-no-iv-later",
+  "Rules": [
+   "4.4.4.5#11",
+   "4.4.4.4#2"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k2"
+      }
+     ]
+    },
+    {
+     "URI": "b.m4s",
+     "Duration": 9500000000,
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-map-key-none-later",
+  "Rules": [
+   "4.4.4.5#11",
+   "4.4.4.4#2",
+   "6.3.6#7"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k2"
+      }
+     ]
+    },
+    {
+     "URI": "b.m4s",
+     "Duration": 9500000000,
+     "KeysBeforeMap": [
+      {
+       "Method": "NONE"
+      }
+     ],
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-map-sample-aes-no-iv",
+  "Rules": [
+   "4.4.4.5#11"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "KeysBeforeMap": [
+      {
+       "Method": "SAMPLE-AES",
+       "URI": "k"
+      }
+     ],
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-map-twice",
+  "Rules": [
+   "4.4.4.5#1"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-media-iframes-map-v5",
+  "Rules": [
+   "4.4.3.6#1",
+   "4.4.3.6#5",
+   "4.4.4.5#9",
+   "8#10",
+   "4.4.3.6#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "m.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 500,
+      "Offset": 476
+     },
+     "Map": {
+      "URI": "m.ts",
+      "ByteRange": {
+       "Length": 376,
+       "Offset": 100
+      }
+     }
+    },
+    {
+     "URI": "m.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 400,
+      "Offset": 2000
+     }
+    },
+    {
+     "URI": "m.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 100,
+      "Offset": 0
+     }
+    },
+    {
+     "URI": "n.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 500,
+      "Offset": 0
+     }
+    }
+   ],
+   "IFramesOnly": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-iframes-map-v4",
+  "Rules": [
+   "4.4.4.5#9",
+   "8#10",
+   "4.4.1.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "m.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 500,
+      "Offset": 476
+     },
+     "Map": {
+      "URI": "m.ts",
+      "ByteRange": {
+       "Length": 376,
+       "Offset": 100
+      }
+     }
+    }
+   ],
+   "IFramesOnly": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-iframes-overlap-end",
+  "Rules": [
+   "4.4.3.6#6"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "m.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 500,
+      "Offset": 475
+     },
+     "Map": {
+      "URI": "m.ts",
+      "ByteRange": {
+       "Length": 376,
+       "Offset": 100
+      }
+     }
+    }
+   ],
+   "IFramesOnly": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-iframes-overlap-start",
+  "Rules": [
+   "4.4.3.6#6"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "m.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 101,
+      "Offset": 0
+     },
+     "Map": {
+      "URI": "m.ts",
+      "ByteRange": {
+       "Length": 376,
+       "Offset": 100
+      }
+     }
+    }
+   ],
+   "IFramesOnly": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-iframes-overlap-continued",
+  "Rules": [
+   "4.4.3.6#6",
+   "4.4.4.2#6"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 5,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "m.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 50,
+      "Offset": 0
+     },
+     "Map": {
+      "URI": "m.ts",
+      "ByteRange": {
+       "Length": 376,
+       "Offset": 100
+      }
+     }
+    },
+    {
+     "URI": "m.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 51
+     }
+    }
+   ],
+   "IFramesOnly": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-iframes-v3",
+  "Rules": [
+   "4.4.3.6#8",
+   "8#7",
+   "4.4.1.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000
+    }
+   ],
+   "IFramesOnly": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-iframes-no-version",
+  "Rules": [
+   "4.4.3.6#8",
+   "8#2",
+   "8#7",
+   "4.4.1.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "IFramesOnly": true
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-overlap-without-iframes",
+  "Rules": [
+   "4.4.3.6#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 6,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "m.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 500,
+      "Offset": 0
+     },
+     "Map": {
+      "URI": "m.ts",
+      "ByteRange": {
+       "Length": 376,
+       "Offset": 0
+      }
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-date-utc",
+  "Rules": [
+   "4.4.4.6#3",
+   "4.4.4.6#1"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "ProgramDateTime": "2010-02-19T14:54:23.031Z"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-date-fine",
+  "Rules": [
+   "4.4.4.6#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "ProgramDateTime": "2010-02-19T14:54:23.123456789Z"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-date-offset-west",
+  "Rules": [
+   "6.3.3#16"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "ProgramDateTime": "2010-02-19T14:54:23.031-03:30"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-date-zero-milliseconds",
+  "Rules": [
+   "4.4.4.6#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "ProgramDateTime": "2010-02-19T14:54:23Z"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-media-date-offset-no-colon",
+  "Rules": [
+   "4.4.4.6#3",
+   "6.3.3#16"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "ProgramDateTime": "2010-02-19T14:54:23.031+08:00"
+    }
+   ]
+  },
+  "Doubt": "reject: ISO 8601 does not mix its basic and extended formats"
+ },
+ {
+  "Name": "spec-media-date-offset-hours",
+  "Rules": [
+   "4.4.4.6#3",
+   "6.3.3#16"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "ProgramDateTime": "2010-02-19T14:54:23.031+08:00"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-media-date-comma",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "ProgramDateTime": "2010-02-19T14:54:23.031Z"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-media-date-basic",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "ProgramDateTime": "2010-02-19T14:54:23.031Z"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-media-date-no-zone",
+  "Rules": [
+   "4.4.4.6#4",
+   "4.4.4.6#6",
+   "6.3.3#16"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "ProgramDateTime": "2010-02-19T14:54:23.031Z"
+    }
+   ]
+  },
+  "Doubt": "read: the struct does not keep whether the text had a zone, so Validate cannot see it"
+ },
+ {
+  "Name": "spec-media-date-no-fraction",
+  "Rules": [
+   "4.4.4.6#5"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "ProgramDateTime": "2010-02-19T14:54:23Z"
+    }
+   ]
+  },
+  "Doubt": "read: the struct does not keep the number of digits, so Validate cannot see it"
+ },
+ {
+  "Name": "spec-media-date-two-digits",
+  "Rules": [
+   "4.4.4.6#5"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "ProgramDateTime": "2010-02-19T14:54:23.03Z"
+    }
+   ]
+  },
+  "Doubt": "read: the struct does not keep the number of digits, so Validate cannot see it"
+ },
+ {
+  "Name": "spec-media-date-no-seconds",
+  "Rules": [
+   "4.4.4.6#5",
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "ProgramDateTime": "2010-02-19T14:54:00Z"
+    }
+   ]
+  },
+  "Doubt": "read: the struct does not keep the number of digits, so Validate cannot see it"
+ },
+ {
+  "Name": "spec-media-date-empty",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-date-text",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-date-quoted",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-date-month-13",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-date-february-30",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-date-hour-25",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-date-minute-60",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-date-space",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-date-trailing",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-date-slash",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-date-epoch",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-date-time-only",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3,
+  "Doubt": "read: ISO 8601 has a time of day, and the text says \"date and/or time\"; but time.Time needs the date"
+ },
+ {
+  "Name": "spec-media-date-zone-name",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-date-junk",
+  "Rules": [
+   "4.4.4.6#3"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-date-no-value",
+  "Rules": [
+   "4.4.4.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-media-dates-contiguous",
+  "Rules": [
+   "6.2.1#33",
+   "6.2.1#31",
+   "6.2.1#34"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:00.001Z"
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:09.501Z"
+    },
+    {
+     "URI": "2.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "3.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:28.501Z"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-dates-jump",
+  "Rules": [
+   "6.2.1#33"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:00.001Z"
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:05:00.001Z"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-dates-small-overlap",
+  "Rules": [
+   "6.2.1#34",
+   "6.2.1#35"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:01.001Z"
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:09.502Z"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-dates-one-second-overlap",
+  "Rules": [
+   "6.2.1#33",
+   "6.2.1#34"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:01.001Z"
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:09.501Z"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-dates-big-overlap",
+  "Rules": [
+   "6.2.1#33"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:00.001Z"
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:04.001Z"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-dates-backward",
+  "Rules": [
+   "6.2.1#33"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:05:00.001Z"
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:00.001Z"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-dates-extrapolated-overlap",
+  "Rules": [
+   "6.2.1#33",
+   "6.3.3#20"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:00.001Z"
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "2.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:10.001Z"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-dates-discontinuity-overlap",
+  "Rules": [
+   "6.2.1#33"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:00.001Z"
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000,
+     "Discontinuities": 1,
+     "ProgramDateTime": "2010-02-19T14:00:04.001Z"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-dates-whole-overlap",
+  "Rules": [
+   "6.2.1#35"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 500000000,
+     "ProgramDateTime": "2010-02-19T14:00:01.001Z"
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:01.001Z"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-dates-whole-overlap-before",
+  "Rules": [
+   "6.2.1#35"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 500000000,
+     "ProgramDateTime": "2010-02-19T14:00:01.001Z"
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:00.901Z"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-dates-partial-overlap-short",
+  "Rules": [
+   "6.2.1#35",
+   "6.2.1#34"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 500000000,
+     "ProgramDateTime": "2010-02-19T14:00:01.001Z"
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:01.002Z"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-dates-discontinuity-dated",
+  "Rules": [
+   "6.2.1#32"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:00.001Z"
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000,
+     "Discontinuities": 1,
+     "ProgramDateTime": "2010-02-19T14:05:00.001Z"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-dates-discontinuity-undated",
+  "Rules": [
+   "6.2.1#32"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 3,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 9500000000,
+     "ProgramDateTime": "2010-02-19T14:00:00.001Z"
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000,
+     "Discontinuities": 1
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-dates-none-discontinuity",
+  "Rules": [
+   "6.2.1#32"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Discontinuities": 1
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-gap",
+  "Rules": [
+   "4.4.4.7#2",
+   "4.4.4.7#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 10000000000,
+     "Gap": true
+    },
+    {
+     "URI": "c.ts",
+     "Duration": 10000000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-bitrate-scope",
+  "Rules": [
+   "4.4.4.8#1",
+   "4.4.4.8#2",
+   "4.4.4.8#3",
+   "4.4.4#2"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "b.ts",
+     "Duration": 9500000000,
+     "Bitrate": 100
+    },
+    {
+     "URI": "c.ts",
+     "Duration": 9500000000,
+     "ByteRange": {
+      "Length": 10,
+      "Offset": 0
+     }
+    },
+    {
+     "URI": "d.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "e.ts",
+     "Duration": 9500000000,
+     "Bitrate": 0
+    },
+    {
+     "URI": "f.ts",
+     "Duration": 9500000000,
+     "Bitrate": 100,
+     "ByteRange": {
+      "Length": 10,
+      "Offset": 0
+     }
+    },
+    {
+     "URI": "g.ts",
+     "Duration": 9500000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-bitrate-replaced",
+  "Rules": [
+   "4.4.4.8#1"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "Bitrate": 200
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-media-parts-recent",
+  "Rules": [
+   "6.2.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 4000000000,
+     "Parts": [
+      {
+       "URI": "p0.ts",
+       "Duration": 2000000000
+      },
+      {
+       "URI": "p1.ts",
+       "Duration": 2000000000
+      }
+     ]
+    },
+    {
+     "URI": "0.ts",
+     "Duration": 4000000000
+    }
+   ],
+   "PartTarget": 2000000000,
+   "ServerControl": {
+    "PartHoldBack": 6000000000
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-parts-old",
+  "Rules": [
+   "6.2.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 4000000000,
+     "Parts": [
+      {
+       "URI": "p0.ts",
+       "Duration": 2000000000
+      },
+      {
+       "URI": "p1.ts",
+       "Duration": 2000000000
+      }
+     ]
+    },
+    {
+     "URI": "0.ts",
+     "Duration": 4000000000
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 4000000000
+    },
+    {
+     "URI": "2.ts",
+     "Duration": 4000000000
+    },
+    {
+     "URI": "3.ts",
+     "Duration": 4000000000
+    },
+    {
+     "URI": "4.ts",
+     "Duration": 4000000000
+    }
+   ],
+   "PartTarget": 2000000000,
+   "ServerControl": {
+    "PartHoldBack": 6000000000
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-daterange-reused",
+  "Rules": [
+   "6.2.1#38",
+   "4.4.5.1#56"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000,
+     "ProgramDateTime": "2010-02-19T14:00:00.001Z"
+    }
+   ],
+   "DateRanges": [
+    {
+     "ID": "i",
+     "StartDate": "2010-02-19T14:00:00Z"
+    },
+    {
+     "ID": "i",
+     "StartDate": "2010-02-19T15:00:00Z"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-version-1",
+  "Rules": [
+   "8#1",
+   "6.2.1#16"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "Version": 1
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-version-none",
+  "Rules": [
+   "8#1",
+   "8#2",
+   "6.2.1#16"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-version-high-2",
+  "Rules": [
+   "6.2.1#16"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "Version": 2
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-version-high-4",
+  "Rules": [
+   "6.2.1#16"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-map-version-high-7",
+  "Rules": [
+   "6.2.1#16"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 7,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Map": {
+      "URI": "i.mp4"
+     }
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-key-version-high-3",
+  "Rules": [
+   "6.2.1#16"
+  ],
+  "Kind": "media",
+  "Expect": "advise",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 4,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 9500000000,
+     "Keys": [
+      {
+       "Method": "AES-128",
+       "URI": "k",
+       "IV": "0x1"
+      }
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-variables-v8",
+  "Rules": [
+   "8#14"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 8,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "{$n}.ts",
+     "Duration": 9500000000
+    }
+   ],
+   "Defines": [
+    {
+     "Name": "n",
+     "Value": "x"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-variables-v7",
+  "Rules": [
+   "8#14",
+   "4.4.1.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 7,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "{$n}.ts",
+     "Duration": 9500000000
+    }
+   ],
+   "Defines": [
+    {
+     "Name": "n",
+     "Value": "x"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-variables-no-version",
+  "Rules": [
+   "8#14",
+   "8#2",
+   "4.4.1.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "{$n}.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "Defines": [
+    {
+     "Name": "n",
+     "Value": "x"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-variables-query-v11",
+  "Rules": [
+   "8#17"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 11,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "{$n}.ts",
+     "Duration": 9500000000
+    }
+   ],
+   "Defines": [
+    {
+     "QueryParam": "n"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-variables-query-v10",
+  "Rules": [
+   "8#17",
+   "4.4.1.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 10,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "{$n}.ts",
+     "Duration": 9500000000
+    }
+   ],
+   "Defines": [
+    {
+     "QueryParam": "n"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-variables-in-attributes",
+  "Rules": [
+   "8#14",
+   "4.4.4.4#23",
+   "4.4.4.5#4"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 8,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "{$n}.m4s",
+     "Duration": 9500000000,
+     "KeysBeforeMap": [
+      {
+       "Method": "AES-128",
+       "URI": "{$n}/k",
+       "IV": "{$iv}",
+       "KeyFormat": "{$n}",
+       "KeyFormatVersions": "{$n}"
+      }
+     ],
+     "Map": {
+      "URI": "{$n}.mp4",
+      "ByteRange": {
+       "Text": "{$n}@0"
+      }
+     }
+    }
+   ],
+   "Defines": [
+    {
+     "Name": "n",
+     "Value": "12"
+    },
+    {
+     "Name": "iv",
+     "Value": "0x1"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-variables-byterange-tag",
+  "Rules": [
+   "4.4.4.2#4"
+  ],
+  "Kind": "media",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-media-skip-v9",
+  "Rules": [
+   "8#15",
+   "3#6"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 9,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "2.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "3.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "4.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "5.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "6.ts",
+     "Duration": 9500000000
+    }
+   ],
+   "MediaSequence": 100,
+   "ServerControl": {
+    "CanSkipUntil": 60000000000
+   },
+   "Skip": {
+    "SkippedSegments": 10
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-skip-v8",
+  "Rules": [
+   "8#15",
+   "4.4.1.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 8,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "2.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "3.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "4.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "5.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "6.ts",
+     "Duration": 9500000000
+    }
+   ],
+   "MediaSequence": 100,
+   "ServerControl": {
+    "CanSkipUntil": 60000000000
+   },
+   "Skip": {
+    "SkippedSegments": 10
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-skip-dates-v10",
+  "Rules": [
+   "8#16"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 10,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "2.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "3.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "4.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "5.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "6.ts",
+     "Duration": 9500000000
+    }
+   ],
+   "MediaSequence": 100,
+   "ServerControl": {
+    "CanSkipUntil": 60000000000,
+    "CanSkipDateRanges": true
+   },
+   "Skip": {
+    "SkippedSegments": 10,
+    "RecentlyRemovedDateRanges": [
+     "i"
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-skip-dates-v9",
+  "Rules": [
+   "8#16",
+   "4.4.1.2#5"
+  ],
+  "Kind": "media",
+  "Expect": "report",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 9,
+   "Segments": [
+    {
+     "URI": "0.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "1.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "2.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "3.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "4.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "5.ts",
+     "Duration": 9500000000
+    },
+    {
+     "URI": "6.ts",
+     "Duration": 9500000000
+    }
+   ],
+   "MediaSequence": 100,
+   "ServerControl": {
+    "CanSkipUntil": 60000000000,
+    "CanSkipDateRanges": true
+   },
+   "Skip": {
+    "SkippedSegments": 10,
+    "RecentlyRemovedDateRanges": [
+     "i"
+    ]
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-allow-cache",
+  "Rules": [
+   "8#24"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "a.ts",
+     "Duration": 10000000000
+    }
+   ],
+   "UnknownTags": [
+    "#EXT-X-ALLOW-CACHE:YES"
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-allow-cache-v8",
+  "Rules": [
+   "8#24"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 10000000000,
+   "Version": 8,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "{$n}.ts",
+     "Duration": 9500000000
+    }
+   ],
+   "Defines": [
+    {
+     "Name": "n",
+     "Value": "x"
+    }
+   ],
+   "UnknownTags": [
+    "#EXT-X-ALLOW-CACHE:YES"
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "advise: the tag was removed in version 7"
+ },
+ {
+  "Name": "spec-media-mv-service-v7",
+  "Rules": [
+   "8#13"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 7,
+   "Renditions": [
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "cc",
+     "Name": "E",
+     "InstreamID": "SERVICE63"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ],
+     "ClosedCaptions": "cc"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-service-v6",
+  "Rules": [
+   "8#13",
+   "4.4.1.2#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Version": 6,
+   "Renditions": [
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "cc",
+     "Name": "E",
+     "InstreamID": "SERVICE1"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ],
+     "ClosedCaptions": "cc"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-service-no-version",
+  "Rules": [
+   "8#13",
+   "8#2",
+   "4.4.1.2#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "cc",
+     "Name": "E",
+     "InstreamID": "SERVICE1"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ],
+     "ClosedCaptions": "cc"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-cc1",
+  "Rules": [
+   "8#13",
+   "8#19"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "cc",
+     "Name": "E",
+     "InstreamID": "CC1"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ],
+     "ClosedCaptions": "cc"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-instream-v13",
+  "Rules": [
+   "8#19"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "E",
+     "InstreamID": "x.1",
+     "Channels": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-instream-v12",
+  "Rules": [
+   "8#19",
+   "4.4.1.2#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Version": 12,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "E",
+     "InstreamID": "x.1",
+     "Channels": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-instream-no-version",
+  "Rules": [
+   "8#19",
+   "8#2",
+   "4.4.1.2#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "E",
+     "InstreamID": "x.1",
+     "Channels": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-groups-no-version",
+  "Rules": [
+   "8#20",
+   "8#21"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "URI": "a.m3u8",
+     "GroupID": "a",
+     "Name": "E",
+     "Channels": "2"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "v",
+     "Name": "M"
+    },
+    {
+     "Type": "SUBTITLES",
+     "URI": "s.m3u8",
+     "GroupID": "s",
+     "Name": "E"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "Video": "v",
+     "Subtitles": "s"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-groups-v4",
+  "Rules": [
+   "8#21",
+   "8#20"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 4,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "URI": "a.m3u8",
+     "GroupID": "a",
+     "Name": "E",
+     "Channels": "2"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "v",
+     "Name": "M"
+    },
+    {
+     "Type": "SUBTITLES",
+     "URI": "s.m3u8",
+     "GroupID": "s",
+     "Name": "E"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "Video": "v",
+     "Subtitles": "s"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-groups-v1",
+  "Rules": [
+   "8#20"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 1,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "URI": "a.m3u8",
+     "GroupID": "a",
+     "Name": "E",
+     "Channels": "2"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "v",
+     "Name": "M"
+    },
+    {
+     "Type": "SUBTITLES",
+     "URI": "s.m3u8",
+     "GroupID": "s",
+     "Name": "E"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "Video": "v",
+     "Subtitles": "s"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-req-v12",
+  "Rules": [
+   "8#18"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 12,
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ],
+     "ReqVideoLayout": [
+      "CH-STEREO",
+      "CH-MONO"
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-req-v11",
+  "Rules": [
+   "8#18",
+   "4.4.1.2#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Version": 11,
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ],
+     "ReqVideoLayout": [
+      "CH-STEREO",
+      "CH-MONO"
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-req-no-version",
+  "Rules": [
+   "8#18",
+   "8#2",
+   "4.4.1.2#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ],
+     "ReqVideoLayout": [
+      "CH-STEREO",
+      "CH-MONO"
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-req-iframe-v11",
+  "Rules": [
+   "8#18",
+   "4.4.1.2#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Version": 11,
+   "IFrameVariants": [
+    {
+     "URI": "i.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ],
+     "ReqVideoLayout": [
+      "CH-STEREO"
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-variables-v8",
+  "Rules": [
+   "8#14"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 8,
+   "Defines": [
+    {
+     "Name": "n",
+     "Value": "x"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "{$n}.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-variables-v7",
+  "Rules": [
+   "8#14",
+   "4.4.1.2#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Version": 7,
+   "Defines": [
+    {
+     "Name": "n",
+     "Value": "x"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "{$n}.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-query-v11",
+  "Rules": [
+   "8#17"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 11,
+   "Defines": [
+    {
+     "QueryParam": "n"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "{$n}.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-query-v10",
+  "Rules": [
+   "8#17",
+   "4.4.1.2#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Version": 10,
+   "Defines": [
+    {
+     "QueryParam": "n"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "{$n}.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-media-mv-program-id",
+  "Rules": [
+   "8#22"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ],
+   "IFrameVariants": [
+    {
+     "URI": "i.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-media-mv-program-id-v8",
+  "Rules": [
+   "8#22",
+   "8#23"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 8,
+   "Defines": [
+    {
+     "Name": "n",
+     "Value": "x"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "{$n}.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ],
+   "IFrameVariants": [
+    {
+     "URI": "i.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ]
+  },
+  "Doubt": "advise: the attribute was removed in version 6, but the struct drops it"
+ }
+]

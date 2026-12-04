@@ -1,0 +1,3 @@
+#EXTM3U
+#EXT-X-SESSION-DATA:DATA-ID="com.example.a",VALUE="v"
+#EXT-X-GAP

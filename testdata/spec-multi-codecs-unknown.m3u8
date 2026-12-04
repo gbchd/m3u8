@@ -1,0 +1,3 @@
+#EXTM3U
+#EXT-X-STREAM-INF:BANDWIDTH=1,CODECS="zzzz.1,stpp.ttml.im1t,wvtt"
+v.m3u8

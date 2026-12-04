@@ -1,0 +1,4 @@
+#EXTM3U
+#EXT-X-VERSION:8
+#EXT-X-SESSION-DATA:DATA-ID="com.example.a",VALUE="{$a}"
+#EXT-X-DEFINE:NAME="a",VALUE="b"

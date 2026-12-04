@@ -1,0 +1,10646 @@
+[
+ {
+  "Name": "spec-multi-media-all",
+  "Rules": [
+   "4.4.6.1#1",
+   "4.4.6.1#2",
+   "4.4.6.1#5",
+   "4.4.6.1#8",
+   "4.4.6.1#9",
+   "4.4.6.1#11",
+   "4.4.6.1#13",
+   "4.4.6.1#16",
+   "4.4.6.1#17",
+   "4.4.6.1#22",
+   "4.4.6.1#25",
+   "4.4.6.1#29",
+   "4.4.6.1#33",
+   "4.4.6.1#35",
+   "4.4.6.1#38",
+   "4.4.6.1#40",
+   "4.4.6.1#43",
+   "4.4.6.1#46",
+   "4.4.6.1#48",
+   "4.4.6.1#49",
+   "4.4.6.1#50",
+   "4.4.6.1#51",
+   "4.4.6.1#52",
+   "4.4.6.1#54",
+   "4.4.6.1#55",
+   "4.4.6.1#56",
+   "4.4.6.1#57",
+   "4.4.6.1#58",
+   "4.4.6.1#63",
+   "4.4.6.1#65",
+   "4.4.6.1#70",
+   "4.4.6.1#71",
+   "4.4.6.1.1#1",
+   "4.4.6.1.1#10",
+   "4.4.6.2.1#1"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "Français",
+     "URI": "a.m3u8",
+     "Language": "fr",
+     "AssocLanguage": "fr-CA",
+     "StableRenditionID": "azAZ09+/=.-_",
+     "Default": true,
+     "AutoSelect": true,
+     "InstreamID": "az.AZ.09",
+     "BitDepth": 24,
+     "SampleRate": 48000,
+     "Characteristics": [
+      "public.accessibility.describes-video",
+      "public.machine-generated",
+      "com.example.private"
+     ],
+     "Channels": "16/JOC,3OA/BINAURAL,BED-4,DOF-6"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "v",
+     "Name": "Main",
+     "URI": "v.m3u8",
+     "Language": "en",
+     "AssocLanguage": "de",
+     "StableRenditionID": "v1",
+     "Default": true,
+     "AutoSelect": true,
+     "InstreamID": "1",
+     "Characteristics": [
+      "public.machine-generated"
+     ]
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "s",
+     "Name": "English",
+     "URI": "s.m3u8",
+     "Language": "en-US",
+     "AssocLanguage": "en-GB",
+     "StableRenditionID": "s1",
+     "Default": true,
+     "AutoSelect": true,
+     "Forced": true,
+     "InstreamID": "z",
+     "Characteristics": [
+      "public.accessibility.transcribes-spoken-dialog",
+      "public.accessibility.describes-music-and-sound",
+      "public.easy-to-read",
+      "public.machine-generated"
+     ]
+    },
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "c",
+     "Name": "English",
+     "Language": "en",
+     "AssocLanguage": "es",
+     "Default": true,
+     "AutoSelect": true,
+     "InstreamID": "SERVICE42",
+     "Characteristics": [
+      "public.machine-generated"
+     ]
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "Video": "v",
+     "Subtitles": "s",
+     "ClosedCaptions": "c",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-stream-all",
+  "Rules": [
+   "4.4.6.2#1",
+   "4.4.6.2#2",
+   "4.4.6.2#5",
+   "4.4.6.2#6",
+   "4.4.6.2#10",
+   "4.4.6.2#11",
+   "4.4.6.2#16",
+   "4.4.6.2#21",
+   "4.4.6.2#22",
+   "4.4.6.2#25",
+   "4.4.6.2#26",
+   "4.4.6.2#28",
+   "4.4.6.2#32",
+   "4.4.6.2#34",
+   "4.4.6.2#35",
+   "4.4.6.2#38",
+   "4.4.6.2#43",
+   "4.4.6.2#44",
+   "4.4.6.2#45",
+   "4.4.6.2#47",
+   "4.4.6.2#54",
+   "4.4.6.2#60",
+   "4.4.6.2#61",
+   "4.4.6.2#64",
+   "4.4.6.2#73",
+   "4.4.6.2#77",
+   "4.4.6.2#78",
+   "4.4.6.2#83",
+   "4.4.6.2#86",
+   "4.4.6.2#89",
+   "4.4.6.2#91",
+   "4.4.6.2#92",
+   "4.4.6.2#95",
+   "4.4.6.2.1#1",
+   "4.4.6.2.1#2",
+   "4.4.6.3#2",
+   "4.4.6.3#3",
+   "4.4.6.3#5",
+   "7.1#1",
+   "4.4.6.3#10"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 12,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "English",
+     "Channels": "2",
+     "URI": "a.m3u8"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "v",
+     "Name": "Main",
+     "URI": "v.m3u8"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "vi",
+     "Name": "Main",
+     "URI": "vi.m3u8"
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "s",
+     "Name": "English",
+     "URI": "s.m3u8"
+    },
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "c",
+     "Name": "English",
+     "InstreamID": "CC1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "hvc1.2.4.L153.b0",
+      "av01.0.08M.10",
+      "mp4a.40.2"
+     ],
+     "AverageBandwidth": 900,
+     "Score": 1.5,
+     "SupplementalCodecs": [
+      "dvh1.08.07/db4h",
+      "av01.0.08M.10"
+     ],
+     "Resolution": {
+      "Width": 1920,
+      "Height": 1080
+     },
+     "HDCPLevel": "TYPE-1",
+     "AllowedCPC": [
+      "com.example.drm1:SMART-TV/PC",
+      "urn:uuid:edef8ba9:HW-2"
+     ],
+     "VideoRange": "PQ",
+     "ReqVideoLayout": [
+      "CH-STEREO/PROJ-HEQU",
+      "CH-MONO"
+     ],
+     "StableVariantID": "azAZ09+/=.-_",
+     "PathwayID": "CDN-A",
+     "Video": "v",
+     "FrameRate": 59.94,
+     "Audio": "a",
+     "Subtitles": "s",
+     "ClosedCaptions": "c",
+     "URI": "v.m3u8"
+    }
+   ],
+   "IFrameVariants": [
+    {
+     "Bandwidth": 100,
+     "URI": "i.m3u8",
+     "Codecs": [
+      "hvc1.2.4.L153.b0",
+      "av01.0.08M.10"
+     ],
+     "AverageBandwidth": 900,
+     "Score": 1.5,
+     "SupplementalCodecs": [
+      "dvh1.08.07/db4h",
+      "av01.0.08M.10"
+     ],
+     "Resolution": {
+      "Width": 1920,
+      "Height": 1080
+     },
+     "HDCPLevel": "TYPE-1",
+     "AllowedCPC": [
+      "com.example.drm1:SMART-TV/PC",
+      "urn:uuid:edef8ba9:HW-2"
+     ],
+     "VideoRange": "PQ",
+     "ReqVideoLayout": [
+      "CH-STEREO/PROJ-HEQU",
+      "CH-MONO"
+     ],
+     "StableVariantID": "azAZ09+/=.-_",
+     "PathwayID": "CDN-A",
+     "Video": "vi"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-session-data-all",
+  "Rules": [
+   "4.4.6.4#1",
+   "4.4.6.4#2",
+   "4.4.6.4#3",
+   "4.4.6.4#7",
+   "4.4.6.4#9",
+   "4.4.6.4#11",
+   "4.4.6.4#15",
+   "4.4.6.4#16",
+   "4.4.6.4#19"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "com.example.title",
+     "Value": "A, B=C; 100% {'x' is not here}",
+     "Language": "en"
+    },
+    {
+     "DataID": "com.example.title",
+     "Value": "Ünï",
+     "Language": "es"
+    },
+    {
+     "DataID": "com.example.title",
+     "Value": "none"
+    },
+    {
+     "DataID": "com.example.json",
+     "URI": "d.json",
+     "Format": "JSON",
+     "Language": "en"
+    },
+    {
+     "DataID": "com.example.raw",
+     "URI": "d.bin",
+     "Format": "RAW"
+    },
+    {
+     "DataID": "com.example.absent",
+     "URI": "e.json"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-session-key-all",
+  "Rules": [
+   "4.4.6.5#1",
+   "4.4.6.5#2",
+   "4.4.6.5#6",
+   "4.4.6.5#8"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 5,
+   "SessionKeys": [
+    {
+     "Method": "AES-128",
+     "URI": "k1",
+     "IV": "0x0123456789ABCDEF0123456789ABCDEF",
+     "KeyFormat": "identity",
+     "KeyFormatVersions": "1/2/5"
+    },
+    {
+     "Method": "SAMPLE-AES",
+     "URI": "skd://k2",
+     "KeyFormat": "com.apple.streamingkeydelivery",
+     "KeyFormatVersions": "1"
+    },
+    {
+     "Method": "SAMPLE-AES-CTR",
+     "URI": "k3",
+     "KeyFormat": "urn:uuid:x"
+    },
+    {
+     "Method": "AES-256-GCM",
+     "URI": "k4"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-steering-all",
+  "Rules": [
+   "4.4.6.6#3",
+   "4.4.6.6#4",
+   "4.4.6.6#5",
+   "4.4.6.6#6",
+   "4.4.6.6#9",
+   "4.4.6.6#11",
+   "4.4.6.6#12",
+   "7.1#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "ContentSteering": {
+    "ServerURI": "data:application/json;base64,eyJWRVJTSU9OIjoxfQ==,x?asset=1&b=2",
+    "PathwayID": "aZ09.-_"
+   },
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "PathwayID": "aZ09.-_",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-minimal",
+  "Rules": [
+   "4.4.6.1#6",
+   "4.4.6.1#10",
+   "4.4.6.1#12",
+   "4.4.6.1#18",
+   "4.4.6.1#24",
+   "4.4.6.1#26",
+   "4.4.6.1#30",
+   "4.4.6.1#41",
+   "4.4.6.1#44",
+   "4.4.6.1#47",
+   "4.4.6.1#76",
+   "4.4.6.2#15",
+   "4.4.6.2#19",
+   "4.4.6.2#31",
+   "4.4.6.2#33",
+   "4.4.6.2#36",
+   "4.4.6.2#40",
+   "4.4.6.2#52",
+   "4.4.6.2#58",
+   "4.4.6.2#69",
+   "4.4.6.2#79",
+   "4.4.6.2#85",
+   "4.4.6.2#88",
+   "4.4.6.2#90",
+   "4.4.6.2#94",
+   "4.4.6.2#95",
+   "4.4.6.5#8",
+   "4.4.6.6#1",
+   "7#1",
+   "4.4.6.2.1#7",
+   "4.4.6.2.1#8",
+   "4.4.6.1#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "VIDEO",
+     "GroupID": "v",
+     "Name": "Main"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "English",
+     "Channels": "2"
+    },
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "c",
+     "Name": "English",
+     "InstreamID": "CC1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "Video": "v",
+     "ClosedCaptions": "c",
+     "URI": "a.m3u8"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "b.m3u8"
+    }
+   ],
+   "ContentSteering": {
+    "ServerURI": "s"
+   }
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-steering-no-pathway",
+  "Rules": [
+   "4.4.6.6#13",
+   "7#1"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "ContentSteering": {
+    "ServerURI": "/steering?video=00012"
+   },
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-defaults-written",
+  "Rules": [
+   "4.4.6.1#22",
+   "4.4.6.1#24",
+   "4.4.6.1#25",
+   "4.4.6.1#29",
+   "4.4.6.1#30",
+   "4.4.6.2#54",
+   "4.4.6.2#58",
+   "4.4.6.4#15"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "s",
+     "Name": "English",
+     "URI": "s.m3u8",
+     "Default": false,
+     "AutoSelect": false,
+     "Forced": false
+    }
+   ],
+   "SessionData": [
+    {
+     "DataID": "com.example.a",
+     "URI": "a",
+     "Format": "JSON"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "s",
+     "VideoRange": "SDR",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-default-without-autoselect",
+  "Rules": [
+   "4.4.6.1#26",
+   "4.4.6.1#28"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "English",
+     "Channels": "2",
+     "Default": true
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-stream-uri-after-comment",
+  "Rules": [
+   "4.4.6.2#2",
+   "4.4.6.2#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Codecs": [
+      "avc1.4d401e"
+     ],
+     "Resolution": {
+      "Width": 1,
+      "Height": 2
+     },
+     "Bandwidth": 5
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-stream-uri-after-tag",
+  "Rules": [
+   "4.4.6.2#2",
+   "4.4.6.3#1"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "IFrameVariants": [
+    {
+     "Bandwidth": 100,
+     "URI": "i.m3u8",
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Codecs": [
+      "avc1.4d401e"
+     ],
+     "Bandwidth": 5
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "The URI must be the very next line, so this is an error."
+ },
+ {
+  "Name": "spec-multi-same-uri-twice",
+  "Rules": [
+   "4.4.6.2#1"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Resolution": {
+      "Width": 1,
+      "Height": 1
+     },
+     "URI": "v.m3u8"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Resolution": {
+      "Width": 2,
+      "Height": 2
+     },
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-iframe-stands-alone",
+  "Rules": [
+   "4.4.6.3#1",
+   "4.4.6.3#2",
+   "4.4.6.3#5",
+   "6.2.4#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "IFrameVariants": [
+    {
+     "Bandwidth": 100,
+     "URI": "i.m3u8",
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    },
+    {
+     "Bandwidth": 0,
+     "URI": "j.m3u8",
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-iframe-no-codecs",
+  "Rules": [
+   "4.4.6.2#24",
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "IFrameVariants": [
+    {
+     "Bandwidth": 1,
+     "URI": "i.m3u8"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "The SHOULD for CODECS names only EXT-X-STREAM-INF; I-frame tags share its attributes and may share the advice."
+ },
+ {
+  "Name": "spec-multi-iframe-foreign-attributes",
+  "Rules": [
+   "4.4.6.3#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "IFrameVariants": [
+    {
+     "URI": "i.m3u8",
+     "Bandwidth": 1,
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-media-foreign-attributes",
+  "Rules": [
+   "7.1#1",
+   "4.4.6.1#1"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "English",
+     "Channels": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-stream-program-id",
+  "Rules": [
+   "4.4.6.2#1"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1,
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-media-after-stream",
+  "Rules": [
+   "4.4.6.2#83"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ],
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "English",
+     "Channels": "2"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-variables",
+  "Rules": [
+   "4.4.6.1#17",
+   "4.4.6.1#36",
+   "4.4.6.2#78",
+   "4.4.6.2#83"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 8,
+   "Defines": [
+    {
+     "Name": "g",
+     "Value": "aac"
+    },
+    {
+     "Name": "cc",
+     "Value": "CC1"
+    }
+   ],
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "aac",
+     "Name": "English",
+     "Channels": "2",
+     "StableRenditionID": "{$g}"
+    },
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "cc",
+     "Name": "E",
+     "InstreamID": "{$cc}"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "{$g}",
+     "ClosedCaptions": "cc",
+     "StableVariantID": "{$g}",
+     "URI": "{$g}.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-example-9-4",
+  "Rules": [
+   "4.4.6.2#24",
+   "4.4.6.2#6",
+   "4.4.6.2#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1280000,
+     "AverageBandwidth": 1000000,
+     "URI": "http://example.com/low.m3u8"
+    },
+    {
+     "Bandwidth": 2560000,
+     "AverageBandwidth": 2000000,
+     "URI": "http://example.com/mid.m3u8"
+    },
+    {
+     "Bandwidth": 7680000,
+     "AverageBandwidth": 6000000,
+     "URI": "http://example.com/hi.m3u8"
+    },
+    {
+     "Bandwidth": 65000,
+     "Codecs": [
+      "mp4a.40.5"
+     ],
+     "URI": "http://example.com/audio-only.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-example-9-5",
+  "Rules": [
+   "4.4.6.2#24",
+   "4.4.6.3#1"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1280000,
+     "URI": "low/audio-video.m3u8"
+    },
+    {
+     "Bandwidth": 2560000,
+     "URI": "mid/audio-video.m3u8"
+    },
+    {
+     "Bandwidth": 7680000,
+     "URI": "hi/audio-video.m3u8"
+    },
+    {
+     "Bandwidth": 65000,
+     "Codecs": [
+      "mp4a.40.5"
+     ],
+     "URI": "audio-only.m3u8"
+    }
+   ],
+   "IFrameVariants": [
+    {
+     "Bandwidth": 86000,
+     "URI": "low/iframe.m3u8"
+    },
+    {
+     "Bandwidth": 150000,
+     "URI": "mid/iframe.m3u8"
+    },
+    {
+     "Bandwidth": 550000,
+     "URI": "hi/iframe.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-example-9-6",
+  "Rules": [
+   "4.4.6.1#74",
+   "4.4.6.2#83"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "aac",
+     "Name": "English",
+     "Default": true,
+     "AutoSelect": true,
+     "Language": "en",
+     "URI": "main/english-audio.m3u8"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "aac",
+     "Name": "Deutsch",
+     "Default": false,
+     "AutoSelect": true,
+     "Language": "de",
+     "URI": "main/german-audio.m3u8"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "aac",
+     "Name": "Commentary",
+     "Default": false,
+     "AutoSelect": false,
+     "Language": "en",
+     "URI": "commentary/audio-only.m3u8"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1280000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "aac",
+     "URI": "low/video-only.m3u8"
+    },
+    {
+     "Bandwidth": 2560000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "aac",
+     "URI": "mid/video-only.m3u8"
+    },
+    {
+     "Bandwidth": 7680000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "aac",
+     "URI": "hi/video-only.m3u8"
+    },
+    {
+     "Bandwidth": 65000,
+     "Codecs": [
+      "mp4a.40.5"
+     ],
+     "Audio": "aac",
+     "URI": "main/english-audio.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-example-9-7",
+  "Rules": [
+   "4.4.6.1.1#1",
+   "4.4.6.1.1#4",
+   "4.4.6.1.1#5",
+   "4.4.6.1.1#7",
+   "4.4.6.1.1#8",
+   "4.4.6.1.1#9",
+   "4.4.6.2#86"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "VIDEO",
+     "GroupID": "low",
+     "Name": "Main",
+     "Default": true,
+     "URI": "low/main/audio-video.m3u8"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "low",
+     "Name": "Centerfield",
+     "Default": false,
+     "URI": "low/centerfield/audio-video.m3u8"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "low",
+     "Name": "Dugout",
+     "Default": false,
+     "URI": "low/dugout/audio-video.m3u8"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "mid",
+     "Name": "Main",
+     "Default": true,
+     "URI": "mid/main/audio-video.m3u8"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "mid",
+     "Name": "Centerfield",
+     "Default": false,
+     "URI": "mid/centerfield/audio-video.m3u8"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "mid",
+     "Name": "Dugout",
+     "Default": false,
+     "URI": "mid/dugout/audio-video.m3u8"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "hi",
+     "Name": "Main",
+     "Default": true,
+     "URI": "hi/main/audio-video.m3u8"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "hi",
+     "Name": "Centerfield",
+     "Default": false,
+     "URI": "hi/centerfield/audio-video.m3u8"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "hi",
+     "Name": "Dugout",
+     "Default": false,
+     "URI": "hi/dugout/audio-video.m3u8"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1280000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Video": "low",
+     "URI": "low/main/audio-video.m3u8"
+    },
+    {
+     "Bandwidth": 2560000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Video": "mid",
+     "URI": "mid/main/audio-video.m3u8"
+    },
+    {
+     "Bandwidth": 7680000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Video": "hi",
+     "URI": "hi/main/audio-video.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-example-9-8",
+  "Rules": [
+   "4.4.6.4#2",
+   "4.4.6.4#3",
+   "4.4.6.4#4",
+   "4.4.6.4#16",
+   "4.4.6.4#19"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "com.example.lyrics",
+     "URI": "lyrics.json"
+    },
+    {
+     "DataID": "com.example.title",
+     "Language": "en",
+     "Value": "This is an example"
+    },
+    {
+     "DataID": "com.example.title",
+     "Language": "es",
+     "Value": "Este es un ejemplo"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-example-9-9",
+  "Rules": [
+   "4.4.6.1#46",
+   "4.4.6.1#48"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "s",
+     "Name": "English",
+     "URI": "s.m3u8",
+     "Characteristics": [
+      "public.accessibility.transcribes-spoken-dialog",
+      "public.easy-to-read"
+     ]
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "s",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-example-4-4-6-1-bokmael",
+  "Rules": [
+   "4.4.6.1#9",
+   "4.4.6.1#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "subtitles",
+     "Name": "Bokmael",
+     "AutoSelect": true,
+     "Language": "nb",
+     "AssocLanguage": "no",
+     "URI": "nb-subtitles.m3u8"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "subtitles",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-example-9-12",
+  "Rules": [
+   "4.4.6.1.1#8",
+   "7.1#2",
+   "4.4.6.6#12"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "ContentSteering": {
+    "ServerURI": "/steering?video=00012",
+    "PathwayID": "CDN-A"
+   },
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "A",
+     "Name": "English",
+     "Default": true,
+     "URI": "eng.m3u8",
+     "Language": "en",
+     "StableRenditionID": "Audio-37262"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "B",
+     "Name": "ENGLISH",
+     "Default": true,
+     "URI": "https://b.example.com/videos/video12/audio-eng.m3u8",
+     "Language": "en",
+     "StableRenditionID": "Audio-37262"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1280000,
+     "Audio": "A",
+     "PathwayID": "CDN-A",
+     "StableVariantID": "Video-128",
+     "URI": "128/video.m3u8"
+    },
+    {
+     "Bandwidth": 7680000,
+     "Audio": "A",
+     "PathwayID": "CDN-A",
+     "StableVariantID": "Video-768",
+     "URI": "768/video.m3u8"
+    },
+    {
+     "Bandwidth": 1280000,
+     "Audio": "B",
+     "PathwayID": "CDN-B",
+     "StableVariantID": "Video-128",
+     "URI": "https://backup.example.com/videos/video12/128/video.m3u8"
+    },
+    {
+     "Bandwidth": 7680000,
+     "Audio": "B",
+     "PathwayID": "CDN-B",
+     "StableVariantID": "Video-768",
+     "URI": "https://backup.example.com/videos/video12/768/video.m3u8"
+    }
+   ]
+  },
+  "Doubt": "The example has NAME \"English\" in one Group and \"ENGLISH\" in the other, which breaks the same-members rule byte for byte; the authors surely meant it as valid."
+ },
+ {
+  "Name": "spec-multi-example-g-2",
+  "Rules": [
+   "G#1",
+   "G#2",
+   "G.1#1",
+   "G.1#19",
+   "G.2#1",
+   "4.4.6.1.1#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Version": 4,
+   "SessionData": [
+    {
+     "DataID": "_hls.media-presentation-settings",
+     "Format": "JSON",
+     "URI": "media_selection.json"
+    }
+   ],
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "audio",
+     "Name": "english-home-tv",
+     "Default": false,
+     "AutoSelect": true,
+     "Language": "en",
+     "URI": "english/home_tv/prog_index.m3u8",
+     "Characteristics": [
+      "com.example.broadcast-source.home-team",
+      "com.example.broadcast-medium.television"
+     ]
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "audio",
+     "Name": "english-home-radio",
+     "Default": false,
+     "AutoSelect": true,
+     "Language": "en",
+     "URI": "english/home_radio/prog_index.m3u8",
+     "Characteristics": [
+      "com.example.broadcast-source.home-team",
+      "com.example.broadcast-medium.radio"
+     ]
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "audio",
+     "Name": "english-away-tv",
+     "Default": false,
+     "AutoSelect": true,
+     "Language": "en",
+     "URI": "english/away_tv/prog_index.m3u8",
+     "Characteristics": [
+      "com.example.broadcast-source.away-team",
+      "com.example.broadcast-medium.television"
+     ]
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "audio",
+     "Name": "english-network-tv",
+     "Default": true,
+     "AutoSelect": true,
+     "Language": "en",
+     "URI": "english/network_tv/prog_index.m3u8",
+     "Characteristics": [
+      "com.example.broadcast-source.national-network",
+      "com.example.broadcast-medium.television"
+     ]
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "audio",
+     "Name": "english-network-radio",
+     "Default": false,
+     "AutoSelect": true,
+     "Language": "en",
+     "URI": "english/network_radio/prog_index.m3u8",
+     "Characteristics": [
+      "com.example.broadcast-source.national-network",
+      "com.example.broadcast-medium.radio"
+     ]
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "audio",
+     "Name": "spanish-away-tv",
+     "Default": false,
+     "AutoSelect": true,
+     "Language": "es",
+     "URI": "spanish/away_tv/prog_index.m3u8",
+     "Characteristics": [
+      "com.example.broadcast-source.away-team",
+      "com.example.broadcast-medium.television"
+     ]
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "audio",
+     "Name": "spanish-away-radio",
+     "Default": false,
+     "AutoSelect": true,
+     "Language": "es",
+     "URI": "spanish/away_radio/prog_index.m3u8",
+     "Characteristics": [
+      "com.example.broadcast-source.away-team",
+      "com.example.broadcast-medium.radio"
+     ]
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "audio",
+     "Name": "spanish-network-tv",
+     "Default": true,
+     "AutoSelect": true,
+     "Language": "es",
+     "URI": "spanish/network_tv/prog_index.m3u8",
+     "Characteristics": [
+      "com.example.broadcast-source.national-network",
+      "com.example.broadcast-medium.television"
+     ]
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "audio",
+     "Name": "spanish-network-radio",
+     "Default": false,
+     "AutoSelect": true,
+     "Language": "es",
+     "URI": "spanish/network_radio/prog_index.m3u8",
+     "Characteristics": [
+      "com.example.broadcast-source.national-network",
+      "com.example.broadcast-medium.radio"
+     ]
+    }
+   ],
+   "Variants": [
+    {
+     "AverageBandwidth": 1127500,
+     "Bandwidth": 1124765,
+     "VideoRange": "SDR",
+     "Codecs": [
+      "avc1.64001f",
+      "mp4a.40.2"
+     ],
+     "Resolution": {
+      "Width": 1280,
+      "Height": 720
+     },
+     "FrameRate": 29.97,
+     "NoClosedCaptions": true,
+     "Audio": "audio",
+     "URI": "video/prog_index_4min.m3u8"
+    }
+   ]
+  },
+  "Doubt": "The example has two DEFAULT=YES members in one Group (and no CHANNELS), which Section 4.4.6.1.1 forbids; Appendix G presents it as valid, one default per language."
+ },
+ {
+  "Name": "spec-multi-average-above-bandwidth",
+  "Rules": [
+   "G.2#1",
+   "4.4.6.2#6",
+   "4.4.6.2#11",
+   "4.4.6.2#93",
+   "4.4.6.1#46",
+   "4.4.6.1#51",
+   "G.1#1",
+   "G.1#3",
+   "G#2",
+   "G.1#19"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "_hls.media-presentation-settings",
+     "URI": "media_selection.json"
+    }
+   ],
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "tv",
+     "Channels": "2",
+     "Default": true,
+     "AutoSelect": true,
+     "Language": "en",
+     "URI": "tv.m3u8",
+     "Characteristics": [
+      "com.example.Home",
+      "com.example.tv"
+     ]
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "AverageBandwidth": 1127500,
+     "NoClosedCaptions": true,
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-media-in-media-playlist",
+  "Rules": [
+   "4.4.6#1",
+   "4.4.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-media-before-media-playlist",
+  "Rules": [
+   "4.4.6#1",
+   "4.4.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-stream-inf-in-media-playlist",
+  "Rules": [
+   "4.4.6#1",
+   "4.4.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-stream-inf-before-media-playlist",
+  "Rules": [
+   "4.4.6#1",
+   "4.4.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-in-media-playlist",
+  "Rules": [
+   "4.4.6#1",
+   "4.4.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-before-media-playlist",
+  "Rules": [
+   "4.4.6#1",
+   "4.4.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-session-data-in-media-playlist",
+  "Rules": [
+   "4.4.6#1",
+   "4.4.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-session-data-before-media-playlist",
+  "Rules": [
+   "4.4.6#1",
+   "4.4.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-session-key-in-media-playlist",
+  "Rules": [
+   "4.4.6#1",
+   "4.4.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-session-key-before-media-playlist",
+  "Rules": [
+   "4.4.6#1",
+   "4.4.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-content-steering-in-media-playlist",
+  "Rules": [
+   "4.4.6#1",
+   "4.4.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-content-steering-before-media-playlist",
+  "Rules": [
+   "4.4.6#1",
+   "4.4.6#2"
+  ],
+  "Kind": "media",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-targetduration-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-media-sequence-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-discontinuity-sequence-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-endlist-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-playlist-type-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-i-frames-only-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-part-inf-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-server-control-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-extinf-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-byterange-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-discontinuity-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-key-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-map-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-program-date-time-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-gap-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-bitrate-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-part-in-multivariant",
+  "Rules": [
+   "4.4.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-media-sequence-zero",
+  "Rules": [
+   "6.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "MediaSequence": 0,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "s.ts",
+     "Duration": 4000000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-media-sequence-absent",
+  "Rules": [
+   "6.3.2#3"
+  ],
+  "Kind": "media",
+  "Expect": "read",
+  "Want": {
+   "TargetDuration": 4000000000,
+   "EndList": true,
+   "Segments": [
+    {
+     "URI": "s.ts",
+     "Duration": 4000000000
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-media-no-value",
+  "Rules": [
+   "4.4.6.1#1"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-empty-value",
+  "Rules": [
+   "4.4.6.1#1"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-not-a-list",
+  "Rules": [
+   "4.4.6.1#1"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-no-type",
+  "Rules": [
+   "4.4.6.1#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-no-group-id",
+  "Rules": [
+   "4.4.6.1#8"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-no-name",
+  "Rules": [
+   "4.4.6.1#15"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-type-quoted",
+  "Rules": [
+   "4.4.6.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-type-blank",
+  "Rules": [
+   "4.4.6.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-uri-unquoted",
+  "Rules": [
+   "4.4.6.1#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-uri-empty",
+  "Rules": [
+   "4.4.6.1#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-uri-blank",
+  "Rules": [
+   "4.4.6.1#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-group-id-unquoted",
+  "Rules": [
+   "4.4.6.1#8"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-group-id-empty",
+  "Rules": [
+   "4.4.6.1#8"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-group-id-blank",
+  "Rules": [
+   "4.4.6.1#8"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-language-unquoted",
+  "Rules": [
+   "4.4.6.1#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-language-empty",
+  "Rules": [
+   "4.4.6.1#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-language-blank",
+  "Rules": [
+   "4.4.6.1#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-assoc-language-unquoted",
+  "Rules": [
+   "4.4.6.1#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-assoc-language-empty",
+  "Rules": [
+   "4.4.6.1#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-assoc-language-blank",
+  "Rules": [
+   "4.4.6.1#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-name-unquoted",
+  "Rules": [
+   "4.4.6.1#13"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-name-empty",
+  "Rules": [
+   "4.4.6.1#13"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-name-blank",
+  "Rules": [
+   "4.4.6.1#13"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-stable-rendition-id-unquoted",
+  "Rules": [
+   "4.4.6.1#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-stable-rendition-id-empty",
+  "Rules": [
+   "4.4.6.1#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-stable-rendition-id-blank",
+  "Rules": [
+   "4.4.6.1#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-default-quoted",
+  "Rules": [
+   "4.4.6.1#22"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-default-blank",
+  "Rules": [
+   "4.4.6.1#22"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-autoselect-quoted",
+  "Rules": [
+   "4.4.6.1#25"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-autoselect-blank",
+  "Rules": [
+   "4.4.6.1#25"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-forced-quoted",
+  "Rules": [
+   "4.4.6.1#29"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-forced-blank",
+  "Rules": [
+   "4.4.6.1#29"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-instream-id-unquoted",
+  "Rules": [
+   "4.4.6.1#33"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-instream-id-empty",
+  "Rules": [
+   "4.4.6.1#33"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-instream-id-blank",
+  "Rules": [
+   "4.4.6.1#33"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-bit-depth-quoted",
+  "Rules": [
+   "4.4.6.1#40"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-bit-depth-blank",
+  "Rules": [
+   "4.4.6.1#40"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-bit-depth-negative",
+  "Rules": [
+   "4.4.6.1#40"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-bit-depth-fraction",
+  "Rules": [
+   "4.4.6.1#40"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-bit-depth-text",
+  "Rules": [
+   "4.4.6.1#40"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-bit-depth-too-big",
+  "Rules": [
+   "4.4.6.1#40"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-bit-depth-21-digits",
+  "Rules": [
+   "4.4.6.1#40"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-sample-rate-quoted",
+  "Rules": [
+   "4.4.6.1#43"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-sample-rate-blank",
+  "Rules": [
+   "4.4.6.1#43"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-sample-rate-negative",
+  "Rules": [
+   "4.4.6.1#43"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-sample-rate-fraction",
+  "Rules": [
+   "4.4.6.1#43"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-sample-rate-text",
+  "Rules": [
+   "4.4.6.1#43"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-sample-rate-too-big",
+  "Rules": [
+   "4.4.6.1#43"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-sample-rate-21-digits",
+  "Rules": [
+   "4.4.6.1#43"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-characteristics-unquoted",
+  "Rules": [
+   "4.4.6.1#46"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-characteristics-empty",
+  "Rules": [
+   "4.4.6.1#46"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-characteristics-blank",
+  "Rules": [
+   "4.4.6.1#46"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-channels-unquoted",
+  "Rules": [
+   "4.4.6.1#52"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-channels-empty",
+  "Rules": [
+   "4.4.6.1#52"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-media-channels-blank",
+  "Rules": [
+   "4.4.6.1#52"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-stream-inf-no-value",
+  "Rules": [
+   "4.4.6.2#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-empty-value",
+  "Rules": [
+   "4.4.6.2#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-not-a-list",
+  "Rules": [
+   "4.4.6.2#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-no-bandwidth",
+  "Rules": [
+   "4.4.6.2#10"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-bandwidth-quoted",
+  "Rules": [
+   "4.4.6.2#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-bandwidth-blank",
+  "Rules": [
+   "4.4.6.2#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-bandwidth-negative",
+  "Rules": [
+   "4.4.6.2#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-bandwidth-fraction",
+  "Rules": [
+   "4.4.6.2#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-bandwidth-text",
+  "Rules": [
+   "4.4.6.2#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-bandwidth-too-big",
+  "Rules": [
+   "4.4.6.2#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-bandwidth-21-digits",
+  "Rules": [
+   "4.4.6.2#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-average-bandwidth-quoted",
+  "Rules": [
+   "4.4.6.2#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-average-bandwidth-blank",
+  "Rules": [
+   "4.4.6.2#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-average-bandwidth-negative",
+  "Rules": [
+   "4.4.6.2#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-average-bandwidth-fraction",
+  "Rules": [
+   "4.4.6.2#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-average-bandwidth-text",
+  "Rules": [
+   "4.4.6.2#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-average-bandwidth-too-big",
+  "Rules": [
+   "4.4.6.2#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-average-bandwidth-21-digits",
+  "Rules": [
+   "4.4.6.2#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-score-quoted",
+  "Rules": [
+   "4.4.6.2#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-score-blank",
+  "Rules": [
+   "4.4.6.2#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-score-negative",
+  "Rules": [
+   "4.4.6.2#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-score-exponent",
+  "Rules": [
+   "4.4.6.2#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-score-nan",
+  "Rules": [
+   "4.4.6.2#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-score-inf",
+  "Rules": [
+   "4.4.6.2#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-score-two-dots",
+  "Rules": [
+   "4.4.6.2#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-score-hex",
+  "Rules": [
+   "4.4.6.2#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-codecs-unquoted",
+  "Rules": [
+   "4.4.6.2#21"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-codecs-empty",
+  "Rules": [
+   "4.4.6.2#21"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-codecs-blank",
+  "Rules": [
+   "4.4.6.2#21"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-supplemental-codecs-unquoted",
+  "Rules": [
+   "4.4.6.2#25"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-supplemental-codecs-empty",
+  "Rules": [
+   "4.4.6.2#25"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-supplemental-codecs-blank",
+  "Rules": [
+   "4.4.6.2#25"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-resolution-quoted",
+  "Rules": [
+   "4.4.6.2#32"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-resolution-blank",
+  "Rules": [
+   "4.4.6.2#32"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-resolution-upper",
+  "Rules": [
+   "4.4.6.2#32"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-resolution-no-height",
+  "Rules": [
+   "4.4.6.2#32"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-resolution-no-width",
+  "Rules": [
+   "4.4.6.2#32"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-resolution-one-number",
+  "Rules": [
+   "4.4.6.2#32"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-resolution-three",
+  "Rules": [
+   "4.4.6.2#32"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-resolution-negative",
+  "Rules": [
+   "4.4.6.2#32"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-resolution-fraction",
+  "Rules": [
+   "4.4.6.2#32"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-resolution-too-wide",
+  "Rules": [
+   "4.4.6.2#32"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-resolution-too-high",
+  "Rules": [
+   "4.4.6.2#32"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-hdcp-level-quoted",
+  "Rules": [
+   "4.4.6.2#38"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-hdcp-level-blank",
+  "Rules": [
+   "4.4.6.2#38"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-allowed-cpc-unquoted",
+  "Rules": [
+   "4.4.6.2#43"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-allowed-cpc-empty",
+  "Rules": [
+   "4.4.6.2#43"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-allowed-cpc-blank",
+  "Rules": [
+   "4.4.6.2#43"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-video-range-quoted",
+  "Rules": [
+   "4.4.6.2#54"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-video-range-blank",
+  "Rules": [
+   "4.4.6.2#54"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-req-video-layout-unquoted",
+  "Rules": [
+   "4.4.6.2#60"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-req-video-layout-empty",
+  "Rules": [
+   "4.4.6.2#60",
+   "4.4.6.2#70"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-req-video-layout-blank",
+  "Rules": [
+   "4.4.6.2#60"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-stable-variant-id-unquoted",
+  "Rules": [
+   "4.4.6.2#77"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-stable-variant-id-empty",
+  "Rules": [
+   "4.4.6.2#77"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-stable-variant-id-blank",
+  "Rules": [
+   "4.4.6.2#77"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-video-unquoted",
+  "Rules": [
+   "4.4.6.2#88"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-video-empty",
+  "Rules": [
+   "4.4.6.2#88"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-video-blank",
+  "Rules": [
+   "4.4.6.2#88"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-pathway-id-unquoted",
+  "Rules": [
+   "4.4.6.2#95"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-pathway-id-empty",
+  "Rules": [
+   "4.4.6.2#95"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-pathway-id-blank",
+  "Rules": [
+   "4.4.6.2#95"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-frame-rate-quoted",
+  "Rules": [
+   "4.4.6.2#34"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-frame-rate-blank",
+  "Rules": [
+   "4.4.6.2#34"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-frame-rate-negative",
+  "Rules": [
+   "4.4.6.2#34"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-frame-rate-exponent",
+  "Rules": [
+   "4.4.6.2#34"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-frame-rate-nan",
+  "Rules": [
+   "4.4.6.2#34"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-frame-rate-inf",
+  "Rules": [
+   "4.4.6.2#34"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-frame-rate-two-dots",
+  "Rules": [
+   "4.4.6.2#34"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-frame-rate-hex",
+  "Rules": [
+   "4.4.6.2#34"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-audio-unquoted",
+  "Rules": [
+   "4.4.6.2#85"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-audio-empty",
+  "Rules": [
+   "4.4.6.2#85"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-audio-blank",
+  "Rules": [
+   "4.4.6.2#85"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-subtitles-unquoted",
+  "Rules": [
+   "4.4.6.2#90"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-subtitles-empty",
+  "Rules": [
+   "4.4.6.2#90"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-subtitles-blank",
+  "Rules": [
+   "4.4.6.2#90"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-closed-captions-empty",
+  "Rules": [
+   "4.4.6.2#91"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-stream-inf-closed-captions-blank",
+  "Rules": [
+   "4.4.6.2#91"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-no-value",
+  "Rules": [
+   "4.4.6.3#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-empty-value",
+  "Rules": [
+   "4.4.6.3#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-not-a-list",
+  "Rules": [
+   "4.4.6.3#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-no-bandwidth",
+  "Rules": [
+   "4.4.6.3#7"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-no-uri",
+  "Rules": [
+   "4.4.6.3#8"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-bandwidth-quoted",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-bandwidth-blank",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-bandwidth-negative",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-bandwidth-fraction",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-bandwidth-text",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-bandwidth-too-big",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-bandwidth-21-digits",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-average-bandwidth-quoted",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-average-bandwidth-blank",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-score-quoted",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-score-blank",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-codecs-unquoted",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-codecs-empty",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-codecs-blank",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-supplemental-codecs-unquoted",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-supplemental-codecs-empty",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-supplemental-codecs-blank",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-resolution-quoted",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-resolution-blank",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-hdcp-level-quoted",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-hdcp-level-blank",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-allowed-cpc-unquoted",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-allowed-cpc-empty",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-allowed-cpc-blank",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-video-range-quoted",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-video-range-blank",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-req-video-layout-unquoted",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-req-video-layout-empty",
+  "Rules": [
+   "4.4.6.3#3",
+   "4.4.6.2#70"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-req-video-layout-blank",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-stable-variant-id-unquoted",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-stable-variant-id-empty",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-stable-variant-id-blank",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-video-unquoted",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-video-empty",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-video-blank",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-pathway-id-unquoted",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-pathway-id-empty",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-pathway-id-blank",
+  "Rules": [
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-uri-unquoted",
+  "Rules": [
+   "4.4.6.3#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-uri-empty",
+  "Rules": [
+   "4.4.6.3#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-i-frame-stream-inf-uri-blank",
+  "Rules": [
+   "4.4.6.3#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-no-value",
+  "Rules": [
+   "4.4.6.4#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-empty-value",
+  "Rules": [
+   "4.4.6.4#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-not-a-list",
+  "Rules": [
+   "4.4.6.4#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-no-data-id",
+  "Rules": [
+   "4.4.6.4#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-data-id-unquoted",
+  "Rules": [
+   "4.4.6.4#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-data-id-empty",
+  "Rules": [
+   "4.4.6.4#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-data-id-blank",
+  "Rules": [
+   "4.4.6.4#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-value-unquoted",
+  "Rules": [
+   "4.4.6.4#7"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-value-empty",
+  "Rules": [
+   "4.4.6.4#7"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-value-blank",
+  "Rules": [
+   "4.4.6.4#7"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-uri-unquoted",
+  "Rules": [
+   "4.4.6.4#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-uri-empty",
+  "Rules": [
+   "4.4.6.4#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-uri-blank",
+  "Rules": [
+   "4.4.6.4#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-format-quoted",
+  "Rules": [
+   "4.4.6.4#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-format-blank",
+  "Rules": [
+   "4.4.6.4#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-language-unquoted",
+  "Rules": [
+   "4.4.6.4#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-language-empty",
+  "Rules": [
+   "4.4.6.4#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-language-blank",
+  "Rules": [
+   "4.4.6.4#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-no-value",
+  "Rules": [
+   "4.4.6.5#1"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-empty-value",
+  "Rules": [
+   "4.4.6.5#1"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-not-a-list",
+  "Rules": [
+   "4.4.6.5#1"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-no-method",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-no-uri",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-method-quoted",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-method-blank",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-uri-unquoted",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-uri-empty",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-uri-blank",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-iv-quoted",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-iv-blank",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-keyformat-unquoted",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-keyformat-empty",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-keyformat-blank",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-keyformatversions-unquoted",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-keyformatversions-empty",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-keyformatversions-blank",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-content-steering-no-value",
+  "Rules": [
+   "4.4.6.6#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-content-steering-empty-value",
+  "Rules": [
+   "4.4.6.6#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-content-steering-not-a-list",
+  "Rules": [
+   "4.4.6.6#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-content-steering-no-server-uri",
+  "Rules": [
+   "4.4.6.6#8"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-content-steering-server-uri-unquoted",
+  "Rules": [
+   "4.4.6.6#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-content-steering-server-uri-empty",
+  "Rules": [
+   "4.4.6.6#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-content-steering-server-uri-blank",
+  "Rules": [
+   "4.4.6.6#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-content-steering-pathway-id-unquoted",
+  "Rules": [
+   "4.4.6.6#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-content-steering-pathway-id-empty",
+  "Rules": [
+   "4.4.6.6#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-content-steering-pathway-id-blank",
+  "Rules": [
+   "4.4.6.6#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-stream-inf-bandwidth-twice",
+  "Rules": [
+   "4.4.6.2#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-numbers-largest",
+  "Rules": [
+   "4.4.6.1#40",
+   "4.4.6.1#43",
+   "4.4.6.2#6",
+   "4.4.6.2#11",
+   "4.4.6.2#32",
+   "4.4.6.3#7"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "BitDepth": 18446744073709551615,
+     "SampleRate": 18446744073709551615
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 18446744073709551615,
+     "Codecs": [
+      "mp4a.40.2"
+     ],
+     "AverageBandwidth": 18446744073709551615,
+     "Resolution": {
+      "Width": 18446744073709551615,
+      "Height": 18446744073709551615
+     },
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ],
+   "IFrameVariants": [
+    {
+     "Bandwidth": 18446744073709551615,
+     "URI": "i",
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-numbers-one",
+  "Rules": [
+   "4.4.6.1#40",
+   "4.4.6.1#43",
+   "4.4.6.2#6",
+   "4.4.6.2#11",
+   "4.4.6.2#32"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "BitDepth": 1,
+     "SampleRate": 1
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1,
+     "Codecs": [
+      "mp4a.40.2"
+     ],
+     "AverageBandwidth": 1,
+     "Resolution": {
+      "Width": 1,
+      "Height": 1
+     },
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-bandwidth-zero",
+  "Rules": [
+   "4.4.6.2#6",
+   "4.4.6.2#10"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 0,
+     "Codecs": [
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-average-bandwidth-zero",
+  "Rules": [
+   "4.4.6.2#11",
+   "4.4.6.2#15"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "AverageBandwidth": 0,
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "The written line should keep the 0, but the fields use 0 for a missing attribute."
+ },
+ {
+  "Name": "spec-multi-bit-depth-zero",
+  "Rules": [
+   "4.4.6.1#40",
+   "4.4.6.1#41"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "BitDepth": 0
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "The written line should keep the 0, but the fields use 0 for a missing attribute."
+ },
+ {
+  "Name": "spec-multi-sample-rate-zero",
+  "Rules": [
+   "4.4.6.1#43",
+   "4.4.6.1#44"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "SampleRate": 0
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "The written line should keep the 0, but the fields use 0 for a missing attribute."
+ },
+ {
+  "Name": "spec-multi-resolution-zero",
+  "Rules": [
+   "4.4.6.2#32",
+   "4.4.6.2#33"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Resolution": {
+      "Width": 0,
+      "Height": 0
+     },
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "The written line should keep the 0, but the fields use 0 for a missing attribute."
+ },
+ {
+  "Name": "spec-multi-resolution-zero-width",
+  "Rules": [
+   "4.4.6.2#32"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Resolution": {
+      "Width": 0,
+      "Height": 1
+     },
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-frame-rate-zero",
+  "Rules": [
+   "4.4.6.2#34",
+   "4.4.6.2#36"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "FrameRate": 0.0,
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "The written line should keep the 0, but the fields use 0 for a missing attribute."
+ },
+ {
+  "Name": "spec-multi-frame-rate-smallest",
+  "Rules": [
+   "4.4.6.2#34",
+   "4.4.6.2#35"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "FrameRate": 0.001,
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-frame-rate-trailing-zero",
+  "Rules": [
+   "4.4.6.2#34",
+   "4.4.6.2#35"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "FrameRate": 29.97,
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-frame-rate-large",
+  "Rules": [
+   "4.4.6.2#34",
+   "4.4.6.2#35"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "FrameRate": 1e+23,
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-frame-rate-four-decimals",
+  "Rules": [
+   "4.4.6.2#35"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "FrameRate": 29.9701,
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-bandwidth-leading-zeros",
+  "Rules": [
+   "4.4.6.2#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-score-limits",
+  "Rules": [
+   "4.4.6.2#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Score": 1e-07,
+     "URI": "a"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Score": 1e+23,
+     "URI": "b"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Score": 1.0,
+     "URI": "c"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-score-zero",
+  "Rules": [
+   "4.4.6.2#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-score-zero-fraction",
+  "Rules": [
+   "4.4.6.2#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-score-infinite",
+  "Rules": [
+   "4.4.6.2#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 3,
+  "Doubt": "The spec gives decimal-floating-point no upper limit, so a reader may keep the largest float64."
+ },
+ {
+  "Name": "spec-multi-type-unknown",
+  "Rules": [
+   "4.4.6.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Section 4 says a Playlist that breaks the rules fails to parse; Section 6.3.1 is more exact and says to ignore the tag."
+ },
+ {
+  "Name": "spec-multi-type-lowercase",
+  "Rules": [
+   "4.4.6.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Section 4 says a Playlist that breaks the rules fails to parse; Section 6.3.1 is more exact and says to ignore the tag."
+ },
+ {
+  "Name": "spec-multi-default-unknown",
+  "Rules": [
+   "4.4.6.1#22"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Section 4 says a Playlist that breaks the rules fails to parse; Section 6.3.1 is more exact and says to ignore the tag."
+ },
+ {
+  "Name": "spec-multi-default-lowercase",
+  "Rules": [
+   "4.4.6.1#22"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Section 4 says a Playlist that breaks the rules fails to parse; Section 6.3.1 is more exact and says to ignore the tag."
+ },
+ {
+  "Name": "spec-multi-autoselect-unknown",
+  "Rules": [
+   "4.4.6.1#25"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Section 4 says a Playlist that breaks the rules fails to parse; Section 6.3.1 is more exact and says to ignore the tag."
+ },
+ {
+  "Name": "spec-multi-autoselect-lowercase",
+  "Rules": [
+   "4.4.6.1#25"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Section 4 says a Playlist that breaks the rules fails to parse; Section 6.3.1 is more exact and says to ignore the tag."
+ },
+ {
+  "Name": "spec-multi-forced-unknown",
+  "Rules": [
+   "4.4.6.1#29"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Section 4 says a Playlist that breaks the rules fails to parse; Section 6.3.1 is more exact and says to ignore the tag."
+ },
+ {
+  "Name": "spec-multi-hdcp-level-unknown",
+  "Rules": [
+   "4.4.6.2#38"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Section 4 says a Playlist that breaks the rules fails to parse; Section 6.3.1 is more exact and says to ignore the tag."
+ },
+ {
+  "Name": "spec-multi-hdcp-level-lowercase",
+  "Rules": [
+   "4.4.6.2#38"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Section 4 says a Playlist that breaks the rules fails to parse; Section 6.3.1 is more exact and says to ignore the tag."
+ },
+ {
+  "Name": "spec-multi-iframe-hdcp-level-unknown",
+  "Rules": [
+   "4.4.6.3#3",
+   "4.4.6.2#38"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Section 4 says a Playlist that breaks the rules fails to parse; Section 6.3.1 is more exact and says to ignore the tag."
+ },
+ {
+  "Name": "spec-multi-closed-captions-unquoted",
+  "Rules": [
+   "4.4.6.2#91"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Section 4 says a Playlist that breaks the rules fails to parse; Section 6.3.1 is more exact and says to ignore the tag."
+ },
+ {
+  "Name": "spec-multi-closed-captions-none-lowercase",
+  "Rules": [
+   "4.4.6.2#91"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Section 4 says a Playlist that breaks the rules fails to parse; Section 6.3.1 is more exact and says to ignore the tag."
+ },
+ {
+  "Name": "spec-multi-format-unknown",
+  "Rules": [
+   "4.4.6.4#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Section 4 says a Playlist that breaks the rules fails to parse; Section 6.3.1 is more exact and says to ignore the tag."
+ },
+ {
+  "Name": "spec-multi-session-key-method-unknown",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Section 4 says a Playlist that breaks the rules fails to parse; Section 6.3.1 is more exact and says to ignore the tag."
+ },
+ {
+  "Name": "spec-multi-layout-unknown",
+  "Rules": [
+   "4.4.6.2#64",
+   "4.4.6.2#65",
+   "4.4.6.2#66",
+   "4.4.6.2#67"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "A library that plays nothing may keep the variant, so that the player can ignore it."
+ },
+ {
+  "Name": "spec-multi-layout-unknown-prefix",
+  "Rules": [
+   "4.4.6.2#64",
+   "4.4.6.2#65",
+   "4.4.6.2#66",
+   "4.4.6.2#67"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "A library that plays nothing may keep the variant, so that the player can ignore it."
+ },
+ {
+  "Name": "spec-multi-layout-lowercase",
+  "Rules": [
+   "4.4.6.2#64",
+   "4.4.6.2#65",
+   "4.4.6.2#66",
+   "4.4.6.2#67"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "A library that plays nothing may keep the variant, so that the player can ignore it."
+ },
+ {
+  "Name": "spec-multi-layout-whitespace",
+  "Rules": [
+   "4.4.6.2#64",
+   "4.4.6.2#65",
+   "4.4.6.2#66",
+   "4.4.6.2#67"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "A library that plays nothing may keep the variant, so that the player can ignore it."
+ },
+ {
+  "Name": "spec-multi-iframe-layout-unknown",
+  "Rules": [
+   "4.4.6.2#65",
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "kept.m3u8"
+    }
+   ]
+  },
+  "Doubt": "A library that plays nothing may keep the variant, so that the player can ignore it."
+ },
+ {
+  "Name": "spec-multi-hdcp-levels",
+  "Rules": [
+   "4.4.6.2#38",
+   "4.4.6.2#40"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "HDCPLevel": "NONE",
+     "URI": "a"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "HDCPLevel": "TYPE-0",
+     "URI": "b"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "HDCPLevel": "TYPE-1",
+     "URI": "c"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "d"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-video-ranges",
+  "Rules": [
+   "4.4.6.2#54",
+   "4.4.6.2#58"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "VideoRange": "HLG",
+     "URI": "a"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "VideoRange": "PQ",
+     "URI": "b"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "d"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-video-range-unknown",
+  "Rules": [
+   "4.4.6.2#54",
+   "4.4.6.2#59"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "VideoRange": "HDR-NEW",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "Validate may report a value outside SDR, HLG and PQ."
+ },
+ {
+  "Name": "spec-multi-format-without-uri",
+  "Rules": [
+   "4.4.6.4#12"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "com.example.a",
+     "Value": "v"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-format-unknown-without-uri",
+  "Rules": [
+   "4.4.6.4#12"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "com.example.a",
+     "Value": "v"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "The ignored value may be kept as written."
+ },
+ {
+  "Name": "spec-multi-cc-with-uri",
+  "Rules": [
+   "4.4.6.1#7",
+   "4.4.6.1#4",
+   "4.4.6.2.1#10"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-subtitles-no-uri",
+  "Rules": [
+   "4.4.6.2.1#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-language-underscore",
+  "Rules": [
+   "4.4.6.1#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "Language": "en_US"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-language-space",
+  "Rules": [
+   "4.4.6.1#9",
+   "4.1#13"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "Language": "en US"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "read: a quoted-string may hold spaces, as Section 4.2 forbids only LF, CR and the double quote."
+ },
+ {
+  "Name": "spec-multi-language-nine-letters",
+  "Rules": [
+   "4.4.6.1#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "Language": "englishes"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-assoc-language-underscore",
+  "Rules": [
+   "4.4.6.1#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "AssocLanguage": "en_US"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-assoc-language-space",
+  "Rules": [
+   "4.4.6.1#11",
+   "4.1#13"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "AssocLanguage": "en US"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "read: a quoted-string may hold spaces, as Section 4.2 forbids only LF, CR and the double quote."
+ },
+ {
+  "Name": "spec-multi-assoc-language-nine-letters",
+  "Rules": [
+   "4.4.6.1#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "AssocLanguage": "englishes"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-languages",
+  "Rules": [
+   "4.4.6.1#9",
+   "4.4.6.1#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "1",
+     "Channels": "2",
+     "Language": "es-419"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "2",
+     "Channels": "2",
+     "Language": "zh-Hant-TW"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "3",
+     "Channels": "2",
+     "Language": "i-klingon"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "4",
+     "Channels": "2",
+     "Language": "x-private"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "5",
+     "Channels": "2",
+     "Language": "de-1996"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "6",
+     "Channels": "2",
+     "AssocLanguage": "sr-Latn-RS"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-stable-rendition-id-space",
+  "Rules": [
+   "4.4.6.1#17"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-stable-variant-id-space",
+  "Rules": [
+   "4.4.6.2#78"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-iframe-stable-variant-id-space",
+  "Rules": [
+   "4.4.6.2#78",
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-stable-rendition-id-percent",
+  "Rules": [
+   "4.4.6.1#17"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-stable-variant-id-percent",
+  "Rules": [
+   "4.4.6.2#78"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-iframe-stable-variant-id-percent",
+  "Rules": [
+   "4.4.6.2#78",
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-stable-rendition-id-tilde",
+  "Rules": [
+   "4.4.6.1#17"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-stable-variant-id-tilde",
+  "Rules": [
+   "4.4.6.2#78"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-iframe-stable-variant-id-tilde",
+  "Rules": [
+   "4.4.6.2#78",
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-stable-rendition-id-colon",
+  "Rules": [
+   "4.4.6.1#17"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-stable-variant-id-colon",
+  "Rules": [
+   "4.4.6.2#78"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-iframe-stable-variant-id-colon",
+  "Rules": [
+   "4.4.6.2#78",
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-stable-rendition-id-letter",
+  "Rules": [
+   "4.4.6.1#17"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-stable-variant-id-letter",
+  "Rules": [
+   "4.4.6.2#78"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-iframe-stable-variant-id-letter",
+  "Rules": [
+   "4.4.6.2#78",
+   "4.4.6.3#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-stable-rendition-id-same",
+  "Rules": [
+   "4.4.6.1#20",
+   "4.4.6.1#21"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "1",
+     "Channels": "2",
+     "URI": "u",
+     "StableRenditionID": "id"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "2",
+     "Channels": "2",
+     "URI": "u",
+     "StableRenditionID": "id"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-stable-rendition-id-differs",
+  "Rules": [
+   "4.4.6.1#21"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "1",
+     "Channels": "2",
+     "URI": "u",
+     "StableRenditionID": "id"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "2",
+     "Channels": "2",
+     "URI": "u",
+     "StableRenditionID": "other"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-stable-rendition-id-case",
+  "Rules": [
+   "4.4.6.1#20",
+   "4.4.6.1#21"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "1",
+     "Channels": "2",
+     "URI": "u",
+     "StableRenditionID": "id"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "2",
+     "Channels": "2",
+     "URI": "u",
+     "StableRenditionID": "ID"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-stable-rendition-id-one-missing",
+  "Rules": [
+   "4.4.6.1#21"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "1",
+     "Channels": "2",
+     "URI": "u",
+     "StableRenditionID": "id"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "2",
+     "Channels": "2",
+     "URI": "u"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "A tag with no ID may not count as using a different one."
+ },
+ {
+  "Name": "spec-multi-stable-variant-id-same",
+  "Rules": [
+   "4.4.6.2#81",
+   "4.4.6.2#82"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "StableVariantID": "id",
+     "Resolution": {
+      "Width": 1,
+      "Height": 1
+     },
+     "URI": "v.m3u8"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "StableVariantID": "id",
+     "Resolution": {
+      "Width": 2,
+      "Height": 2
+     },
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-stable-variant-id-differs",
+  "Rules": [
+   "4.4.6.2#82"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "StableVariantID": "id",
+     "Resolution": {
+      "Width": 1,
+      "Height": 1
+     },
+     "URI": "v.m3u8"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "StableVariantID": "other",
+     "Resolution": {
+      "Width": 2,
+      "Height": 2
+     },
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-stable-variant-id-case",
+  "Rules": [
+   "4.4.6.2#81",
+   "4.4.6.2#82"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "StableVariantID": "id",
+     "Resolution": {
+      "Width": 1,
+      "Height": 1
+     },
+     "URI": "v.m3u8"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "StableVariantID": "ID",
+     "Resolution": {
+      "Width": 2,
+      "Height": 2
+     },
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-stable-variant-id-one-missing",
+  "Rules": [
+   "4.4.6.2#82"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "StableVariantID": "id",
+     "Resolution": {
+      "Width": 1,
+      "Height": 1
+     },
+     "URI": "v.m3u8"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Resolution": {
+      "Width": 2,
+      "Height": 2
+     },
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "A tag with no ID may not count as using a different one."
+ },
+ {
+  "Name": "spec-multi-default-yes-autoselect-no",
+  "Rules": [
+   "4.4.6.1#28"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-forced-on-audio",
+  "Rules": [
+   "4.4.6.1#31"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-forced-on-video",
+  "Rules": [
+   "4.4.6.1#31"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-forced-on-cc",
+  "Rules": [
+   "4.4.6.1#31"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-forced-no-on-audio",
+  "Rules": [
+   "4.4.6.1#31"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Doubt": "reject: FORCED MUST NOT be present, but the owner chose to accept NO.",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "URI": "v.m3u8",
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-cc-no-instream-id",
+  "Rules": [
+   "4.4.6.1#34"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-cc-instream-ids",
+  "Rules": [
+   "4.4.6.1#36",
+   "4.4.6.1#37"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 7,
+   "Renditions": [
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "c",
+     "Name": "CC1",
+     "InstreamID": "CC1"
+    },
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "c",
+     "Name": "CC2",
+     "InstreamID": "CC2"
+    },
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "c",
+     "Name": "CC3",
+     "InstreamID": "CC3"
+    },
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "c",
+     "Name": "CC4",
+     "InstreamID": "CC4"
+    },
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "c",
+     "Name": "SERVICE1",
+     "InstreamID": "SERVICE1"
+    },
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "c",
+     "Name": "SERVICE9",
+     "InstreamID": "SERVICE9"
+    },
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "c",
+     "Name": "SERVICE63",
+     "InstreamID": "SERVICE63"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ClosedCaptions": "c",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-cc-instream-ids-no-version",
+  "Rules": [
+   "4.4.6.1#36"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "c",
+     "Name": "n",
+     "InstreamID": "CC4"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ClosedCaptions": "c",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-cc-instream-id-CC0",
+  "Rules": [
+   "4.4.6.1#36"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-cc-instream-id-CC5",
+  "Rules": [
+   "4.4.6.1#36"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-cc-instream-id-CC",
+  "Rules": [
+   "4.4.6.1#36"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-cc-instream-id-cc1-lower",
+  "Rules": [
+   "4.4.6.1#36"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-cc-instream-id-CC11",
+  "Rules": [
+   "4.4.6.1#36"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-cc-instream-id-SERVICE",
+  "Rules": [
+   "4.4.6.1#37"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-cc-instream-id-service1-lower",
+  "Rules": [
+   "4.4.6.1#36"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-cc-instream-id-SERVICE0",
+  "Rules": [
+   "4.4.6.1#37"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-cc-instream-id-SERVICE64",
+  "Rules": [
+   "4.4.6.1#37"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-cc-instream-id-SERVICE1x",
+  "Rules": [
+   "4.4.6.1#37"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-cc-instream-id-SERVICE-1",
+  "Rules": [
+   "4.4.6.1#37"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-cc-instream-id-SERVICE18446744073709551617",
+  "Rules": [
+   "4.4.6.1#37"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-cc-instream-id-leading-zero",
+  "Rules": [
+   "4.4.6.1#37"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Doubt": "read: n is the integer 1, and the spec does not forbid a leading zero.",
+  "Line": 3
+ },
+ {
+  "Name": "spec-multi-instream-id-dash",
+  "Rules": [
+   "4.4.6.1#38"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-instream-id-space",
+  "Rules": [
+   "4.4.6.1#38"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-instream-id-slash",
+  "Rules": [
+   "4.4.6.1#38"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-instream-id-underscore",
+  "Rules": [
+   "4.4.6.1#38"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-instream-id-unmatched",
+  "Rules": [
+   "4.4.6.1#35",
+   "4.4.6.1#39"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "InstreamID": "no.such.track"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "v",
+     "Name": "n",
+     "InstreamID": "CC9"
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "s",
+     "Name": "n",
+     "URI": "u",
+     "InstreamID": "SERVICE0"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "Video": "v",
+     "Subtitles": "s",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-bit-depth-on-video",
+  "Rules": [
+   "4.4.6.1#42"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-bit-depth-on-subtitles",
+  "Rules": [
+   "4.4.6.1#42"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-bit-depth-on-cc",
+  "Rules": [
+   "4.4.6.1#42"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-sample-rate-on-video",
+  "Rules": [
+   "4.4.6.1#45"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-sample-rate-on-subtitles",
+  "Rules": [
+   "4.4.6.1#45"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-sample-rate-on-cc",
+  "Rules": [
+   "4.4.6.1#45"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-channels-on-video",
+  "Rules": [
+   "4.4.6.1#53"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-channels-on-subtitles",
+  "Rules": [
+   "4.4.6.1#53"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-channels-on-cc",
+  "Rules": [
+   "4.4.6.1#53"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-characteristics-empty-item",
+  "Rules": [
+   "4.4.6.1#46"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-characteristics-trailing-comma",
+  "Rules": [
+   "4.4.6.1#46"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-characteristics-leading-comma",
+  "Rules": [
+   "4.4.6.1#46"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-characteristics-any-type",
+  "Rules": [
+   "4.4.6.1#48",
+   "4.4.6.1#49",
+   "4.4.6.1#50",
+   "4.4.6.1#51"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "VIDEO",
+     "GroupID": "v",
+     "Name": "n",
+     "Characteristics": [
+      "public.accessibility.describes-video"
+     ]
+    },
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "c",
+     "Name": "n",
+     "InstreamID": "CC1",
+     "Characteristics": [
+      "public.easy-to-read",
+      "x",
+      "com.Example.Y"
+     ]
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Video": "v",
+     "ClosedCaptions": "c",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-channels",
+  "Rules": [
+   "4.4.6.1#52",
+   "4.4.6.1#54",
+   "4.4.6.1#55",
+   "4.4.6.1#56",
+   "4.4.6.1#57",
+   "4.4.6.1#58",
+   "4.4.6.1#59",
+   "4.4.6.1#60",
+   "4.4.6.1#61",
+   "4.4.6.1#62",
+   "4.4.6.1#63",
+   "4.4.6.1#65",
+   "4.4.6.1#68",
+   "4.4.6.1#70",
+   "4.4.6.1#71"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "1",
+     "Channels": "1"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "2/-",
+     "Channels": "2/-"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "6/-/BINAURAL",
+     "Channels": "6/-/BINAURAL"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "2/-/IMMERSIVE",
+     "Channels": "2/-/IMMERSIVE"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "2/-/DOWNMIX",
+     "Channels": "2/-/DOWNMIX"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "16/JOC",
+     "Channels": "16/JOC"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "4/1OA",
+     "Channels": "4/1OA"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "16/3OA,JOC/BED-4,DOF-3",
+     "Channels": "16/3OA,JOC/BED-4,DOF-3"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "12/EC3-X/DOF-6",
+     "Channels": "12/EC3-X/DOF-6"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "18446744073709551615",
+     "Channels": "18446744073709551615"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "0",
+     "Channels": "0"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-channels-unknown-usage",
+  "Rules": [
+   "4.4.6.1#59",
+   "4.4.6.1#65"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "6/NEW-CODING/FUTURE-1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "The list of Special Usage Identifiers may be closed, so that Validate reports others."
+ },
+ {
+  "Name": "spec-multi-channels-fourth-parameter",
+  "Rules": [
+   "4.4.6.1#52",
+   "4.4.6.1#73"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "6/JOC/BINAURAL/FUTURE,X-1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "No fourth parameter is defined, so Validate may report it."
+ },
+ {
+  "Name": "spec-multi-channels-text",
+  "Rules": [
+   "4.4.6.1#54"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-channels-negative",
+  "Rules": [
+   "4.4.6.1#54"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-channels-fraction",
+  "Rules": [
+   "4.4.6.1#54"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-channels-no-count",
+  "Rules": [
+   "4.4.6.1#54"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-channels-too-big",
+  "Rules": [
+   "4.4.6.1#54"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-channels-space",
+  "Rules": [
+   "4.4.6.1#54"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-channels-lowercase",
+  "Rules": [
+   "4.4.6.1#56"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-channels-identifier-space",
+  "Rules": [
+   "4.4.6.1#56"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-channels-identifier-underscore",
+  "Rules": [
+   "4.4.6.1#56"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-channels-empty-identifier",
+  "Rules": [
+   "4.4.6.1#55"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-channels-empty-coding",
+  "Rules": [
+   "4.4.6.1#64"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-channels-bed-empty",
+  "Rules": [
+   "4.4.6.1#70"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "6/-/BED-"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-channels-bed-text",
+  "Rules": [
+   "4.4.6.1#70"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "6/-/BED-X"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-channels-dof-empty",
+  "Rules": [
+   "4.4.6.1#71"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "6/-/DOF-"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-channels-dof-0",
+  "Rules": [
+   "4.4.6.1#71"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "6/-/DOF-0"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-channels-dof-4",
+  "Rules": [
+   "4.4.6.1#71"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "6/-/DOF-4"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-channels-dof-5",
+  "Rules": [
+   "4.4.6.1#71"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "6/-/DOF-5"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-channels-dof-7",
+  "Rules": [
+   "4.4.6.1#71"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "6/-/DOF-7"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-channels-usage-empty-identifier",
+  "Rules": [
+   "4.4.6.1#63"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-audio-no-channels",
+  "Rules": [
+   "4.4.6.1#74"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Language": "en"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-others-no-channels",
+  "Rules": [
+   "4.4.6.1#74"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "VIDEO",
+     "GroupID": "v",
+     "Name": "n"
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "s",
+     "Name": "n",
+     "URI": "u"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Video": "v",
+     "Subtitles": "s",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-channels-on-one-of-two",
+  "Rules": [
+   "4.4.6.1#75"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "URI": "1"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "b",
+     "Name": "n",
+     "URI": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "b",
+     "URI": "2"
+    }
+   ]
+  },
+  "Doubt": "CHANNELS is REQUIRED if codec is the same and the channel count differs, which the text does not say; a validator may report it."
+ },
+ {
+  "Name": "spec-multi-group-per-type",
+  "Rules": [
+   "4.4.6.1.1#1",
+   "4.4.6.1.1#3",
+   "4.4.6.1.1#4",
+   "4.4.6.1.1#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "g",
+     "Name": "English",
+     "Channels": "2",
+     "Default": true
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "g",
+     "Name": "English",
+     "Default": true
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "g",
+     "Name": "English",
+     "URI": "u",
+     "Default": true
+    },
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "g",
+     "Name": "English",
+     "InstreamID": "CC1",
+     "Default": true
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "g",
+     "Video": "g",
+     "Subtitles": "g",
+     "ClosedCaptions": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-group-same-name-audio",
+  "Rules": [
+   "4.4.6.1.1#3",
+   "4.4.6.1.1#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "g",
+     "Name": "n",
+     "Channels": "2",
+     "Language": "en"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "g",
+     "Name": "n",
+     "Channels": "2",
+     "Language": "fr"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-group-two-defaults-audio",
+  "Rules": [
+   "4.4.6.1.1#3",
+   "4.4.6.1.1#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "g",
+     "Name": "1",
+     "Channels": "2",
+     "Default": true
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "g",
+     "Name": "2",
+     "Channels": "2",
+     "Default": true
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-group-same-name-video",
+  "Rules": [
+   "4.4.6.1.1#3",
+   "4.4.6.1.1#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "VIDEO",
+     "GroupID": "g",
+     "Name": "n",
+     "URI": "1",
+     "Language": "en"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "g",
+     "Name": "n",
+     "URI": "1",
+     "Language": "fr"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Video": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-group-two-defaults-video",
+  "Rules": [
+   "4.4.6.1.1#3",
+   "4.4.6.1.1#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "VIDEO",
+     "GroupID": "g",
+     "Name": "1",
+     "URI": "1",
+     "Default": true
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "g",
+     "Name": "2",
+     "URI": "1",
+     "Default": true
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Video": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-group-same-name-subtitles",
+  "Rules": [
+   "4.4.6.1.1#3",
+   "4.4.6.1.1#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "g",
+     "Name": "n",
+     "URI": "1",
+     "Language": "en"
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "g",
+     "Name": "n",
+     "URI": "1",
+     "Language": "fr"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-group-two-defaults-subtitles",
+  "Rules": [
+   "4.4.6.1.1#3",
+   "4.4.6.1.1#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "g",
+     "Name": "1",
+     "URI": "1",
+     "Default": true
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "g",
+     "Name": "2",
+     "URI": "1",
+     "Default": true
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-group-same-name-closed-captions",
+  "Rules": [
+   "4.4.6.1.1#3",
+   "4.4.6.1.1#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "g",
+     "Name": "n",
+     "InstreamID": "CC1",
+     "Language": "en"
+    },
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "g",
+     "Name": "n",
+     "InstreamID": "CC1",
+     "Language": "fr"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ClosedCaptions": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-group-two-defaults-closed-captions",
+  "Rules": [
+   "4.4.6.1.1#3",
+   "4.4.6.1.1#5"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "g",
+     "Name": "1",
+     "InstreamID": "CC1",
+     "Default": true
+    },
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "g",
+     "Name": "2",
+     "InstreamID": "CC1",
+     "Default": true
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ClosedCaptions": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-group-name-case",
+  "Rules": [
+   "4.4.6.1.1#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "g",
+     "Name": "English",
+     "Channels": "2"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "g",
+     "Name": "english",
+     "Channels": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-group-same-name-apart",
+  "Rules": [
+   "4.4.6.1.1#1",
+   "4.4.6.1.1#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "g",
+     "Name": "n",
+     "Channels": "2"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "g",
+     "Name": "n",
+     "Channels": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-autoselect-distinct",
+  "Rules": [
+   "4.4.6.1.1#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "s",
+     "Name": "1",
+     "URI": "1",
+     "AutoSelect": true,
+     "Language": "en"
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "s",
+     "Name": "2",
+     "URI": "2",
+     "AutoSelect": true,
+     "Language": "en",
+     "Forced": true
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "s",
+     "Name": "3",
+     "URI": "3",
+     "AutoSelect": true,
+     "Language": "en",
+     "AssocLanguage": "fr"
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "s",
+     "Name": "4",
+     "URI": "4",
+     "AutoSelect": true,
+     "Language": "en",
+     "Characteristics": [
+      "public.easy-to-read"
+     ]
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "s",
+     "Name": "5",
+     "URI": "5",
+     "AutoSelect": true,
+     "Language": "fr"
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "s",
+     "Name": "6",
+     "URI": "6",
+     "Language": "en"
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "s",
+     "Name": "7",
+     "URI": "7",
+     "Language": "en"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "s",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-autoselect-same",
+  "Rules": [
+   "4.4.6.1.1#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "1",
+     "Channels": "2",
+     "AutoSelect": true,
+     "Language": "en"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "2",
+     "Channels": "2",
+     "AutoSelect": true,
+     "Language": "en"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-autoselect-all-absent",
+  "Rules": [
+   "4.4.6.1.1#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "1",
+     "Channels": "2",
+     "AutoSelect": true
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "2",
+     "Channels": "2",
+     "AutoSelect": true
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-autoselect-same-four",
+  "Rules": [
+   "4.4.6.1.1#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "s",
+     "Name": "1",
+     "URI": "1",
+     "AutoSelect": true,
+     "Language": "en",
+     "AssocLanguage": "fr",
+     "Forced": true,
+     "Characteristics": [
+      "a.b"
+     ]
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "s",
+     "Name": "2",
+     "URI": "2",
+     "AutoSelect": true,
+     "Language": "en",
+     "AssocLanguage": "fr",
+     "Forced": true,
+     "Characteristics": [
+      "a.b"
+     ]
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "s",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-groups-allowed-differences",
+  "Rules": [
+   "4.4.6.1.1#7",
+   "4.4.6.1.1#8",
+   "4.4.6.1.1#9",
+   "4.4.6.1.1#10"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 13,
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "Language": "en",
+     "URI": "1",
+     "BitDepth": 16,
+     "SampleRate": 44100,
+     "StableRenditionID": "1",
+     "InstreamID": "a",
+     "Default": true,
+     "AutoSelect": true
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "m",
+     "Channels": "2"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "b",
+     "Name": "m",
+     "Channels": "2"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "b",
+     "Name": "n",
+     "Channels": "6",
+     "Language": "en",
+     "URI": "2",
+     "BitDepth": 24,
+     "SampleRate": 48000,
+     "StableRenditionID": "2",
+     "InstreamID": "b",
+     "Default": true,
+     "AutoSelect": true
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "b",
+     "URI": "2"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-groups-member-missing",
+  "Rules": [
+   "4.4.6.1.1#8"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "1",
+     "Channels": "2"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "2",
+     "Channels": "2"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "b",
+     "Name": "1",
+     "Channels": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "b",
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-groups-member-other",
+  "Rules": [
+   "4.4.6.1.1#8"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "1",
+     "Channels": "2"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "b",
+     "Name": "2",
+     "Channels": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "b",
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-groups-differ-language",
+  "Rules": [
+   "4.4.6.1.1#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "a",
+     "Name": "n",
+     "URI": "1",
+     "Language": "en"
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "b",
+     "Name": "n",
+     "URI": "2",
+     "Language": "fr"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "a",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "b",
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-groups-differ-assoc-language",
+  "Rules": [
+   "4.4.6.1.1#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "a",
+     "Name": "n",
+     "URI": "1",
+     "AssocLanguage": "en"
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "b",
+     "Name": "n",
+     "URI": "2",
+     "AssocLanguage": "fr"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "a",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "b",
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-groups-differ-default",
+  "Rules": [
+   "4.4.6.1.1#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "a",
+     "Name": "n",
+     "URI": "1",
+     "Default": true
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "b",
+     "Name": "n",
+     "URI": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "a",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "b",
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-groups-differ-autoselect",
+  "Rules": [
+   "4.4.6.1.1#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "a",
+     "Name": "n",
+     "URI": "1",
+     "AutoSelect": true
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "b",
+     "Name": "n",
+     "URI": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "a",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "b",
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-groups-differ-forced",
+  "Rules": [
+   "4.4.6.1.1#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "a",
+     "Name": "n",
+     "URI": "1",
+     "Forced": true
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "b",
+     "Name": "n",
+     "URI": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "a",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "b",
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-groups-differ-characteristics",
+  "Rules": [
+   "4.4.6.1.1#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "a",
+     "Name": "n",
+     "URI": "1",
+     "Characteristics": [
+      "a.b"
+     ]
+    },
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "b",
+     "Name": "n",
+     "URI": "2",
+     "Characteristics": [
+      "a.c"
+     ]
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "a",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "b",
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-group-no-codecs-audio",
+  "Rules": [
+   "4.4.6.1.1#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "g",
+     "Name": "n",
+     "Channels": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1,
+     "Audio": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "If \"such a Group\" means only one whose members have different sample formats, the text cannot show it, and only the SHOULD for CODECS is broken."
+ },
+ {
+  "Name": "spec-multi-group-no-codecs-video",
+  "Rules": [
+   "4.4.6.1.1#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "VIDEO",
+     "GroupID": "g",
+     "Name": "n",
+     "URI": "1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1,
+     "Video": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "If \"such a Group\" means only one whose members have different sample formats, the text cannot show it, and only the SHOULD for CODECS is broken."
+ },
+ {
+  "Name": "spec-multi-group-no-codecs-subtitles",
+  "Rules": [
+   "4.4.6.1.1#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "g",
+     "Name": "n",
+     "URI": "1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1,
+     "Subtitles": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "If \"such a Group\" means only one whose members have different sample formats, the text cannot show it, and only the SHOULD for CODECS is broken."
+ },
+ {
+  "Name": "spec-multi-iframe-group-no-codecs",
+  "Rules": [
+   "4.4.6.1.1#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "VIDEO",
+     "GroupID": "g",
+     "Name": "n",
+     "URI": "1"
+    }
+   ],
+   "IFrameVariants": [
+    {
+     "Bandwidth": 1,
+     "URI": "i",
+     "Video": "g"
+    }
+   ]
+  },
+  "Doubt": "If \"such a Group\" means only one whose members have different sample formats, the text cannot show it, and only the SHOULD for CODECS is broken."
+ },
+ {
+  "Name": "spec-multi-stream-no-codecs",
+  "Rules": [
+   "4.4.6.2#24"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1,
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-stream-no-uri-end",
+  "Rules": [
+   "4.4.6.2#2",
+   "4.4.6.2#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-stream-no-uri-next-stream",
+  "Rules": [
+   "4.4.6.2#2",
+   "4.4.6.2#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-stream-no-uri-comment",
+  "Rules": [
+   "4.4.6.2#2",
+   "4.4.6.2#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-uri-after-iframe",
+  "Rules": [
+   "4.4.6.3#1"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5,
+  "Doubt": "The spec never forbids a URI line with no EXT-X-STREAM-INF, so a reader may ignore it."
+ },
+ {
+  "Name": "spec-multi-uri-twice",
+  "Rules": [
+   "4.4.6.2#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 4,
+  "Doubt": "The spec never forbids a URI line with no EXT-X-STREAM-INF, so a reader may ignore it."
+ },
+ {
+  "Name": "spec-multi-score-on-some",
+  "Rules": [
+   "4.4.6.2#19",
+   "4.4.6.2#20"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Score": 1.0,
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-score-not-on-iframe",
+  "Rules": [
+   "4.4.6.2#20",
+   "6.2.4#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Score": 1.0,
+     "URI": "v.m3u8"
+    }
+   ],
+   "IFrameVariants": [
+    {
+     "Bandwidth": 100,
+     "URI": "i.m3u8",
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ]
+  },
+  "Doubt": "\"Variant Stream\" may mean regular ones only, so I-frame tags need no SCORE."
+ },
+ {
+  "Name": "spec-multi-score-on-all",
+  "Rules": [
+   "4.4.6.2#16",
+   "4.4.6.2#20",
+   "6.2.4#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Score": 1.0,
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Score": 2.25,
+     "URI": "2"
+    }
+   ],
+   "IFrameVariants": [
+    {
+     "Bandwidth": 100,
+     "URI": "i.m3u8",
+     "Codecs": [
+      "avc1.4d401e"
+     ],
+     "Score": 0.5
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-codecs-empty-item",
+  "Rules": [
+   "4.4.6.2#22"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-codecs-trailing-comma",
+  "Rules": [
+   "4.4.6.2#22"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-codecs-space",
+  "Rules": [
+   "4.4.6.2#22",
+   "4.1#13"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1,
+     "Codecs": [
+      "avc1.4d401e",
+      " mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "read: a quoted-string may hold spaces, as Section 4.2 forbids only LF, CR and the double quote."
+ },
+ {
+  "Name": "spec-multi-codecs-unknown",
+  "Rules": [
+   "4.4.6.2#21",
+   "4.4.6.2#22"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1,
+     "Codecs": [
+      "zzzz.1",
+      "stpp.ttml.im1t",
+      "wvtt"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-supplemental-codecs",
+  "Rules": [
+   "4.4.6.2#25",
+   "4.4.6.2#26",
+   "4.4.6.2#27",
+   "4.4.6.2#28",
+   "4.4.6.2#29",
+   "4.4.6.2#30"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1,
+     "Codecs": [
+      "hvc1.2.4.L153.b0"
+     ],
+     "SupplementalCodecs": [
+      "dvh1.08.07/db4h"
+     ],
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1,
+     "Codecs": [
+      "hvc1.2.4.L153.b0"
+     ],
+     "SupplementalCodecs": [
+      "dvh1.08.07",
+      "dvh1.08.06/db1p/abcd"
+     ],
+     "URI": "2"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-supplemental-codecs-alone",
+  "Rules": [
+   "4.4.6.2#30"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-supplemental-codecs-empty-codec",
+  "Rules": [
+   "4.4.6.2#27"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-supplemental-codecs-empty-element",
+  "Rules": [
+   "4.4.6.2#26",
+   "4.4.6.2#27"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-supplemental-codecs-empty-brand",
+  "Rules": [
+   "4.4.6.2#26",
+   "4.4.6.2#29"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-supplemental-codecs-short-brand",
+  "Rules": [
+   "4.4.6.2#29"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1,
+     "Codecs": [
+      "hvc1.2.4.L153.b0"
+     ],
+     "SupplementalCodecs": [
+      "dvh1.08.07/db4"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-supplemental-codecs-long-brand",
+  "Rules": [
+   "4.4.6.2#29"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1,
+     "Codecs": [
+      "hvc1.2.4.L153.b0"
+     ],
+     "SupplementalCodecs": [
+      "dvh1.08.07/db4hh"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-allowed-cpc-example",
+  "Rules": [
+   "4.4.6.2#43",
+   "4.4.6.2#44",
+   "4.4.6.2#45",
+   "4.4.6.2#46",
+   "4.4.6.2#47"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "AllowedCPC": [
+      "com.example.drm1:SMART-TV/PC",
+      "com.example.drm2:HW"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-allowed-cpc-no-colon",
+  "Rules": [
+   "4.4.6.2#44"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-allowed-cpc-second-no-colon",
+  "Rules": [
+   "4.4.6.2#44"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-allowed-cpc-empty-keyformat",
+  "Rules": [
+   "4.4.6.2#44"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-allowed-cpc-empty-label",
+  "Rules": [
+   "4.4.6.2#44"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-allowed-cpc-empty-entry",
+  "Rules": [
+   "4.4.6.2#44"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-allowed-cpc-lowercase",
+  "Rules": [
+   "4.4.6.2#45"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-allowed-cpc-underscore",
+  "Rules": [
+   "4.4.6.2#45"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-allowed-cpc-space",
+  "Rules": [
+   "4.4.6.2#45"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-allowed-cpc-identity",
+  "Rules": [
+   "4.4.6.2#48"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "AllowedCPC": [
+      "identity:HW"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-layouts",
+  "Rules": [
+   "4.4.6.2#60",
+   "4.4.6.2#61",
+   "4.4.6.2#62",
+   "4.4.6.2#63",
+   "4.4.6.2#64",
+   "4.4.6.2#66",
+   "4.4.6.2#67",
+   "4.4.6.2#68",
+   "4.4.6.2#73"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 12,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ReqVideoLayout": [
+      "CH-STEREO",
+      "CH-MONO"
+     ],
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ReqVideoLayout": [
+      "CH-MONO",
+      "CH-STEREO"
+     ],
+     "URI": "2"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ReqVideoLayout": [
+      "PROJ-EQUI/CH-MONO",
+      "PROJ-HEQU"
+     ],
+     "URI": "3"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ReqVideoLayout": [
+      "CH-STEREO/PROJ-PRIM",
+      "PROJ-RECT/CH-STEREO"
+     ],
+     "URI": "4"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "5"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-layout-two-channels",
+  "Rules": [
+   "4.4.6.2#62",
+   "4.4.6.2#63"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-layout-two-projections",
+  "Rules": [
+   "4.4.6.2#62",
+   "4.4.6.2#63"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-layout-same-twice",
+  "Rules": [
+   "4.4.6.2#62",
+   "4.4.6.2#63"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-layout-second-entry",
+  "Rules": [
+   "4.4.6.2#62",
+   "4.4.6.2#63"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-layout-empty-entry-trailing-comma",
+  "Rules": [
+   "4.4.6.2#71"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-layout-empty-entry-leading-comma",
+  "Rules": [
+   "4.4.6.2#71"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-layout-empty-entry-middle",
+  "Rules": [
+   "4.4.6.2#71"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-layout-default-mono",
+  "Rules": [
+   "4.4.6.2#68",
+   "4.4.6.2#76"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Version": 12,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ReqVideoLayout": [
+      "CH-MONO"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-layout-default-rect",
+  "Rules": [
+   "4.4.6.2#68",
+   "4.4.6.2#76"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Version": 12,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ReqVideoLayout": [
+      "PROJ-RECT"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-layout-default-mono-rect",
+  "Rules": [
+   "4.4.6.2#68",
+   "4.4.6.2#76"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Version": 12,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ReqVideoLayout": [
+      "CH-MONO/PROJ-RECT"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-layout-default-rect-mono",
+  "Rules": [
+   "4.4.6.2#68",
+   "4.4.6.2#76"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Version": 12,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ReqVideoLayout": [
+      "PROJ-RECT/CH-MONO"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-layout-default-two-entries",
+  "Rules": [
+   "4.4.6.2#68",
+   "4.4.6.2#76"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Version": 12,
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ReqVideoLayout": [
+      "CH-MONO",
+      "CH-MONO/PROJ-RECT"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-audio-no-group",
+  "Rules": [
+   "4.4.6.2#83",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-audio-other-type",
+  "Rules": [
+   "4.4.6.2#83",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "VIDEO",
+     "GroupID": "g",
+     "Name": "n",
+     "URI": "1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-audio-other-case",
+  "Rules": [
+   "4.4.6.2#83",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "G",
+     "Name": "n",
+     "Channels": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-audio-second-variant",
+  "Rules": [
+   "4.4.6.2#83",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "g",
+     "Name": "n",
+     "Channels": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "g",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "h",
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-video-no-group",
+  "Rules": [
+   "4.4.6.2#86",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Video": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-video-other-type",
+  "Rules": [
+   "4.4.6.2#86",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "g",
+     "Name": "n",
+     "Channels": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Video": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-video-other-case",
+  "Rules": [
+   "4.4.6.2#86",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "VIDEO",
+     "GroupID": "G",
+     "Name": "n",
+     "URI": "1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Video": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-video-second-variant",
+  "Rules": [
+   "4.4.6.2#86",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "VIDEO",
+     "GroupID": "g",
+     "Name": "n",
+     "URI": "1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Video": "g",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Video": "h",
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-subtitles-no-group",
+  "Rules": [
+   "4.4.6.2#89",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-subtitles-other-type",
+  "Rules": [
+   "4.4.6.2#89",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "g",
+     "Name": "n",
+     "Channels": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-subtitles-other-case",
+  "Rules": [
+   "4.4.6.2#89",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "G",
+     "Name": "n",
+     "URI": "1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-subtitles-second-variant",
+  "Rules": [
+   "4.4.6.2#89",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "SUBTITLES",
+     "GroupID": "g",
+     "Name": "n",
+     "URI": "1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "g",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Subtitles": "h",
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-closed-captions-no-group",
+  "Rules": [
+   "4.4.6.2#92",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ClosedCaptions": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-closed-captions-other-type",
+  "Rules": [
+   "4.4.6.2#92",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "g",
+     "Name": "n",
+     "Channels": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ClosedCaptions": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-closed-captions-other-case",
+  "Rules": [
+   "4.4.6.2#92",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "G",
+     "Name": "n",
+     "InstreamID": "CC1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ClosedCaptions": "g",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-closed-captions-second-variant",
+  "Rules": [
+   "4.4.6.2#92",
+   "4.4.6.2.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "g",
+     "Name": "n",
+     "InstreamID": "CC1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ClosedCaptions": "g",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ClosedCaptions": "h",
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-iframe-video-no-group",
+  "Rules": [
+   "4.4.6.2#86",
+   "4.4.6.3#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "IFrameVariants": [
+    {
+     "Bandwidth": 100,
+     "URI": "i.m3u8",
+     "Codecs": [
+      "avc1.4d401e"
+     ],
+     "Video": "g"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-iframe-video-other-type",
+  "Rules": [
+   "4.4.6.2#86",
+   "4.4.6.3#9"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "g",
+     "Name": "n",
+     "Channels": "2"
+    }
+   ],
+   "IFrameVariants": [
+    {
+     "Bandwidth": 100,
+     "URI": "i.m3u8",
+     "Codecs": [
+      "avc1.4d401e"
+     ],
+     "Video": "g"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-iframe-video-group",
+  "Rules": [
+   "4.4.6.2#86",
+   "4.4.6.3#9",
+   "4.4.6.3#10"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "IFrameVariants": [
+    {
+     "Bandwidth": 100,
+     "URI": "i.m3u8",
+     "Codecs": [
+      "avc1.4d401e"
+     ],
+     "Video": "vi"
+    }
+   ],
+   "Renditions": [
+    {
+     "Type": "VIDEO",
+     "GroupID": "v",
+     "Name": "Main",
+     "URI": "1",
+     "Language": "en"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "vi",
+     "Name": "Main",
+     "URI": "2",
+     "Language": "en"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Video": "v",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-iframe-video-missing",
+  "Rules": [
+   "4.4.6.3#10"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "VIDEO",
+     "GroupID": "v",
+     "Name": "Main",
+     "URI": "1"
+    },
+    {
+     "Type": "VIDEO",
+     "GroupID": "v",
+     "Name": "Side",
+     "URI": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Video": "v",
+     "URI": "v.m3u8"
+    }
+   ],
+   "IFrameVariants": [
+    {
+     "Bandwidth": 100,
+     "URI": "i.m3u8",
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ]
+  },
+  "Doubt": "Which Playlists hold I-frames is not in the text, so a validator may stay silent."
+ },
+ {
+  "Name": "spec-multi-captions-all-none",
+  "Rules": [
+   "4.4.6.2#91",
+   "4.4.6.2#93"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "NoClosedCaptions": true,
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "NoClosedCaptions": true,
+     "URI": "2"
+    }
+   ],
+   "IFrameVariants": [
+    {
+     "Bandwidth": 100,
+     "URI": "i.m3u8",
+     "Codecs": [
+      "avc1.4d401e"
+     ]
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-captions-none-in-quotes",
+  "Rules": [
+   "4.4.6.2#91",
+   "4.4.6.2#92",
+   "4.4.6.2#93"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "NONE",
+     "Name": "n",
+     "InstreamID": "CC1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ClosedCaptions": "NONE",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "2"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-captions-none-in-quotes-no-group",
+  "Rules": [
+   "4.4.6.2#91",
+   "4.4.6.2#92"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ClosedCaptions": "NONE",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-captions-none-then-absent",
+  "Rules": [
+   "4.4.6.2#93",
+   "4.4.6.2#94"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "NoClosedCaptions": true,
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-captions-absent-then-none",
+  "Rules": [
+   "4.4.6.2#93",
+   "4.4.6.2#94"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "NoClosedCaptions": true,
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-captions-none-and-group",
+  "Rules": [
+   "4.4.6.2#93"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "c",
+     "Name": "n",
+     "InstreamID": "CC1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "NoClosedCaptions": true,
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ClosedCaptions": "c",
+     "URI": "2"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-captions-group-and-absent",
+  "Rules": [
+   "4.4.6.2#92",
+   "4.4.6.2#94"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "CLOSED-CAPTIONS",
+     "GroupID": "c",
+     "Name": "n",
+     "InstreamID": "CC1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "ClosedCaptions": "c",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "2"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-session-data-neither",
+  "Rules": [
+   "4.4.6.4#17"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-data-both",
+  "Rules": [
+   "4.4.6.4#18"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-data-id-no-dot",
+  "Rules": [
+   "4.4.6.4#4"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "title",
+     "Value": "v"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Reverse DNS naming has no grammar in the spec, so a validator may stay silent."
+ },
+ {
+  "Name": "spec-multi-session-data-language-underscore",
+  "Rules": [
+   "4.4.6.4#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "com.example.a",
+     "Value": "v",
+     "Language": "en_US"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-session-data-language-space",
+  "Rules": [
+   "4.4.6.4#16",
+   "4.1#13"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "com.example.a",
+     "Value": "v",
+     "Language": "en US"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "read: a quoted-string may hold spaces, as Section 4.2 forbids only LF, CR and the double quote."
+ },
+ {
+  "Name": "spec-multi-session-data-language-nine-letters",
+  "Rules": [
+   "4.4.6.4#16"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "com.example.a",
+     "Value": "v",
+     "Language": "englishes"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-session-data-same-language",
+  "Rules": [
+   "4.4.6.4#20"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "com.example.a",
+     "Value": "1",
+     "Language": "en"
+    },
+    {
+     "DataID": "com.example.a",
+     "Value": "2",
+     "Language": "en"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-session-data-no-language-twice",
+  "Rules": [
+   "4.4.6.4#20"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "com.example.a",
+     "Value": "1"
+    },
+    {
+     "DataID": "com.example.a",
+     "Value": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "Two tags without LANGUAGE may not count as having the same LANGUAGE attribute."
+ },
+ {
+  "Name": "spec-multi-session-data-value-and-uri-twice",
+  "Rules": [
+   "4.4.6.4#20"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "com.example.a",
+     "Value": "1",
+     "Language": "en"
+    },
+    {
+     "DataID": "com.example.a",
+     "URI": "u",
+     "Language": "en"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-session-data-repeated-id",
+  "Rules": [
+   "4.4.6.4#19",
+   "4.4.6.4#20"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "com.example.a",
+     "Value": "1"
+    },
+    {
+     "DataID": "com.example.a",
+     "Value": "1",
+     "Language": "en"
+    },
+    {
+     "DataID": "com.example.b",
+     "Value": "1"
+    },
+    {
+     "DataID": "com.example.A",
+     "Value": "1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-selection-value",
+  "Rules": [
+   "G.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "_hls.media-presentation-settings",
+     "Value": "v"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-selection-raw",
+  "Rules": [
+   "G.1#2",
+   "G.1#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "_hls.media-presentation-settings",
+     "URI": "u",
+     "Format": "RAW"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-selection-json",
+  "Rules": [
+   "G#1",
+   "G.1#1",
+   "G.1#2",
+   "G.1#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "SessionData": [
+    {
+     "DataID": "_hls.media-presentation-settings",
+     "URI": "u",
+     "Format": "JSON"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-session-key-none",
+  "Rules": [
+   "4.4.6.5#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-session-key-ctr-iv",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-session-key-gcm-iv",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-session-key-iv-no-prefix",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-iv-not-hex",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-iv-no-digits",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-session-key-iv-too-long",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Doubt": "The length of the IV may count as grammar, so that Parse fails."
+ },
+ {
+  "Name": "spec-multi-session-key-versions-zero",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-session-key-versions-text",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-session-key-versions-empty-part",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-session-key-versions-comma",
+  "Rules": [
+   "4.4.6.5#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject"
+ },
+ {
+  "Name": "spec-multi-session-key-twice",
+  "Rules": [
+   "4.4.6.5#7"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Version": 5,
+   "SessionKeys": [
+    {
+     "Method": "AES-128",
+     "URI": "k"
+    },
+    {
+     "Method": "AES-128",
+     "URI": "k"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-session-key-twice-all",
+  "Rules": [
+   "4.4.6.5#7"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Version": 5,
+   "SessionKeys": [
+    {
+     "Method": "AES-128",
+     "URI": "k",
+     "IV": "0x0123456789ABCDEF0123456789ABCDEF",
+     "KeyFormat": "com.example",
+     "KeyFormatVersions": "1/2"
+    },
+    {
+     "Method": "AES-128",
+     "URI": "k",
+     "IV": "0x0123456789ABCDEF0123456789ABCDEF",
+     "KeyFormat": "com.example",
+     "KeyFormatVersions": "1/2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-session-key-twice-default-format",
+  "Rules": [
+   "4.4.6.5#7"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Version": 5,
+   "SessionKeys": [
+    {
+     "Method": "AES-128",
+     "URI": "k"
+    },
+    {
+     "Method": "AES-128",
+     "URI": "k",
+     "KeyFormat": "identity"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-session-key-twice-default-versions",
+  "Rules": [
+   "4.4.6.5#7"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Version": 5,
+   "SessionKeys": [
+    {
+     "Method": "AES-128",
+     "URI": "k"
+    },
+    {
+     "Method": "AES-128",
+     "URI": "k",
+     "KeyFormatVersions": "1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-session-key-one-difference",
+  "Rules": [
+   "4.4.6.5#7"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Version": 5,
+   "SessionKeys": [
+    {
+     "Method": "AES-128",
+     "URI": "k",
+     "IV": "0x0123456789ABCDEF0123456789ABCDEF",
+     "KeyFormat": "com.example",
+     "KeyFormatVersions": "1/2"
+    },
+    {
+     "Method": "SAMPLE-AES",
+     "URI": "k",
+     "IV": "0x0123456789ABCDEF0123456789ABCDEF",
+     "KeyFormat": "com.example",
+     "KeyFormatVersions": "1/2"
+    },
+    {
+     "Method": "AES-128",
+     "URI": "K",
+     "IV": "0x0123456789ABCDEF0123456789ABCDEF",
+     "KeyFormat": "com.example",
+     "KeyFormatVersions": "1/2"
+    },
+    {
+     "Method": "AES-128",
+     "URI": "k",
+     "IV": "0x1123456789ABCDEF0123456789ABCDEF",
+     "KeyFormat": "com.example",
+     "KeyFormatVersions": "1/2"
+    },
+    {
+     "Method": "AES-128",
+     "URI": "k",
+     "IV": "0x0123456789ABCDEF0123456789ABCDEF",
+     "KeyFormat": "com.other",
+     "KeyFormatVersions": "1/2"
+    },
+    {
+     "Method": "AES-128",
+     "URI": "k",
+     "IV": "0x0123456789ABCDEF0123456789ABCDEF",
+     "KeyFormat": "com.example",
+     "KeyFormatVersions": "1"
+    },
+    {
+     "Method": "AES-128",
+     "URI": "k",
+     "IV": "0x0123456789ABCDEF0123456789ABCDEF",
+     "KeyFormatVersions": "1/2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-steering-twice",
+  "Rules": [
+   "4.4.6.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-steering-twice-differs",
+  "Rules": [
+   "4.4.6.6#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "reject",
+  "Line": 5
+ },
+ {
+  "Name": "spec-multi-steering-data-uri",
+  "Rules": [
+   "4.4.6.6#6"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "ContentSteering": {
+    "ServerURI": "data:application/json,{%22VERSION%22:1,%22TTL%22:300}"
+   },
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-steering-unknown-pathway",
+  "Rules": [
+   "4.4.6.6#12"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "ContentSteering": {
+    "ServerURI": "s",
+    "PathwayID": "CDN-B"
+   },
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "PathwayID": "CDN-A",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-steering-pathway-case",
+  "Rules": [
+   "4.4.6.6#12"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "ContentSteering": {
+    "ServerURI": "s",
+    "PathwayID": "cdn-a"
+   },
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "PathwayID": "CDN-A",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-steering-pathway-default-missing",
+  "Rules": [
+   "4.4.6.6#12",
+   "4.4.6.2#96"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "ContentSteering": {
+    "ServerURI": "s",
+    "PathwayID": "."
+   },
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "PathwayID": "CDN-A",
+     "URI": "v.m3u8"
+    }
+   ]
+  }
+ },
+ {
+  "Name": "spec-multi-steering-pathway-default",
+  "Rules": [
+   "4.4.6.6#12",
+   "4.4.6.2#96"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "ContentSteering": {
+    "ServerURI": "s",
+    "PathwayID": "."
+   },
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "PathwayID": "CDN-A",
+     "URI": "2"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "\"Specified by the PATHWAY-ID attribute\" may need a written PATHWAY-ID=\".\"."
+ },
+ {
+  "Name": "spec-multi-steering-pathway-default-written",
+  "Rules": [
+   "4.4.6.6#12",
+   "4.4.6.2#96"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "ContentSteering": {
+    "ServerURI": "s",
+    "PathwayID": "."
+   },
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "PathwayID": ".",
+     "URI": "1"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-steering-pathway-on-iframe",
+  "Rules": [
+   "4.4.6.6#12",
+   "7.1#1",
+   "6.2.4#3"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "ContentSteering": {
+    "ServerURI": "s",
+    "PathwayID": "CDN-A"
+   },
+   "IFrameVariants": [
+    {
+     "Bandwidth": 100,
+     "URI": "i.m3u8",
+     "Codecs": [
+      "avc1.4d401e"
+     ],
+     "PathwayID": "CDN-A"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "\"Variant Stream\" may mean regular ones only."
+ },
+ {
+  "Name": "spec-multi-steering-pathway-space",
+  "Rules": [
+   "4.4.6.6#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "ContentSteering": {
+    "ServerURI": "s",
+    "PathwayID": "CDN A"
+   },
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "PathwayID": "CDN A",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "The legal characters are only in the Content Steering specification that Section 7.2 points to."
+ },
+ {
+  "Name": "spec-multi-steering-pathway-slash",
+  "Rules": [
+   "4.4.6.6#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "ContentSteering": {
+    "ServerURI": "s",
+    "PathwayID": "a/b"
+   },
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "PathwayID": "a/b",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "The legal characters are only in the Content Steering specification that Section 7.2 points to."
+ },
+ {
+  "Name": "spec-multi-steering-pathway-letter",
+  "Rules": [
+   "4.4.6.6#11"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "ContentSteering": {
+    "ServerURI": "s",
+    "PathwayID": "é"
+   },
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "PathwayID": "é",
+     "URI": "v.m3u8"
+    }
+   ]
+  },
+  "Doubt": "The legal characters are only in the Content Steering specification that Section 7.2 points to."
+ },
+ {
+  "Name": "spec-multi-pathway-groups",
+  "Rules": [
+   "4.4.6.2#97",
+   "4.4.6.2#98",
+   "4.4.6.2#99",
+   "7.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "URI": "1"
+    },
+    {
+     "Type": "AUDIO",
+     "GroupID": "b",
+     "Name": "n",
+     "Channels": "2",
+     "URI": "2"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "PathwayID": "A",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "b",
+     "PathwayID": "B",
+     "URI": "2"
+    }
+   ]
+  },
+  "SameLines": true
+ },
+ {
+  "Name": "spec-multi-pathway-shared-group",
+  "Rules": [
+   "4.4.6.2#98",
+   "7.1#2"
+  ],
+  "Kind": "multivariant",
+  "Expect": "read",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "URI": "1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "PathwayID": "A",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "PathwayID": "B",
+     "URI": "2"
+    }
+   ]
+  },
+  "SameLines": true,
+  "Doubt": "One Group used by two Pathways may be seen as a Group that is not on one of them."
+ },
+ {
+  "Name": "spec-multi-pathway-without-groups",
+  "Rules": [
+   "4.4.6.2#97"
+  ],
+  "Kind": "multivariant",
+  "Expect": "advise",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "URI": "1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "PathwayID": "A",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "PathwayID": "B",
+     "URI": "2"
+    }
+   ]
+  },
+  "Doubt": "Groups have no Pathway of their own, so a validator may stay silent."
+ },
+ {
+  "Name": "spec-multi-pathway-no-group",
+  "Rules": [
+   "4.4.6.2#99",
+   "4.4.6.2#83"
+  ],
+  "Kind": "multivariant",
+  "Expect": "report",
+  "Want": {
+   "Renditions": [
+    {
+     "Type": "AUDIO",
+     "GroupID": "a",
+     "Name": "n",
+     "Channels": "2",
+     "URI": "1"
+    }
+   ],
+   "Variants": [
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "a",
+     "PathwayID": "A",
+     "URI": "1"
+    },
+    {
+     "Bandwidth": 1000,
+     "Codecs": [
+      "avc1.4d401e",
+      "mp4a.40.2"
+     ],
+     "Audio": "b",
+     "PathwayID": "B",
+     "URI": "2"
+    }
+   ]
+  }
+ }
+]

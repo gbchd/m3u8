@@ -1,0 +1,19 @@
+#EXTM3U
+# a comment
+#
+##
+#EX
+#ext-x-endlist
+#Ext-X-Independent-Segments
+# EXT-X-START:TIME-OFFSET=1
+##EXT-X-VERSION:9
+#extinf:
+#é {$undefined} "
+#EXT-X-VERSION:3
+#EXT-X-TARGETDURATION:10
+#EXTINF:9.009,
+#between
+a.ts
+#after
+#EXT-X-ENDLIST
+# end

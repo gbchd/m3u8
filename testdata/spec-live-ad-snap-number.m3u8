@@ -1,0 +1,6 @@
+#EXTM3U
+#EXT-X-TARGETDURATION:6
+#EXT-X-DATERANGE:ID="ad1",CLASS="com.apple.hls.interstitial",START-DATE="2026-01-02T03:04:06.789Z",X-ASSET-URI="https://ads.example/ad1.m3u8?_HLS_interstitial_id=ad1",X-SNAP=1
+#EXT-X-PROGRAM-DATE-TIME:2026-01-02T03:04:05.678Z
+#EXTINF:6,
+a.ts
