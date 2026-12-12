@@ -27,7 +27,16 @@ type Segment struct {
 	Keys          []Key   // EXT-X-KEY
 	Bitrate       *uint64 // EXT-X-BITRATE, kilobits per second; zero is a real value
 
-	Parts       []Part // EXT-X-PART
+	Parts []Part // EXT-X-PART
+
+	// Ad break tags outside rfc8216bis (see cue.go).
+	CueIn       *CueIn       // EXT-X-CUE-IN
+	CueOut      *CueOut      // EXT-X-CUE-OUT
+	CueOutCont  *CueOutCont  // EXT-X-CUE-OUT-CONT
+	OATCLS      *OATCLS      // EXT-OATCLS-SCTE35
+	SCTE35      []SCTE35     // EXT-X-SCTE35 (Adobe), in order
+	SplicePoint *SplicePoint // EXT-X-SPLICEPOINT-SCTE35
+
 	UnknownTags []string
 }
 
@@ -86,6 +95,8 @@ func (s *Segment) parseTag(l *line, a *attributeReader) error {
 		}
 	case "EXT-X-PART":
 		err = appendTag(&s.Parts, l, a, parsePart)
+	case "EXT-X-CUE-IN", "EXT-X-CUE-OUT", "EXT-X-CUE-OUT-CONT", "EXT-OATCLS-SCTE35", "EXT-X-SCTE35", "EXT-X-SPLICEPOINT-SCTE35":
+		err = s.parseCueTag(l)
 	}
 	if err == nil && len(s.Parts) > 0 && slices.Contains(beforeParts, l.name) {
 		return fmt.Errorf("%s is after a part of the same segment", l.name)
@@ -98,7 +109,8 @@ func (s *Segment) parseTag(l *line, a *attributeReader) error {
 func (s *Segment) hasNoTags() bool {
 	return s.URI == "" && s.Duration == 0 && s.Title == "" && s.Discontinuities == 0 &&
 		s.ProgramDateTime.IsZero() && !s.Gap && s.ByteRange == nil && s.KeysBeforeMap == nil && s.Map == nil &&
-		s.Keys == nil && s.Bitrate == nil && s.Parts == nil
+		s.Keys == nil && s.Bitrate == nil && s.Parts == nil && s.CueIn == nil && s.CueOut == nil &&
+		s.CueOutCont == nil && s.OATCLS == nil && s.SCTE35 == nil && s.SplicePoint == nil
 }
 
 // setMap replaces an earlier map of the segment, because that one applies to no
@@ -165,7 +177,8 @@ func (w *writer) segment(s *Segment) {
 }
 
 // segmentTags writes the segment tags other than EXTINF. The tags that also
-// apply to the first part come before the parts (Section 4.4.4.9).
+// apply to the first part come before the parts (Section 4.4.4.9). The ad break
+// tags outside the spec come last.
 func (w *writer) segmentTags(s *Segment) {
 	for range s.Discontinuities {
 		w.flag("EXT-X-DISCONTINUITY")
@@ -204,6 +217,7 @@ func (w *writer) segmentTags(s *Segment) {
 		w.buf = appendByteRange(w.buf, s.ByteRange)
 		w.endLine()
 	}
+	w.cueTags(s)
 }
 
 // minTagsSize returns a length that the text of the tags other than EXTINF is
@@ -244,7 +258,7 @@ func (s *Segment) minTagsSize() int {
 	if s.ByteRange != nil {
 		n += len("#EXT-X-BYTERANGE:1\n")
 	}
-	return n
+	return n + s.cueTagsSize()
 }
 
 func (w *writer) initMap(m *Map) {

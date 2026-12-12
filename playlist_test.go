@@ -20,6 +20,9 @@ func readFixture(t testing.TB, name string) []byte {
 	return data
 }
 
+// roundTrip parses data, writes it and parses the text again. It compares the
+// two after clearing the lines of the cues, which the writer moves, and returns
+// the first with those lines cleared.
 func roundTrip(t testing.TB, data []byte) (Playlist, string) {
 	t.Helper()
 	first, err := Parse(data)
@@ -34,6 +37,8 @@ func roundTrip(t testing.TB, data []byte) (Playlist, string) {
 	if err != nil {
 		t.Fatalf("Parse of written text: %v\n%s", err, text)
 	}
+	clearCueLines(first)
+	clearCueLines(second)
 	if !reflect.DeepEqual(first, second) {
 		t.Fatalf("round trip changed the playlist\nfirst:  %+v\nsecond: %+v\ntext:\n%s", first, second, text)
 	}
@@ -597,6 +602,34 @@ func TestParseErrors(t *testing.T) {
 		"bad-part-before-discontinuity": 4,
 		"bad-part-before-key":           4,
 		"bad-part-before-map":           4,
+
+		"bad-cue-out-duration":           3,
+		"bad-cue-out-negative":           3,
+		"bad-cue-out-attribute-duration": 3,
+		"bad-cue-out-form":               3,
+		"bad-cue-out-space":              3,
+		"bad-cue-out-twice":              4,
+		"bad-cue-out-cont-form":          3,
+		"bad-cue-out-cont-duration":      3,
+		"bad-cue-out-cont-elapsed":       3,
+		"bad-cue-out-cont-base64":        3,
+		"bad-cue-out-cont-duplicate":     3,
+		"bad-cue-out-cont-quote":         3,
+		"bad-cue-out-cont-twice":         4,
+		"bad-cue-in-value":               3,
+		"bad-cue-in-twice":               4,
+		"bad-oatcls-base64":              3,
+		"bad-oatcls-empty":               3,
+		"bad-oatcls-long":                3,
+		"bad-oatcls-twice":               4,
+		"bad-scte35-cue-missing":         3,
+		"bad-scte35-base64":              3,
+		"bad-scte35-cue-out":             3,
+		"bad-scte35-cue-in":              3,
+		"bad-scte35-duration":            3,
+		"bad-scte35-unquoted-quote":      3,
+		"bad-splicepoint-base64":         3,
+		"bad-splicepoint-twice":          4,
 	}
 	for name, line := range tests {
 		t.Run(name, func(t *testing.T) {
