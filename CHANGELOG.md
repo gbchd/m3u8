@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/gbchd/m3u8/compare/v0.1.0...v0.2.0) (2026-12-12)
+
+
+### Features
+
+* **parser:** parse SCTE-35 ad break tags outside the spec ([59ee04d](https://github.com/gbchd/m3u8/commit/59ee04d2e59092ac1e53f2fde4c56e3d0fbda5d0)), closes [#8](https://github.com/gbchd/m3u8/issues/8)
+
 ## [0.1.0](https://github.com/gbchd/m3u8/compare/v0.0.1...v0.1.0) (2026-12-04)
 
 
