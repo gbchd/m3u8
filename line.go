@@ -48,7 +48,7 @@ func (l *line) readTag() error {
 	if known && info.bare && rest != "" {
 		return fmt.Errorf("unexpected %q after %s", rest, name)
 	}
-	if known && !info.bare && !strings.HasPrefix(rest, ":") {
+	if known && !info.bare && !strings.HasPrefix(rest, ":") && (!info.mayBeBare || rest != "") {
 		return fmt.Errorf("%s has no value", name)
 	}
 	l.name, l.value, l.known, l.tagInfo = name, strings.TrimPrefix(rest, ":"), known, info

@@ -124,6 +124,7 @@ func TestHasNoTags(t *testing.T) {
 	full := reflect.ValueOf(Segment{
 		URI: "a", Duration: 1, Title: "a", Discontinuities: 1, ProgramDateTime: time.Unix(0, 0), Gap: true,
 		ByteRange: &ByteRange{Offset: &offset}, KeysBeforeMap: []Key{{}}, Map: &Map{}, Keys: []Key{{}}, Bitrate: new(uint64(1)), Parts: []Part{{}},
+		CueIn: &CueIn{}, CueOut: &CueOut{}, CueOutCont: &CueOutCont{}, OATCLS: &OATCLS{}, SCTE35: []SCTE35{{}}, SplicePoint: &SplicePoint{},
 	})
 	for i := range full.NumField() {
 		name := full.Type().Field(i).Name

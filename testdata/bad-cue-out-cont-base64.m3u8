@@ -1,0 +1,5 @@
+#EXTM3U
+#EXT-X-TARGETDURATION:10
+#EXT-X-CUE-OUT-CONT:ElapsedTime=5,Duration=30,SCTE35=not*base64
+#EXTINF:10,
+a.ts

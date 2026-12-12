@@ -16,10 +16,12 @@ type tagInfo struct {
 	segment bool // belongs to a segment (Section 4.4.4)
 	once    uint // a bit of its own if it must not appear twice in a playlist, or 0
 	bare    bool // has no value
+	// may have no value; only for tags outside the spec, whose vendors differ
+	mayBeBare bool
 }
 
-// findTag knows every tag of the spec. Any other line starting with #EXT is an
-// unknown tag.
+// findTag knows every tag of the spec, and the ad break tags outside it of
+// cue.go. Any other line starting with #EXT is an unknown tag.
 func findTag(name string) (info tagInfo, known bool) {
 	switch name {
 	case "EXTM3U":
@@ -75,6 +77,14 @@ func findTag(name string) (info tagInfo, known bool) {
 	case "EXT-X-BITRATE":
 		return tagInfo{kind: kindMedia, segment: true}, true
 	case "EXT-X-PART":
+		return tagInfo{kind: kindMedia, segment: true}, true
+
+	// Outside the spec (see cue.go).
+	case "EXT-X-CUE-IN":
+		return tagInfo{kind: kindMedia, segment: true, bare: true}, true
+	case "EXT-X-CUE-OUT", "EXT-X-CUE-OUT-CONT":
+		return tagInfo{kind: kindMedia, segment: true, mayBeBare: true}, true
+	case "EXT-OATCLS-SCTE35", "EXT-X-SCTE35", "EXT-X-SPLICEPOINT-SCTE35":
 		return tagInfo{kind: kindMedia, segment: true}, true
 
 	case "EXT-X-MEDIA":
